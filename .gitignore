@@ -20,3 +20,6 @@ out
 
 # Alignment diagnostics written by tools/align-srt.mjs
 *.aligned.json
+
+# White Night BTS media: private narration and supplied screenshots (rebuild with tools/bts-prepare.py)
+public/bts/

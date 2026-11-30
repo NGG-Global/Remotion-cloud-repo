@@ -45,6 +45,8 @@ import { RigSheet } from "./gacy/dev/RigSheet";
 import { SetTest } from "./gacy/dev/SetTest";
 import { TinyTempoAd, TINY_TEMPO_AD_DURATION } from "./tiny-tempo/TinyTempoAd";
 import { FORMAT, seconds } from "./theme";
+import { WhiteNightBTS } from "./bts/WhiteNightBTS";
+import { DURATION_FRAMES as BTS_FRAMES, FPS as BTS_FPS } from "./bts/engine";
 
 /**
  * The list of renderable videos in this project.
@@ -102,6 +104,15 @@ export const RemotionRoot: React.FC = () => {
         component={JackTheRipper}
         durationInFrames={JACK_THE_RIPPER_DURATION}
         {...FORMAT}
+      />
+
+      <Composition
+        id="WhiteNightBTS"
+        component={WhiteNightBTS}
+        durationInFrames={BTS_FRAMES}
+        width={1920}
+        height={1080}
+        fps={BTS_FPS}
       />
 
       <Composition

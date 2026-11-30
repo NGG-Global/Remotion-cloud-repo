@@ -427,6 +427,15 @@ from. They are not part of the series; they are kept because they demonstrate
 two features the explainer does not use — Zod-schema props editable in the
 Studio, and `<TransitionSeries>`.
 
+## White Night: behind the scenes
+
+`WhiteNightBTS` (1920×1080 design, 24 fps, 12:35) shows how a White Night SCP
+episode is made, cut to the channel's two-part Hebrew narration: from the SCP
+Wiki page, through adaptation, recording in Audacity, voice conversion, sound
+design and the Premiere edit. Its media is private and git-ignored; see
+[`docs/BTS_NOTES.md`](docs/BTS_NOTES.md) to rebuild `public/bts/` and render, and
+[`docs/BTS_SOURCES.md`](docs/BTS_SOURCES.md) for sources and attribution.
+
 ## Star reveal
 
 Level-end star animation for TinyTempo, authored here so the motion can be
