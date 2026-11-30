@@ -92,4 +92,4 @@ end, so the delivered audio is the prepared WAV encoded a single time.
 
 ## Rights
 
-See `docs/BTS_SOURCES.md`.
+See `docs/BTS_SOURCES.md`. Render and QC record: `docs/BTS_QA.md`.
