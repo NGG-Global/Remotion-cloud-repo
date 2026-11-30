@@ -9,7 +9,7 @@ in `public/bts/` (git-ignored).
 
 | File | What it is | Supplied as | SHA-256 | Basis for use | Open points |
 | --- | --- | --- | --- | --- | --- |
-| `narration-master.wav` | Built from the two narration parts (see BTS_NOTES) | `scpdoc_1234.mp3` (300.12 s), `scpdoc_5678.mp3` (450.85 s) | `1efef873…7e6b` (sources: `48bfe770…53c6`, `2c7e4692…f58a`) | The channel's own narration | None |
+| `narration-master.wav` | Built from the two narration parts (see BTS_NOTES) | `scpdoc_1234.mp3` (300.12 s), `scpdoc_5678.mp3` (450.85 s) | `3319ed1f…58e7` (sources: `48bfe770…53c6`, `2c7e4692…f58a`) | The channel's own narration | None |
 | `scp-home.jpg` | Screenshot of the SCP Wiki front page | Upload | `dabeaf53…d14f` | Supplied by the production; SCP Wiki text and logo are CC BY-SA 3.0 | Includes an Art Spotlight image credited on the page to Strawberry_Donnelly, awkami and nxcnibiru; its own licence was not checked. It is shown full-frame for about 6 s (1:05–1:11) |
 | `scp-096.jpg` | Screenshot of the SCP-096 article | Upload | `255d0f94…5366` | Supplied by the production; CC BY-SA 3.0 | Author attribution needed (see below). The film also shows a Hebrew adaptation of the article's containment procedures, which is a derivative work under the same licence |
 | `audacity.png` | Audacity window, one stereo track | Upload | `4e270e69…69efa` | Supplied by the production | Origin of the screenshot not stated |

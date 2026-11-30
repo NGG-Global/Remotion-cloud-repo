@@ -68,12 +68,12 @@ const Model: React.FC<{ x: number; y: number; r: number; build: number; pulse?: 
 
 export const VCIntro: React.FC = () => {
   const T = useT();
-  const build = ramp(T, B(10.6), B(13.2));
-  const codeIn = ramp(T, B(10.4), B(11.4)) * (1 - ramp(T, B(13.0), B(13.8)));
+  const build = ramp(T, B(8.2), B(11.2));
+  const codeIn = ramp(T, B(7.6), B(8.4)) * (1 - ramp(T, B(12.4), B(13.2)));
   const flow = ramp(T, B(15.6), B(18.6), (p) => p);
   const glyphs = Array.from({ length: 22 }, (_, i) => {
     const a = (i / 22) * Math.PI * 2;
-    const p = ramp(T, B(10.4) + i * 0.06, B(12.6) + i * 0.04);
+    const p = ramp(T, B(7.7) + i * 0.09, B(10.6) + i * 0.05);
     const rr = lerp(520, 170, p);
     return { x: 960 + rr * Math.cos(a), y: 540 + rr * Math.sin(a) * 0.8, o: (1 - p) * codeIn + 0.0001 };
   });
@@ -82,7 +82,7 @@ export const VCIntro: React.FC = () => {
       <StageBg />
       {glyphs.map((g, i) => (
         <div key={i} style={{ position: "absolute", left: g.x - 22, top: g.y - 22, opacity: g.o }}>
-          <Icon name="code" size={44} color={C.muted} stroke={6} />
+          <Icon name="code" size={44} color={C.ink} stroke={6} />
         </div>
       ))}
       <Model x={960} y={540} r={170} build={build} pulse={flow > 0 && flow < 1 ? 1 : 0} />

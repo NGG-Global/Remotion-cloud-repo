@@ -102,7 +102,8 @@ def radio(line: np.ndarray) -> np.ndarray:
 
 
 def write_wav(path: Path, x: np.ndarray) -> None:
-    pcm = np.clip(np.round(x * 32767), -32768, 32767).astype(np.int16)
+    # x * 32768 undoes the decode's /32768 exactly, so copied samples stay bit-identical.
+    pcm = np.clip(np.round(x * 32768), -32768, 32767).astype(np.int16)
     with wave.open(str(path), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
