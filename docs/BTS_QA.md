@@ -13,7 +13,7 @@ Chrome Headless Shell, SwiftShader GL).
 | Video | H.264 High, 1280×720, 24 fps CFR, yuv420p, BT.709 primaries/transfer/matrix, 18,117 frames |
 | Audio | AAC 48 kHz stereo, 192 kbit/s, from `narration-master.wav` encoded once |
 | Duration | 754.875 s container; audio 754.859 s; master narration 754.858 s |
-| Shots | 50 shots, 6 acts |
+| Shots | 48 shots, 6 acts |
 
 ## Render
 
