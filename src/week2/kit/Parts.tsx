@@ -25,6 +25,9 @@ export const Stage: React.FC<{ children: React.ReactNode; glow?: string }> = ({
       fontFamily: HE,
       color: W2.text,
       direction: "rtl",
+      // The code face joins "<-", "####" and "!=" into single glyphs. A learner
+      // has to see the characters to type, so ligatures are off everywhere.
+      fontVariantLigatures: "none",
     }}
   >
     <AbsoluteFill
@@ -180,7 +183,7 @@ export const Note: React.FC<{
           gap: size * 0.5,
           background: W2.surface,
           borderRadius: size * 0.5,
-          borderRight: `${size * 0.22}px solid ${color}`,
+          border: `2px solid ${color}66`,
           padding: `${size * 0.45}px ${size * 0.7}px`,
           fontSize: size,
           lineHeight: 1.4,
