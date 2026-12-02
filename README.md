@@ -420,6 +420,20 @@ npx remotion still Calibration out/grid.png --props='{"screen":"settings"}'
 npx remotion still RegionCheck out/map.png  --props='{"screen":"settings"}'
 ```
 
+## Week 2 programming lesson
+
+`Week2Lesson` is a 25-minute animated lesson for a Hebrew narration on Google
+Colab, readable code, variables, and the first steps in R and Python. The
+Colab notebook is drawn in code, so every typed line, run click and output is
+timed to the voice.
+
+```bash
+npx remotion render Week2Lesson out/week2-lesson.mp4 --concurrency=4
+```
+
+The code lives in `src/week2/`. How it is organised, what the narration track
+contains and what to check before publishing: `docs/WEEK2_LESSON.md`.
+
 ## Starter examples
 
 `TitleCard` and `Explainer` are the minimal compositions this project started
