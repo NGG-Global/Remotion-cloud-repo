@@ -45,6 +45,7 @@ import { RigSheet } from "./gacy/dev/RigSheet";
 import { SetTest } from "./gacy/dev/SetTest";
 import { TinyTempoAd, TINY_TEMPO_AD_DURATION } from "./tiny-tempo/TinyTempoAd";
 import { FORMAT, seconds } from "./theme";
+import { WEEK2_DURATION, Week2Lesson } from "./week2/Week2Lesson";
 
 /**
  * The list of renderable videos in this project.
@@ -162,6 +163,13 @@ export const RemotionRoot: React.FC = () => {
         id="UIKitDemo"
         component={UIKitDemo}
         durationInFrames={240}
+        {...FORMAT}
+      />
+
+      <Composition
+        id="Week2Lesson"
+        component={Week2Lesson}
+        durationInFrames={WEEK2_DURATION}
         {...FORMAT}
       />
 
