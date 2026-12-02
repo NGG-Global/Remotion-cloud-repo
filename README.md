@@ -428,7 +428,7 @@ Colab notebook is drawn in code, so every typed line, run click and output is
 timed to the voice.
 
 ```bash
-npx remotion render Week2Lesson out/week2-lesson.mp4 --concurrency=4
+npx remotion render Week2Lesson out/week2-lesson.mp4 --concurrency=4 --gl=angle --jpeg-quality=90
 ```
 
 The code lives in `src/week2/`. How it is organised, what the narration track

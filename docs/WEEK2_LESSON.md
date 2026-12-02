@@ -14,8 +14,13 @@ Python, up to saving a data table as CSV.
 | Length | 25:31 (45,930 frames): 25:26 of narration and a five-second closing card |
 
 ```bash
-npx remotion render Week2Lesson out/week2-lesson.mp4 --concurrency=4
+npx remotion render Week2Lesson out/week2-lesson.mp4 --concurrency=4 --gl=angle --jpeg-quality=90
 ```
+
+Pass `--gl=angle`. `remotion.config.ts` sets the SwiftShader backend
+(`swangle`) because the documentaries in this repository use three.js; this
+lesson is plain DOM and SVG, and on the 4-core cloud container the same 120
+frames took 49 s with `swangle` and 9 s with `angle`.
 
 ## What the audio contains, and what the video does about it
 
@@ -72,6 +77,11 @@ aloud things that were written for the producer rather than the learner:
   width (`[1] 16 18  8  6`), `write.csv` quotes text fields, Python prints
   `2.6666666666666665` for 8 / 3. The R version string is shown as
   `R version 4.x.x (…)` because the real value depends on the day it is run.
+- In an R notebook, a value that is printed shows as `[1] "numeric"`, while a
+  value left on a line by itself (`class(x)`, `getwd()`) is shown by the
+  notebook as `'numeric'`. The chapters follow that distinction. It was not
+  checked against a live Colab session; if a live run shows otherwise, the
+  strings are the `out` entries in chapters 2, 4, 7 and 8.
 
 ## Checking frames
 
