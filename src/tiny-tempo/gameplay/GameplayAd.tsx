@@ -7,12 +7,15 @@ import { tinyTempoFonts } from "../fonts";
 import { Captions, groupWords } from "./Captions";
 import { EndCard } from "./EndCard";
 import { GameScreen, tapsOnScreen, timeShots, type Shot } from "./GameScreen";
+import { UNCAPTIONED_SHIFT } from "./layout";
 import type { Word } from "./narration";
 import { TapFinger, type FingerWindow } from "./TapFinger";
 
 export type GameplayAdSpec = {
   readonly narration: string;
   readonly words: readonly Word[];
+  /** False drops the captions and centres the game card in the frame. */
+  readonly captions?: boolean;
   readonly captionSizes: readonly number[];
   readonly emphasis: readonly string[];
   readonly shots: readonly Shot[];
@@ -69,6 +72,7 @@ export const GameplayAd: React.FC<{ readonly spec: GameplayAdSpec }> = ({
   );
   const emphasis = useMemo(() => new Set(spec.emphasis), [spec]);
   const duck = useMemo(() => makeDuck(spec.words), [spec]);
+  const captioned = spec.captions ?? true;
 
   return (
     <AbsoluteFill style={{ backgroundColor: TT.coral }}>
@@ -78,10 +82,18 @@ export const GameplayAd: React.FC<{ readonly spec: GameplayAdSpec }> = ({
         }}
       />
       <Grain opacity={0.1} />
-      <GameScreen shots={shots} taps={taps} duck={duck} />
-      <TapFinger taps={presses} windows={spec.finger} />
+      <AbsoluteFill
+        style={{
+          transform: captioned
+            ? undefined
+            : `translateY(${UNCAPTIONED_SHIFT}px)`,
+        }}
+      >
+        <GameScreen shots={shots} taps={taps} duck={duck} />
+        <TapFinger taps={presses} windows={spec.finger} />
+      </AbsoluteFill>
       <EndCard {...spec.endCard} />
-      <Captions groups={groups} emphasis={emphasis} />
+      {captioned ? <Captions groups={groups} emphasis={emphasis} /> : null}
       <Audio src={staticFile(spec.narration)} />
     </AbsoluteFill>
   );

@@ -26,5 +26,13 @@ export const CARD = {
   border: 10,
 } as const;
 
+/**
+ * How far the card (and the finger with it) moves up when an ad has no
+ * captions: an empty caption band reads as a gap, so the card is centred.
+ */
+export const UNCAPTIONED_SHIFT = Math.round(
+  (PORTRAIT.height - CARD.height) / 2 - CARD.y,
+);
+
 /** The band the captions are centred in. */
 export const CAPTION_BAND = { top: 34, height: 248 } as const;

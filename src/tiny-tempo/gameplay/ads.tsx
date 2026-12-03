@@ -30,6 +30,8 @@ const WIDE = (t: number): CameraKey => ({ t, zoom: 1, x: 0.5, y: 0.5 });
 export const RHYTHM_TEST: GameplayAdSpec = {
   narration: "tiny-tempo/gameplay/narration-rhythm-test.mp3",
   words: RHYTHM_TEST_WORDS,
+  // Runs without captions; the grouping below is kept so they can come back.
+  captions: false,
   captionSizes: [
     3, 6, 2, 4, 4, 8, 2, 5, 4, 3, 2, 1, 6, 4, 2, 3, 3, 5, 7, 4, 4, 4, 7,
   ],
