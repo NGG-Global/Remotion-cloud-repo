@@ -144,6 +144,8 @@ export const RHYTHM_TEST: GameplayAdSpec = {
 export const EGO: GameplayAdSpec = {
   narration: "tiny-tempo/gameplay/narration-ego.mp3",
   words: EGO_WORDS,
+  // Runs without captions; the grouping below is kept so they can come back.
+  captions: false,
   captionSizes: [
     4, 2, 5, 3, 5, 5, 3, 1, 3, 3, 3, 1, 2, 4, 6, 2, 3, 3, 4, 3, 3, 3, 3, 3, 6,
   ],
