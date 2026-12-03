@@ -1,0 +1,219 @@
+{
+  "id": "finale10",
+  "src": "tiny-tempo/gameplay/footage/finale10.mp4",
+  "duration": 44.667,
+  "taps": [
+    7.624, 8.13, 8.636, 9.142, 13.595, 14.338, 14.59, 15.067, 19.467, 19.957,
+    20.689, 20.916, 25.246, 25.49, 25.951, 26.672, 30.934, 31.643, 32.097,
+    32.337
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "scenes": ["map"],
+      "level": null,
+      "phase": null,
+      "plan": null,
+      "bpm": null,
+      "summary": null
+    },
+    {
+      "t": 1.067,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": null,
+      "plan": null,
+      "bpm": null,
+      "summary": false
+    },
+    {
+      "t": 1.433,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "prepare",
+      "plan": 1,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 5.667,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "demonstrate",
+      "plan": 1,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 7.633,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "respond",
+      "plan": 1,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 9.833,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "result",
+      "plan": 1,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 11.167,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "prepare",
+      "plan": 2,
+      "bpm": 122,
+      "summary": false
+    },
+    {
+      "t": 11.667,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "demonstrate",
+      "plan": 2,
+      "bpm": 122,
+      "summary": false
+    },
+    {
+      "t": 13.6,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "respond",
+      "plan": 2,
+      "bpm": 122,
+      "summary": false
+    },
+    {
+      "t": 15.767,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "result",
+      "plan": 2,
+      "bpm": 122,
+      "summary": false
+    },
+    {
+      "t": 17.067,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "prepare",
+      "plan": 3,
+      "bpm": 124,
+      "summary": false
+    },
+    {
+      "t": 17.567,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "demonstrate",
+      "plan": 3,
+      "bpm": 124,
+      "summary": false
+    },
+    {
+      "t": 19.5,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "respond",
+      "plan": 3,
+      "bpm": 124,
+      "summary": false
+    },
+    {
+      "t": 21.6,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "result",
+      "plan": 3,
+      "bpm": 124,
+      "summary": false
+    },
+    {
+      "t": 22.867,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "prepare",
+      "plan": 4,
+      "bpm": 126,
+      "summary": false
+    },
+    {
+      "t": 23.367,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "demonstrate",
+      "plan": 4,
+      "bpm": 126,
+      "summary": false
+    },
+    {
+      "t": 25.267,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "respond",
+      "plan": 4,
+      "bpm": 126,
+      "summary": false
+    },
+    {
+      "t": 27.333,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "result",
+      "plan": 4,
+      "bpm": 126,
+      "summary": false
+    },
+    {
+      "t": 28.6,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "prepare",
+      "plan": 5,
+      "bpm": 128,
+      "summary": false
+    },
+    {
+      "t": 29.067,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "demonstrate",
+      "plan": 5,
+      "bpm": 128,
+      "summary": false
+    },
+    {
+      "t": 30.933,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "respond",
+      "plan": 5,
+      "bpm": 128,
+      "summary": false
+    },
+    {
+      "t": 33,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "result",
+      "plan": 5,
+      "bpm": 128,
+      "summary": false
+    },
+    {
+      "t": 34.633,
+      "scenes": ["play"],
+      "level": 10,
+      "phase": "result",
+      "plan": 5,
+      "bpm": 128,
+      "summary": true
+    }
+  ]
+}

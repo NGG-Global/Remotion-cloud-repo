@@ -1,0 +1,290 @@
+{
+  "id": "endless",
+  "src": "tiny-tempo/gameplay/footage/endless.mp4",
+  "duration": 61.467,
+  "taps": [
+    7.55, 8.018, 8.947, 14.953, 15.399, 15.867, 20.488, 20.935, 21.633, 21.87,
+    27.794, 28.22, 28.668, 29.115, 35.472, 42.318, 43.423, 49.815
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "scenes": ["menu"],
+      "level": null,
+      "phase": null,
+      "plan": null,
+      "bpm": null,
+      "summary": null
+    },
+    {
+      "t": 0.9,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": null,
+      "plan": null,
+      "bpm": null,
+      "summary": null
+    },
+    {
+      "t": 1.267,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "idle",
+      "plan": null,
+      "bpm": null,
+      "summary": null
+    },
+    {
+      "t": 3.7,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "prepare",
+      "plan": 1,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 5.733,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "demonstrate",
+      "plan": 1,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 7.567,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "respond",
+      "plan": 1,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 9.6,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "result",
+      "plan": 1,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 12.667,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "prepare",
+      "plan": 2,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 13.1,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "demonstrate",
+      "plan": 2,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 14.967,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "respond",
+      "plan": 2,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 17,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "result",
+      "plan": 2,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 18.2,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "prepare",
+      "plan": 3,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 18.667,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "demonstrate",
+      "plan": 3,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 20.5,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "respond",
+      "plan": 3,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 22.533,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "result",
+      "plan": 3,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 25.567,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "prepare",
+      "plan": 4,
+      "bpm": 136,
+      "summary": null
+    },
+    {
+      "t": 26.033,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "demonstrate",
+      "plan": 4,
+      "bpm": 136,
+      "summary": null
+    },
+    {
+      "t": 27.8,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "respond",
+      "plan": 4,
+      "bpm": 136,
+      "summary": null
+    },
+    {
+      "t": 29.733,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "result",
+      "plan": 4,
+      "bpm": 136,
+      "summary": null
+    },
+    {
+      "t": 32.667,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "prepare",
+      "plan": 5,
+      "bpm": 132,
+      "summary": null
+    },
+    {
+      "t": 33.1,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "demonstrate",
+      "plan": 5,
+      "bpm": 132,
+      "summary": null
+    },
+    {
+      "t": 34.9,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "respond",
+      "plan": 5,
+      "bpm": 132,
+      "summary": null
+    },
+    {
+      "t": 36.9,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "result",
+      "plan": 5,
+      "bpm": 132,
+      "summary": null
+    },
+    {
+      "t": 39.9,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "prepare",
+      "plan": 6,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 40.367,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "demonstrate",
+      "plan": 6,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 42.2,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "respond",
+      "plan": 6,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 44.233,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "result",
+      "plan": 6,
+      "bpm": 130,
+      "summary": null
+    },
+    {
+      "t": 47.3,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "prepare",
+      "plan": 7,
+      "bpm": 134,
+      "summary": null
+    },
+    {
+      "t": 47.767,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "demonstrate",
+      "plan": 7,
+      "bpm": 134,
+      "summary": null
+    },
+    {
+      "t": 49.533,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "respond",
+      "plan": 7,
+      "bpm": 134,
+      "summary": null
+    },
+    {
+      "t": 51.5,
+      "scenes": ["endless"],
+      "level": null,
+      "phase": "result",
+      "plan": 7,
+      "bpm": 134,
+      "summary": null
+    }
+  ]
+}

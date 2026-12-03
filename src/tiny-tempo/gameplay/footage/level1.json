@@ -1,0 +1,154 @@
+{
+  "id": "level1",
+  "src": "tiny-tempo/gameplay/footage/level1.mp4",
+  "duration": 32.1,
+  "taps": [
+    10.191, 11.197, 11.703, 16.209, 16.694, 17.7, 22.206, 22.691, 23.197
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "scenes": ["menu"],
+      "level": null,
+      "phase": null,
+      "plan": null,
+      "bpm": null,
+      "summary": null
+    },
+    {
+      "t": 3.567,
+      "scenes": ["map"],
+      "level": null,
+      "phase": null,
+      "plan": null,
+      "bpm": null,
+      "summary": null
+    },
+    {
+      "t": 5.633,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": null,
+      "plan": null,
+      "bpm": null,
+      "summary": false
+    },
+    {
+      "t": 6,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "prepare",
+      "plan": 1,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 8.2,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "demonstrate",
+      "plan": 1,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 10.2,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "respond",
+      "plan": 1,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 12.4,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "result",
+      "plan": 1,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 13.733,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "prepare",
+      "plan": 2,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 14.233,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "demonstrate",
+      "plan": 2,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 16.233,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "respond",
+      "plan": 2,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 18.4,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "result",
+      "plan": 2,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 19.733,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "prepare",
+      "plan": 3,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 20.233,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "demonstrate",
+      "plan": 3,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 22.233,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "respond",
+      "plan": 3,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 24.4,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "result",
+      "plan": 3,
+      "bpm": 120,
+      "summary": false
+    },
+    {
+      "t": 26.067,
+      "scenes": ["play"],
+      "level": 1,
+      "phase": "result",
+      "plan": 3,
+      "bpm": 120,
+      "summary": true
+    }
+  ]
+}

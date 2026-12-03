@@ -444,6 +444,29 @@ npx remotion render StarReveal out/star-reveal.mp4
 npx remotion still StarReveal out/star-reveal.png --frame=90
 ```
 
+## Tiny Tempo gameplay ads
+
+Two portrait ads (1080×1920, 30 fps) cut from real gameplay, one per
+voice-over. The footage is captured from the game itself on a virtual clock,
+with scripted taps and the game's own audio; see
+[`tools/tiny-tempo-capture/README.md`](tools/tiny-tempo-capture/README.md).
+
+| Composition                   | Length | Voice-over                                                   |
+| ----------------------------- | ------ | ------------------------------------------------------------ |
+| `TinyTempoGameplayRhythmTest` | 33 s   | "This game tests how good your sense of rhythm actually is." |
+| `TinyTempoGameplayEgo`        | 33.5 s | "You think you've got good rhythm?"                          |
+
+```bash
+npm run render:hq -- TinyTempoGameplayRhythmTest out/tiny-tempo-rhythm-test.mp4
+npm run render:hq -- TinyTempoGameplayEgo out/tiny-tempo-ego.mp4
+```
+
+Everything an ad is made of is data in `src/tiny-tempo/gameplay/ads.tsx`: the
+shots (clip, ad time, clip time, camera, game-audio level), the windows where
+the tapping finger shows, the caption grouping and the end card. Word timings
+for the captions are in `narration.ts`, transcribed from the voice-over files.
+The game's audio ducks under the voice and comes back up between lines.
+
 ## Cloud rendering
 
 `npm run bundle` produces a static bundle that any render service can serve.

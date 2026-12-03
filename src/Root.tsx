@@ -44,6 +44,13 @@ import { GACY_DURATION, GacyDocumentary } from "./gacy/GacyDocumentary";
 import { RigSheet } from "./gacy/dev/RigSheet";
 import { SetTest } from "./gacy/dev/SetTest";
 import { TinyTempoAd, TINY_TEMPO_AD_DURATION } from "./tiny-tempo/TinyTempoAd";
+import {
+  EGO_DURATION,
+  GAMEPLAY_AD_FORMAT,
+  RHYTHM_TEST_DURATION,
+  TinyTempoEgoAd,
+  TinyTempoRhythmTestAd,
+} from "./tiny-tempo/gameplay/ads";
 import { FORMAT, seconds } from "./theme";
 
 /**
@@ -177,6 +184,20 @@ export const RemotionRoot: React.FC = () => {
         component={TinyTempoAd}
         durationInFrames={TINY_TEMPO_AD_DURATION}
         {...FORMAT}
+      />
+
+      <Composition
+        id="TinyTempoGameplayRhythmTest"
+        component={TinyTempoRhythmTestAd}
+        durationInFrames={RHYTHM_TEST_DURATION}
+        {...GAMEPLAY_AD_FORMAT}
+      />
+
+      <Composition
+        id="TinyTempoGameplayEgo"
+        component={TinyTempoEgoAd}
+        durationInFrames={EGO_DURATION}
+        {...GAMEPLAY_AD_FORMAT}
       />
 
       <Composition
