@@ -20,6 +20,7 @@ audio at i/60 seconds whatever the frame rate of the composition.
   low/snap/tick   onset lists [time, strength] for the low end, the mid band
                   and the top end
   any       every onset, whatever band
+  beat      tracked beats [time, 1]
 """
 import base64
 import json
@@ -158,6 +159,12 @@ snap = onsets(300, 3000, 0.12, 0.07)
 tick = onsets(4000, 11000, 0.12, 0.05)
 anyb = onsets(30, 11000, 0.10, 0.05)
 
+# The pulse a listener would tap: tracked beats, which follow the tempo as it
+# drifts (this is a performance, not a click track).
+oenv = librosa.onset.onset_strength(y=y, sr=SR, hop_length=HOP)
+_, beat_frames = librosa.beat.beat_track(onset_envelope=oenv, sr=SR, hop_length=HOP)
+beat = [[round(float(b / a_rate), 4), 1.0] for b in beat_frames]
+
 out = {
     "rate": RATE,
     "duration": round(duration, 4),
@@ -173,7 +180,8 @@ out = {
     "snap": snap,
     "tick": tick,
     "any": anyb,
+    "beat": beat,
 }
 with open(dst, "w") as f:
     json.dump(out, f, separators=(",", ":"))
-print(f"{n_frames} frames, {duration:.2f}s; onsets low {len(low)} snap {len(snap)} tick {len(tick)} any {len(anyb)}")
+print(f"{n_frames} frames, {duration:.2f}s; onsets low {len(low)} snap {len(snap)} tick {len(tick)} any {len(anyb)}; beats {len(beat)}")

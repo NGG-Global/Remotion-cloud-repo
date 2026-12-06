@@ -137,6 +137,8 @@ const TICK = strong(raw.tick, 0.3);
 const ANY = strong(raw.any, 0.2);
 /** The big hits only: scene-level punches. */
 const HIT = strong(raw.low, 0.6);
+/** The tracked pulse of the track. */
+const BEAT: OnsetList = raw.beat;
 
 export const onsetTimes = {
   low: LOW.map((e) => e[0]),
@@ -161,6 +163,7 @@ export type AudioFrame = {
   tick: Pulse;
   any: Pulse;
   hit: Pulse;
+  beat: Pulse;
   /** N_SPECTRUM bytes. */
   spectrum: Uint8Array;
   /** N_WAVE bytes, 128 is zero. */
@@ -179,12 +182,16 @@ const spectrumRow = (t: number, out: Uint8Array, offset: number) => {
   }
 };
 
-export const audioAt = (t: number): AudioFrame => {
+/**
+ * The track at one moment. Pass `history: false` when only the levels and
+ * onsets are needed: the spectrum history is the costly part.
+ */
+export const audioAt = (t: number, history_ = true): AudioFrame => {
   const spec = new Uint8Array(N_SPECTRUM);
   spectrumRow(t, spec, 0);
 
   const history = new Uint8Array(N_SPECTRUM * N_HISTORY);
-  for (let r = 0; r < N_HISTORY; r++) {
+  for (let r = 0; history_ && r < N_HISTORY; r++) {
     spectrumRow(t - r * HISTORY_STEP, history, r * N_SPECTRUM);
   }
 
@@ -211,6 +218,7 @@ export const audioAt = (t: number): AudioFrame => {
     tick: pulseAt(TICK, t),
     any: pulseAt(ANY, t),
     hit: pulseAt(HIT, t),
+    beat: pulseAt(BEAT, t),
     spectrum: spec,
     wave: w,
     history,

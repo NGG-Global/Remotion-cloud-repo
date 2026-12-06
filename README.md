@@ -427,15 +427,19 @@ from. They are not part of the series; they are kept because they demonstrate
 two features the explainer does not use — Zod-schema props editable in the
 Studio, and `<TransitionSeries>`.
 
-## Music visualizer
+## Music films
 
-`GbbVisualizer` is an audio-reactive film for one track: no footage, no type,
-every frame drawn by WebGL shaders from an analysis of the audio. 1280×720 at
-60 fps. How it is built, the scene list and the render command are in
+Two audio-reactive films for one track: no footage, no type, every frame drawn
+by WebGL shaders from an analysis of the audio. 1280×720 at 60 fps.
+
+- `GbbBlob`: the track as the story of one blob that morphs to the beat.
+- `GbbVisualizer`: sixteen abstract scenes cut on the music.
+
+How they are built, the act and scene lists and the render commands are in
 [`docs/VISUALIZER_NOTES.md`](docs/VISUALIZER_NOTES.md).
 
 ```bash
-npx remotion render GbbVisualizer out/gbb21-elimination-720p.mp4 --jpeg-quality=95 --crf=17
+npx remotion render GbbBlob out/gbb21-blob-720p.mp4 --jpeg-quality=95 --crf=17
 ```
 
 ## Star reveal

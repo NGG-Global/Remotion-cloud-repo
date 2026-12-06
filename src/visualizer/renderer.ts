@@ -1,6 +1,7 @@
 /**
- * Draws one frame of the visualizer: the scene for that moment into a float
- * target, a two-level bloom, then the lens pass to the canvas.
+ * Draws one frame: a director decides what the frame is (which shader, with
+ * which uniforms, and how the lens reacts), and the renderer runs it into a
+ * float target, adds a two-level bloom, then the lens pass to the canvas.
  */
 import {
   audioAt,
@@ -9,7 +10,6 @@ import {
   N_WAVE,
   TRACK_SECONDS,
   type AudioFrame,
-  type Pulse,
 } from "./audio";
 import {
   bindTarget,
@@ -20,23 +20,28 @@ import {
   type UniformValue,
 } from "./gl";
 import { BLUR, BRIGHT, FINAL } from "./shaders/post";
-import { hex, sceneAt, SHADERS, type ShaderName } from "./timeline";
 
-const pulseVec = (now: Pulse, countAtStart: number): number[] => [
-  now.count - countAtStart,
-  now.since,
-  now.strength,
-  now.until,
-];
-
-const hash = (n: number): number => {
-  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
-  return x - Math.floor(x);
+/** What a director returns for one frame. */
+export type Shot = {
+  /** Fragment shader source for the picture. */
+  fragment: string;
+  /** Its uniforms. uRes, uSpec, uWave and uHist are filled in by the renderer. */
+  uniforms: Record<string, UniformValue>;
+  /** Lens response, 0..1 each: zoom blur, colour fringing, and a shake offset. */
+  zoom: number;
+  split: number;
+  shake: [number, number];
+  bloom: number;
 };
+
+export type Director = (t: number, audio: AudioFrame) => Shot;
 
 export type Renderer = { render: (t: number) => void };
 
-export const createRenderer = (canvas: HTMLCanvasElement): Renderer => {
+export const createRenderer = (
+  canvas: HTMLCanvasElement,
+  direct: Director,
+): Renderer => {
   const gl = canvas.getContext("webgl2", {
     alpha: false,
     antialias: false,
@@ -70,60 +75,32 @@ export const createRenderer = (canvas: HTMLCanvasElement): Renderer => {
   const brightProgram = createProgram(gl, BRIGHT);
   const blurProgram = createProgram(gl, BLUR);
   const finalProgram = createProgram(gl, FINAL);
-  const scenePrograms: Partial<Record<ShaderName, Program>> = {};
-  const programFor = (name: ShaderName): Program => {
-    const existing = scenePrograms[name];
+  const programs = new Map<string, Program>();
+  const programFor = (fragment: string): Program => {
+    const existing = programs.get(fragment);
     if (existing) return existing;
-    const created = createProgram(gl, SHADERS[name]);
-    scenePrograms[name] = created;
+    const created = createProgram(gl, fragment);
+    programs.set(fragment, created);
     return created;
   };
 
   const render = (time: number) => {
     const t = Math.min(Math.max(time, 0), TRACK_SECONDS);
-    const { scene: def, end } = sceneAt(t);
-    const a: AudioFrame = audioAt(t);
-    const start: AudioFrame = audioAt(def.at - 1e-4);
+    const audio = audioAt(t);
+    const shot = direct(t, audio);
 
-    spectrumTex.write(a.spectrum);
-    waveTex.write(a.wave);
-    historyTex.write(a.history);
+    spectrumTex.write(audio.spectrum);
+    waveTex.write(audio.wave);
+    historyTex.write(audio.history);
 
-    const palette = def.palette.map(hex);
-    const uniforms: Record<string, UniformValue> = {
+    bindTarget(gl, scene, width, height);
+    programFor(shot.fragment).draw({
+      ...shot.uniforms,
       uRes: [width, height],
-      uTime: t,
-      uT: t - def.at,
-      uLeft: Math.min(end, TRACK_SECONDS) - t,
-      uBands: [a.sub, a.bass, a.mid, a.high],
-      uMix: [a.air, a.loud, a.centroid, a.energy],
-      uFlow: [
-        a.flowLoud - start.flowLoud,
-        a.flowLow - start.flowLow,
-        a.flowHigh - start.flowHigh,
-        0,
-      ],
-      uLow: pulseVec(a.low, start.low.count),
-      uSnap: pulseVec(a.snap, start.snap.count),
-      uTick: pulseVec(a.tick, start.tick.count),
-      uAny: pulseVec(a.any, start.any.count),
-      uHit: pulseVec(a.hit, start.hit.count),
-      uLowR: a.low.recent,
-      uSnapR: a.snap.recent,
-      uAnyR: a.any.recent,
-      uHitR: a.hit.recent,
       uSpec: spectrumTex.texture,
       uWave: waveTex.texture,
       uHist: historyTex.texture,
-      uC0: palette[0],
-      uC1: palette[1],
-      uC2: palette[2],
-      uC3: palette[3],
-      uP: def.p ?? [0, 0, 0, 0],
-    };
-
-    bindTarget(gl, scene, width, height);
-    programFor(def.shader).draw(uniforms);
+    });
 
     // Bloom: quarter resolution, then an eighth for the wide glow.
     bindTarget(gl, bright, width, height);
@@ -156,13 +133,6 @@ export const createRenderer = (canvas: HTMLCanvasElement): Renderer => {
       uInv: [1 / ew, 1 / eh],
     });
 
-    // The lens reacts to the music: a zoom on the big hits, fringing on the snaps.
-    const [zoomAmount, splitAmount, shakeAmount] = def.lens ?? [1, 1, 1];
-    const hit = Math.exp(-a.hit.since * 7) * a.hit.strength;
-    const snap = Math.exp(-a.snap.since * 9) * a.snap.strength;
-    const angle = hash(a.hit.count + 3) * Math.PI * 2;
-    const shake =
-      0.006 * shakeAmount * Math.exp(-a.hit.since * 10) * a.hit.strength;
     const fade =
       Math.min(1, t / 0.25) *
       Math.min(1, Math.max(0, (TRACK_SECONDS - t) / 0.6));
@@ -173,13 +143,8 @@ export const createRenderer = (canvas: HTMLCanvasElement): Renderer => {
       uBloomA: blurA2.texture,
       uBloomB: blurB2.texture,
       uRes: [width, height],
-      uFx: [
-        0.05 * zoomAmount * hit,
-        (0.004 + 0.022 * snap) * splitAmount,
-        def.bloom ?? 1,
-        0.045,
-      ],
-      uFx2: [Math.cos(angle) * shake, Math.sin(angle) * shake, fade, 0.55],
+      uFx: [shot.zoom, shot.split, shot.bloom, 0.045],
+      uFx2: [shot.shake[0], shot.shake[1], fade, 0.55],
       uSeed: Math.round(t * 60) % 997,
     });
     gl.flush();
