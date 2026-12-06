@@ -21,6 +21,24 @@ analysis of the track, so the picture moves with the sound.
 npx remotion render GbbVisualizer out/gbb21-elimination-720p.mp4 --jpeg-quality=95 --crf=17
 ```
 
+Audio timing: in the file Remotion writes, the audio sits 65.7 ms (3153 samples
+at 48 kHz) behind the picture when decoded with ffmpeg. That is 1105 samples of
+MP3 decoder delay plus 2048 samples of AAC priming. The analysis is aligned to
+ffmpeg's decode of the MP3, so the delivery file takes its audio straight from
+the source track, which measures 0 samples of offset:
+
+```bash
+ffmpeg -i out/gbb21-elimination-720p.mp4 -i public/audio/gbb21-elimination.mp3 \
+  -map 0:v:0 -map 1:a:0 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
+  -c:a aac -b:a 256k -movflags +faststart -shortest out/gbb21-elimination-720p-final.mp4
+```
+
+The measurement relies on the player honouring the MP4 edit list, as ffmpeg
+does. Other players were not tested.
+
+Render cost in a 4-core cloud container without a GPU: 35 minutes for the
+Remotion render (725 MB), 5 minutes for the delivery encode (231 MB).
+
 Stills for review (frames are seconds × 60):
 
 ```bash
