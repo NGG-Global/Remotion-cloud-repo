@@ -72,6 +72,28 @@ renders on demand and publishes the file as a downloadable artifact:
 The **Run workflow** button only appears once this workflow exists on the
 repository's default branch, so merge it there first.
 
+## Her Majesty (kinetic typography)
+
+`HerMajesty` is a 24.5-second kinetic-typography film: one scene per sung line,
+every word placed on the frame it is sung on, built from type, calligrams and
+flat illustration only. Source lives in `src/majesty/`; fonts and the grain
+texture in `public/majesty/`.
+
+```bash
+npm run render:hq -- HerMajesty out/her-majesty.mp4
+```
+
+**The recording is not in the repository.** It is a commercial release and is
+git-ignored on purpose. Place a licensed copy at
+`public/majesty/her-majesty.mp3` before rendering; without it the render fails
+on the missing audio file. For the same reason the composition is not offered
+in the GitHub Actions render workflow.
+
+Word timings are in `src/majesty/lyrics.ts`, in seconds. They were taken from
+local speech recognition and then corrected by hand against a spectrogram, so
+they are tied to this specific master: a different edit or remaster of the
+track needs the cue table re-checked.
+
 ## Scripts
 
 | Script                     | What it does                                          |

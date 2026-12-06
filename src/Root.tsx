@@ -43,6 +43,7 @@ import { JACK_THE_RIPPER_DURATION, JackTheRipper } from "./doc/JackTheRipper";
 import { GACY_DURATION, GacyDocumentary } from "./gacy/GacyDocumentary";
 import { RigSheet } from "./gacy/dev/RigSheet";
 import { SetTest } from "./gacy/dev/SetTest";
+import { HER_MAJESTY_DURATION, HerMajesty } from "./majesty/HerMajesty";
 import { TinyTempoAd, TINY_TEMPO_AD_DURATION } from "./tiny-tempo/TinyTempoAd";
 import { FORMAT, seconds } from "./theme";
 
@@ -176,6 +177,13 @@ export const RemotionRoot: React.FC = () => {
         id="TinyTempoAd"
         component={TinyTempoAd}
         durationInFrames={TINY_TEMPO_AD_DURATION}
+        {...FORMAT}
+      />
+
+      <Composition
+        id="HerMajesty"
+        component={HerMajesty}
+        durationInFrames={HER_MAJESTY_DURATION}
         {...FORMAT}
       />
 

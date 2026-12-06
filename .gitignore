@@ -20,3 +20,7 @@ out
 
 # Alignment diagnostics written by tools/align-srt.mjs
 *.aligned.json
+
+# Licensed music supplied per project. The recording is not ours to
+# redistribute, so it stays out of the repository; see README ("Her Majesty").
+public/majesty/her-majesty.mp3
