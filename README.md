@@ -420,6 +420,38 @@ npx remotion still Calibration out/grid.png --props='{"screen":"settings"}'
 npx remotion still RegionCheck out/map.png  --props='{"screen":"settings"}'
 ```
 
+## R sampling lesson
+
+`RSampling` is a 9:28 Hebrew lesson for week 3 of a programming-foundations
+course in psychology: generating and sampling data in R (`seq`, `sample`,
+strings, `rnorm`, `runif`, and an introduction to the Bernoulli distribution).
+It is cut to `public/audio/r-sampling-narration.mp3` and lives in
+`src/rsampling/`, with its own palette and code face so it does not borrow the
+look of the Claude series.
+
+```bash
+npx remotion render RSampling out/r-sampling-week3.mp4 --gl=angle
+```
+
+`--gl=angle` overrides the SwiftShader backend that `remotion.config.ts` sets
+for the three.js documentary. This lesson uses no WebGL, and on a machine
+without a GPU the override renders it several times faster with the same
+picture.
+
+**Every cue is a second of the narration.** Shots are `<Shot from to>` blocks
+and everything inside them reads `useT()`, the absolute narration time, so a
+cue in the code can be checked against the transcript directly.
+
+**Every console output on screen is real R output.** `tools/r/rsampling-examples.R`
+reproduces all of it (R 4.3.3) and `src/rsampling/data/output.ts` holds the
+results. Random draws come from fixed seeds that are never shown, so a student
+running the same call will get different numbers, as they should. The `runif`
+seed was chosen so the output contains the two values the narrator reads aloud.
+
+**The narration track ends mid-sentence** at 9:28, during the comparison of
+the Bernoulli and binomial distributions. The picture fades out with it and
+shows no code for that section, since the voice never reaches any.
+
 ## Starter examples
 
 `TitleCard` and `Explainer` are the minimal compositions this project started

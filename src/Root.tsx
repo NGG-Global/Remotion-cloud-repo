@@ -43,6 +43,7 @@ import { JACK_THE_RIPPER_DURATION, JackTheRipper } from "./doc/JackTheRipper";
 import { GACY_DURATION, GacyDocumentary } from "./gacy/GacyDocumentary";
 import { RigSheet } from "./gacy/dev/RigSheet";
 import { SetTest } from "./gacy/dev/SetTest";
+import { RSampling, R_SAMPLING_DURATION } from "./rsampling/RSampling";
 import { TinyTempoAd, TINY_TEMPO_AD_DURATION } from "./tiny-tempo/TinyTempoAd";
 import { FORMAT, seconds } from "./theme";
 
@@ -94,6 +95,13 @@ export const RemotionRoot: React.FC = () => {
         id="ClaudeReach"
         component={ClaudeReach}
         durationInFrames={CLAUDE_REACH_DURATION}
+        {...FORMAT}
+      />
+
+      <Composition
+        id="RSampling"
+        component={RSampling}
+        durationInFrames={R_SAMPLING_DURATION}
         {...FORMAT}
       />
 

@@ -21,6 +21,7 @@ on:
           - ClaudeContext
           - ClaudeFiles
           - ClaudeReach
+          - RSampling
           - TitleCard
           - Explainer
       quality:
