@@ -45,8 +45,15 @@ ffmpeg -i out/gbb21-elimination-720p.mp4 -i public/audio/gbb21-elimination.mp3 \
 The measurement relies on the player honouring the MP4 edit list, as ffmpeg
 does. Other players were not tested.
 
-Render cost in a 4-core cloud container without a GPU: 35 minutes for the
-Remotion render (725 MB), 5 minutes for the delivery encode (231 MB).
+Render cost in a 4-core cloud container without a GPU:
+
+| Film            | Remotion render    | Delivery encode   |
+| --------------- | ------------------ | ----------------- |
+| `GbbBlob`       | 54 minutes, 773 MB | 5 minutes, 214 MB |
+| `GbbVisualizer` | 35 minutes, 725 MB | 5 minutes, 231 MB |
+
+The same ffmpeg command, with the file names changed, makes the delivery file
+for either film.
 
 Stills for review (frames are seconds × 60):
 
