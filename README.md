@@ -94,6 +94,30 @@ local speech recognition and then corrected by hand against a spectrogram, so
 they are tied to this specific master: a different edit or remaster of the
 track needs the cue table re-checked.
 
+## Lazing on a Sunday Afternoon (kinetic typography)
+
+`Lazing` is a 68.4-second kinetic-typography film built the same way as
+`HerMajesty`: one scene per day of the week in the lyric, every word placed on
+the frame it is sung on, drawn with type, calligrams and flat illustration
+only. Source lives in `src/lazing/`; the one extra typeface (Limelight, OFL)
+is in `public/lazing/fonts/`, and the film reuses the `majesty` font set.
+
+```bash
+npm run render:hq -- Lazing out/lazing-on-a-sunday-afternoon.mp4
+```
+
+**The recording is not in the repository.** It is a commercial release and is
+git-ignored on purpose. Place a licensed copy at `public/lazing/lazing.mp3`
+before rendering. The cue table assumes the file used here, which opens with
+about 6.5 seconds of silence; `LEAD` in `src/lazing/lyrics.ts` skips 6.2 of
+them. A copy with a different lead-in needs `LEAD` adjusted, and every cue
+moves with it.
+
+The lyric wording in `src/lazing/lyrics.ts` and the scenes came from local
+speech recognition, with the timings corrected by hand against a spectrogram.
+The wording has not been checked against a licensed lyric sheet and should be
+before the film is shown outside the team.
+
 ## Scripts
 
 | Script                     | What it does                                          |
@@ -187,13 +211,13 @@ interpolated colour) has to be an inline style.
 
 ## The Claude explainer series
 
-| Composition     | Episode | Length | Subject                                                         |
-| --------------- | ------- | ------ | --------------------------------------------------------------- |
-| `ClaudeIntro`   | 1       | 3:40   | What Claude is for, which tasks suit it, where not to use it    |
-| `ClaudeSetup`   | 2       | 6:54   | Installing, signing in, the screen, choosing a model, settings  |
-| `ClaudeConnect` | 3       | 4:37   | Connecting to Microsoft 365, and what Claude can and cannot see |
-| `ClaudeContext` | 4       | 5:05   | Giving Claude context, and treating the first answer as a draft |
-| `ClaudeFiles`   | 5       | 3:56   | Files in a conversation, and where Chat stops and Cowork starts |
+| Composition     | Episode | Length | Subject                                                               |
+| --------------- | ------- | ------ | --------------------------------------------------------------------- |
+| `ClaudeIntro`   | 1       | 3:40   | What Claude is for, which tasks suit it, where not to use it          |
+| `ClaudeSetup`   | 2       | 6:54   | Installing, signing in, the screen, choosing a model, settings        |
+| `ClaudeConnect` | 3       | 4:37   | Connecting to Microsoft 365, and what Claude can and cannot see       |
+| `ClaudeContext` | 4       | 5:05   | Giving Claude context, and treating the first answer as a draft       |
+| `ClaudeFiles`   | 5       | 3:56   | Files in a conversation, and where Chat stops and Cowork starts       |
 | `ClaudeReach`   | 6       | 3:04   | Pulling from Microsoft 365 by asking, and the Teams-transcript caveat |
 
 ```bash
@@ -455,11 +479,11 @@ Level-end star animation for TinyTempo, authored here so the motion can be
 scrubbed at 60 fps before it is sampled in Phaser. Same `f(t)` pose lives in
 `src/motion/starReveal.ts` and TinyTempo's `src/ui/starReveal.ts`.
 
-| Composition          | Size       | What it shows                                      |
-| -------------------- | ---------- | -------------------------------------------------- |
-| `StarReveal`         | 1920×1080  | Three-star stamp (props: `earned` 0–3)             |
-| `StarRevealPortrait` | 720×1280   | The same beat in the game's portrait frame         |
-| `StarRevealGallery`  | 1920×1080  | 3, 2, 1 and 0 stars in one take                    |
+| Composition          | Size      | What it shows                              |
+| -------------------- | --------- | ------------------------------------------ |
+| `StarReveal`         | 1920×1080 | Three-star stamp (props: `earned` 0–3)     |
+| `StarRevealPortrait` | 720×1280  | The same beat in the game's portrait frame |
+| `StarRevealGallery`  | 1920×1080 | 3, 2, 1 and 0 stars in one take            |
 
 ```bash
 npx remotion render StarReveal out/star-reveal.mp4
