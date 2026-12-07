@@ -4,14 +4,14 @@
 import React from "react";
 import { Choir } from "./band/Choir";
 import { Drums } from "./band/Drums";
-import { Guitar } from "./band/Guitar";
+import { Guitar, ringing } from "./band/Guitar";
 import { Keys } from "./band/Keys";
 import { Buddy, ink } from "./band/parts";
 import { H, W } from "./Ground";
 import { backOut, decay, ramp } from "./math";
 import { Palette } from "./palette";
 import type { StageId } from "./shots";
-import { hit, lastPitch, level } from "./song";
+import { hit, level } from "./song";
 
 type StageProps = { t: number; pal: Palette; from: number; to: number };
 
@@ -20,7 +20,7 @@ const GuitarHero: React.FC<StageProps & { bass?: boolean }> = ({
   pal,
   bass = false,
 }) => {
-  const heard = lastPitch(bass ? "bass" : "lead", t, 0.6);
+  const { note, age } = ringing(bass ? "bass" : "guitar", t);
   const lean = Math.sin(t * 1.3) * 2.5 + decay(hit("snare", t).since, 7) * 1.5;
   return (
     <g>
@@ -32,7 +32,7 @@ const GuitarHero: React.FC<StageProps & { bass?: boolean }> = ({
         pal={pal}
         scale={bass ? 1.25 : 1.3}
         look={[-0.8, -0.6]}
-        open={heard.age < 0.15 ? 0.5 + level.other(t) * 0.5 : 0}
+        open={note ? 0.3 + 0.45 * decay(age, 3) : 0}
         r={Math.sin(t * 2.6) * 5}
         color={bass ? "#FFFFFF" : undefined}
       />
@@ -101,8 +101,8 @@ const Band: React.FC<StageProps> = ({ t, pal, from }) => {
       color: pal.fills[0],
       bump: decay(hit("snare", t).since, 9),
       body: (
-        <g transform="translate(310,236) scale(0.5)">
-          <Keys t={t} pal={pal} />
+        <g transform="translate(310,150) scale(0.5)">
+          <Keys t={t} pal={pal} buddy={false} />
         </g>
       ),
     },
@@ -167,7 +167,7 @@ export const Stage: React.FC<StageProps & { stage: StageId }> = (props) => {
     case "keys":
       return (
         <g transform={camera}>
-          <g transform="translate(640,505) scale(1.02)">
+          <g transform="translate(640,376) scale(1.02)">
             <Keys t={t} pal={pal} />
           </g>
         </g>
@@ -177,18 +177,6 @@ export const Stage: React.FC<StageProps & { stage: StageId }> = (props) => {
         <g transform={camera}>
           <g transform="translate(640,400) scale(1.5)">
             <Choir t={t} pal={pal} />
-          </g>
-        </g>
-      );
-    case "duo":
-      // Guitar over keys: the lick and the chords under it.
-      return (
-        <g transform={camera}>
-          <g transform="translate(640,548) scale(0.86)">
-            <Keys t={t} pal={pal} buddy={false} />
-          </g>
-          <g transform="translate(330,215) rotate(-7) scale(0.8)">
-            <Guitar t={t} pal={pal} />
           </g>
         </g>
       );
@@ -202,7 +190,7 @@ export const Stage: React.FC<StageProps & { stage: StageId }> = (props) => {
           <g transform="translate(150,585) rotate(-8) scale(0.5)">
             <Guitar t={t} pal={pal} notes={false} />
           </g>
-          <g transform="translate(980,600) scale(0.42)">
+          <g transform="translate(980,575) scale(0.42)">
             <Keys t={t} pal={pal} buddy={false} />
           </g>
           <Buddy

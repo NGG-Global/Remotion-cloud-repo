@@ -24,7 +24,6 @@ export type StageId =
   | "keys"
   | "band"
   | "choir"
-  | "duo"
   | "bow"
   /** Nothing on stage: a ground for a caption. */
   | "empty";

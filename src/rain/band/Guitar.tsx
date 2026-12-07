@@ -1,20 +1,30 @@
 /**
- * An electric guitar or a bass, drawn lying with the neck to the right.
+ * An electric guitar or a bass, drawn lying with the neck to the right, played
+ * from the transcription of its stem.
  *
- * The fretting glove goes where the tracked pitch says the note is, the played
- * string only vibrates between that fret and the bridge, and the picking glove
- * strikes on every new note.
+ * The fretting hand comes up from under the neck and stays where it is until a
+ * note is out of its reach; then it slides, and arrives on the note. A finger
+ * goes down on the string and fret of each note for as long as the note lasts,
+ * and pushes the string aside when the note is bent. Only a string that was
+ * picked moves, and it rings down as the note does.
  */
 import React from "react";
-import { decay, hash, lerp, ramp } from "../math";
+import { decay, hash, lerp, ramp, smooth, TAU } from "../math";
+import {
+  bendAt,
+  Fretted,
+  glide,
+  LineId,
+  LINES,
+  neighbours,
+  sounding,
+} from "../notes";
 import { Palette } from "../palette";
-import { lastPitch, level, Line, pitch, SONG_SECONDS } from "../song";
 import { DARK_WOOD, Glove, ink, METAL, Quaver, WOOD } from "./parts";
 
 type Spec = {
-  line: Line;
-  /** MIDI note of each open string, lowest (drawn on top) first. */
-  open: number[];
+  who: LineId;
+  strings: number;
   /** Bridge and nut along the x axis. */
   bridge: number;
   nut: number;
@@ -22,97 +32,115 @@ type Spec = {
   /** Half the spread of the strings at the bridge and at the nut. */
   spreadBridge: number;
   spreadNut: number;
-  /** The frets a player would rather use, lowest and highest. */
-  comfort: [number, number];
   thickness: [number, number];
+  /** Where the string is picked. */
+  pick: number;
+  /** How far a string swings when it is picked hard. */
+  swing: number;
 };
 
 const GUITAR: Spec = {
-  line: "lead",
-  open: [40, 45, 50, 55, 59, 64],
+  who: "guitar",
+  strings: 6,
   bridge: -70,
   nut: 600,
   frets: 21,
   spreadBridge: 24,
   spreadNut: 16,
-  comfort: [5, 17],
   thickness: [4.2, 1.8],
+  pick: 33,
+  swing: 5,
 };
 
 const BASS: Spec = {
-  line: "bass",
-  open: [28, 33, 38, 43],
+  who: "bass",
+  strings: 4,
   bridge: -80,
   nut: 680,
   frets: 20,
   spreadBridge: 24,
   spreadNut: 17,
-  comfort: [0, 9],
   thickness: [6.5, 4],
+  pick: 10,
+  swing: 7,
 };
 
 const fretX = (spec: Spec, n: number) =>
   spec.nut - (spec.nut - spec.bridge) * (1 - Math.pow(2, -n / 12));
 
-/** Where on the neck a note is played: the string, and the fret on it. */
-const finger = (spec: Spec, midi: number) => {
-  const [lo, hi] = spec.comfort;
-  const want = (lo + hi) / 2;
-  let best = { string: 0, fret: 0, cost: Infinity };
-  spec.open.forEach((open, string) => {
-    const fret = Math.round(midi) - open;
-    if (fret < 0 || fret > spec.frets) return;
-    const cost = Math.abs(fret - want) + (fret < lo || fret > hi ? 6 : 0);
-    if (cost < best.cost) best = { string, fret, cost };
+/** The longest the hand takes to slide to a new place on the neck. */
+const SLIDE = 0.28;
+/** A finger is on its way this long before its note, and off this long after. */
+const REACH = 0.07;
+const LET_GO = 0.07;
+/** Pixels a string is pushed aside for a semitone of bend. */
+const PUSH = 6;
+/** The pick waits this far from the string, on one side or the other. */
+const CLEAR = 8;
+/** Two notes closer than this are picked down and up; slower ones all down. */
+const ALTERNATE = 0.4;
+
+/** Which way the pick crosses the string on each note: 1 is away from the player. */
+const strokes = (notes: Fretted[]): number[] => {
+  const out: number[] = [];
+  notes.forEach((n, i) => {
+    out.push(i > 0 && n.t - notes[i - 1].t < ALTERNATE ? -out[i - 1] : 1);
   });
-  if (best.cost === Infinity) {
-    // Out of range: the nearest end of the nearest string.
-    const string = midi < spec.open[0] ? 0 : spec.open.length - 1;
-    return { string, fret: midi < spec.open[0] ? 0 : spec.frets };
-  }
-  return best;
+  return out;
 };
 
-type Note = { t: number; midi: number };
-
-/** The single-note line, cut into notes: a new one whenever the pitch moves. */
-const notesOf = (line: Line): Note[] => {
-  const out: Note[] = [];
-  let prev = 0;
-  for (let t = 0; t < SONG_SECONDS; t += 1 / 30) {
-    const m = Math.round(pitch(line, t));
-    if (
-      m !== 0 &&
-      m !== prev &&
-      (!out.length || t - out[out.length - 1].t > 0.1)
-    ) {
-      out.push({ t, midi: m });
-    }
-    prev = m;
+/** A few of the notes let a quaver go: one at most every half second. */
+const released = (notes: Fretted[]): Fretted[] => {
+  const out: Fretted[] = [];
+  for (const n of notes) {
+    if (!out.length || n.t - out[out.length - 1].t >= 0.5) out.push(n);
   }
   return out;
 };
 
-const NOTES: Record<"lead" | "bass", Note[]> = {
-  lead: notesOf("lead"),
-  bass: notesOf("bass"),
+const PLAY = {
+  guitar: {
+    strokes: strokes(LINES.guitar.notes),
+    released: released(LINES.guitar.notes),
+    picked: LINES.guitar.notes.map((n) => [n.t, n.string]),
+  },
+  bass: {
+    strokes: strokes(LINES.bass.notes),
+    released: released(LINES.bass.notes),
+    picked: LINES.bass.notes.map((n) => [n.t, n.string]),
+  },
 };
 
-/** The notes of a line that start inside a stretch of the song. */
-export const notesBetween = (line: "lead" | "bass", from: number, to: number) =>
-  NOTES[line].filter((n) => n.t >= from && n.t < to);
+/** How firmly the finger of a note is down: 0 in the air, 1 on the string. */
+const down = (n: Fretted, t: number) =>
+  smooth(ramp(t, n.t - REACH, n.t)) *
+  (1 - smooth(ramp(t, n.end, n.end + LET_GO)));
 
-const noteAt = (line: "lead" | "bass", t: number) => {
-  const list = NOTES[line];
-  let lo = 0;
-  let hi = list.length;
-  while (lo < hi) {
-    const mid = (lo + hi) >> 1;
-    if (list[mid].t <= t) lo = mid + 1;
-    else hi = mid;
-  }
-  return { index: lo - 1, note: list[lo - 1] as Note | undefined };
+/** The note that is ringing on the instrument, if any, and for how long. */
+export const ringing = (who: LineId, t: number) => {
+  const now = sounding(LINES[who], t);
+  const note = now[now.length - 1] as Fretted | undefined;
+  return { note, age: note ? t - note.t : 99 };
 };
+
+const Finger: React.FC<{
+  from: [number, number];
+  to: [number, number];
+  pal: Palette;
+}> = ({ from, to, pal }) => (
+  <g>
+    <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} {...ink(pal, 18)} />
+    <line
+      x1={from[0]}
+      y1={from[1]}
+      x2={to[0]}
+      y2={to[1]}
+      stroke="#FFFFFF"
+      strokeWidth={10.5}
+      strokeLinecap="round"
+    />
+  </g>
+);
 
 const BODY =
   "M176,-112 C120,-152 40,-128 -20,-132 C-110,-140 -242,-150 -246,-20 C-250,112 -150,166 -40,150 C20,142 50,120 95,128 C130,134 162,110 150,84 C120,70 110,52 110,30 L110,-30 C110,-60 136,-80 176,-112Z";
@@ -127,24 +155,25 @@ export const Guitar: React.FC<{
   bass?: boolean;
   /** Body colour. */
   color?: string;
-  /** Draw the notes flying off the strings. */
+  /** Draw the notes floating off the strings. */
   notes?: boolean;
 }> = ({ t, pal, bass = false, color, notes = true }) => {
   const spec = bass ? BASS : GUITAR;
-  const line = spec.line as "lead" | "bass";
-  const n = spec.open.length;
-  const loud = bass ? level.bass(t) : level.other(t);
-  const heard = lastPitch(spec.line, t, 1.2);
-  const { index, note } = noteAt(line, t);
-  const age = note ? t - note.t : 99;
-  const playing = heard.midi > 0 && heard.age < 0.5;
-  const at = heard.midi > 0 ? finger(spec, heard.midi) : null;
+  const line = LINES[spec.who];
+  const play = PLAY[spec.who];
+  const n = spec.strings;
 
   const stringY = (s: number, x: number) => {
     const k = (x - spec.bridge) / (spec.nut - spec.bridge);
     const f = n > 1 ? s / (n - 1) - 0.5 : 0;
     return lerp(f * 2 * spec.spreadBridge, f * 2 * spec.spreadNut, k);
   };
+  /** A bent string is pushed towards the middle of the neck. */
+  const pushed = (note: Fretted) =>
+    bendAt(note, t) *
+    PUSH *
+    down(note, t) *
+    (note.fret === 0 ? 0 : note.string >= n / 2 ? -1 : 1);
 
   const body = color ?? pal.fills[3];
   const neckEnd = fretX(spec, spec.frets + 0.6);
@@ -184,113 +213,154 @@ export const Guitar: React.FC<{
       );
     });
 
+  // The strings: the last note picked on each one, while it still rings.
+  const heard = sounding(line, t, 0, 0.35);
   const strings = [];
   for (let s = 0; s < n; s++) {
-    const active = playing && at?.string === s;
-    const stop =
-      active && at ? fretX(spec, Math.max(at.fret - 0.35, 0)) : spec.nut;
-    const amp = active
-      ? (3 + 7 * loud) * (0.45 + 0.55 * decay(age, 2.5))
-      : 0.4 + 1.6 * loud * hash(s, 3);
-    const rate = 60 + s * 9;
-    const points: string[] = [];
-    const steps = 22;
-    for (let k = 0; k <= steps; k++) {
-      const u = k / steps;
-      const x = lerp(spec.bridge, stop, u);
-      const swing =
-        amp *
-        (Math.sin(Math.PI * u) * Math.sin(t * rate + s) +
-          0.35 * Math.sin(2 * Math.PI * u) * Math.sin(t * rate * 1.9 + s * 2));
-      points.push(
-        `${k ? "L" : "M"}${x.toFixed(1)},${(stringY(s, x) + swing).toFixed(1)}`,
-      );
-    }
-    if (stop < spec.nut) points.push(`L${spec.nut},${stringY(s, spec.nut)}`);
-    points.push(
-      `L${spec.nut + 46 + ((s * 86) / n) * (bass ? 1.2 : 1)},${stringY(s, spec.nut) * 1.3}`,
-    );
+    const note = [...heard].reverse().find((h) => h.string === s);
     const width = lerp(
       spec.thickness[0],
       spec.thickness[1],
       n > 1 ? s / (n - 1) : 0,
     );
+    const head = `L${spec.nut + 46 + ((s * 86) / n) * (bass ? 1.2 : 1)},${stringY(s, spec.nut) * 1.3}`;
+    const yBridge = stringY(s, spec.bridge);
+    const yNut = stringY(s, spec.nut);
+    if (!note) {
+      strings.push(
+        <path
+          key={s}
+          d={`M${spec.bridge},${yBridge} L${spec.nut},${yNut} ${head}`}
+          fill="none"
+          stroke="#F4F1EA"
+          strokeWidth={width}
+          strokeLinejoin="round"
+        />,
+      );
+      continue;
+    }
+    const age = t - note.t;
+    const stop = note.fret ? fretX(spec, note.fret - 0.3) : spec.nut;
+    const yStop = stringY(s, stop) + pushed(note);
+    const swing =
+      spec.swing *
+      (0.55 + 0.45 * note.strength) *
+      Math.exp(-age / 1.3) *
+      decay(t - note.end, 16);
+    const mx = (spec.bridge + stop) / 2;
+    const my = (yBridge + yStop) / 2;
+    // The blur of the string, and the string itself swinging inside it.
+    const blur = `M${spec.bridge},${yBridge} Q${mx},${my - 2 * swing} ${stop.toFixed(1)},${yStop.toFixed(1)} Q${mx},${my + 2 * swing} ${spec.bridge},${yBridge}Z`;
+    const now = my + 1.5 * swing * Math.cos(TAU * 7.5 * age);
     strings.push(
-      <path
-        key={s}
-        d={points.join(" ")}
-        fill="none"
-        stroke={active ? pal.fills[1] : "#F4F1EA"}
-        strokeWidth={active ? width + 1.5 : width}
-        strokeLinejoin="round"
+      <g key={s}>
+        <path d={blur} fill={pal.fills[1]} opacity={0.45} />
+        <path
+          d={`M${spec.bridge},${yBridge} Q${mx},${now.toFixed(1)} ${stop.toFixed(1)},${yStop.toFixed(1)} L${spec.nut},${yNut} ${head}`}
+          fill="none"
+          stroke={pal.fills[1]}
+          strokeWidth={width + 1.2}
+          strokeLinejoin="round"
+        />
+      </g>,
+    );
+  }
+
+  // The fretting hand: four fingers over four frets, from under the neck.
+  const at = glide(line.hand, t, SLIDE);
+  const reach = sounding(line, t, REACH, LET_GO);
+  const first = fretX(spec, at - 0.35);
+  const fourth = fretX(spec, at + 2.65);
+  const palmX = (first + fourth) / 2;
+  const palmY = half(palmX) + 36;
+  const palm = (
+    <g>
+      <rect
+        x={palmX - 21}
+        y={palmY + 6}
+        width={42}
+        height={46}
+        rx={9}
+        fill="#FFFFFF"
+        {...ink(pal, 4.5)}
+      />
+      <ellipse
+        cx={palmX}
+        cy={palmY}
+        rx={(first - fourth) / 2 + 17}
+        ry={25}
+        fill="#FFFFFF"
+        {...ink(pal, 4.5)}
+      />
+    </g>
+  );
+  const fingers = [];
+  for (let f = 0; f < 4; f++) {
+    const restX = fretX(spec, at + f - 0.35);
+    let tip: [number, number] = [restX, half(restX) - 4];
+    let firm = 0;
+    for (const note of reach) {
+      const d = note.finger === f ? down(note, t) : 0;
+      if (d <= firm) continue;
+      firm = d;
+      const x = fretX(spec, note.fret - 0.35);
+      tip = [
+        lerp(restX, x, d),
+        lerp(half(restX) - 4, stringY(note.string, x) + pushed(note), d),
+      ];
+    }
+    fingers.push(
+      <Finger
+        key={f}
+        from={[lerp(restX, palmX, 0.3), palmY - 8]}
+        to={tip}
+        pal={pal}
       />,
     );
   }
 
-  // The fretting glove, with one finger down on the string.
-  let fretHand: React.ReactNode = null;
-  if (at) {
-    const x = fretX(spec, Math.max(at.fret - 0.5, 0.3));
-    const y = stringY(at.string, x);
-    const vibrato = playing
-      ? Math.sin(t * 34) * 2.2 * ramp(heard.age === 0 ? age : 0, 0.15, 0.4)
-      : 0;
-    const press = heard.age < 0.4 ? 0 : -10 * ramp(heard.age, 0.4, 0.9);
-    const top = -half(x) - 30;
-    fretHand = (
-      <g>
-        <line
-          x1={x}
-          y1={top + 8}
-          x2={x}
-          y2={y + vibrato + press}
-          {...ink(pal, 19)}
-        />
-        <line
-          x1={x}
-          y1={top + 8}
-          x2={x}
-          y2={y + vibrato + press}
-          stroke="#FFFFFF"
-          strokeWidth={11}
-          strokeLinecap="round"
-        />
-        <Glove x={x - 4} y={top + press} pal={pal} r={184} scale={1.25} />
-      </g>
-    );
+  // The picking hand: over the string of the next note, and through it on time.
+  const { index, last, next } = neighbours(line.notes, t);
+  const pickAt = glide(play.picked, t, 0.16);
+  let side = -CLEAR;
+  let lift = 0;
+  if (last) {
+    const stroke = play.strokes[index];
+    side = lerp(-stroke, stroke, smooth((t - last.t) / 0.05)) * CLEAR;
+    if ((next ? play.strokes[index + 1] : 1) === stroke) {
+      // Back over the string for the next stroke, clear of it this time.
+      const back = smooth((t - last.t - 0.14) / 0.2);
+      side = lerp(side, -stroke * CLEAR, back);
+      lift = Math.sin(Math.PI * back);
+    }
   }
+  const pickX = spec.pick + lift * 9;
+  const pickY = stringY(pickAt, spec.pick) + side;
+  const struck = last ? decay(t - last.t, 14) * play.strokes[index] : 0;
 
-  // The picking glove strikes down and up in turn.
-  const pickX = bass ? 30 : 34;
-  const target = at ? stringY(at.string, pickX) : 0;
-  const strike = decay(age, 12) * (index % 2 ? 1 : -1);
-  const pickY = target + strike * 20 + Math.sin(t * 3) * 3 + 26;
-
-  const flying = [];
+  const floating = [];
   if (notes) {
-    for (const nt of notesBetween(line, t - 1.9, t)) {
-      const a = t - nt.t;
-      const k = a / 1.9;
-      const seed = nt.t * 13.7;
-      const x =
-        -30 +
-        hash(seed, 1) * 120 +
-        a * (40 + 60 * hash(seed, 2)) +
-        Math.sin(a * 5 + seed) * 16;
-      const y =
-        -70 -
-        a * (120 + 70 * hash(seed, 3)) -
-        (nt.midi - (bass ? 36 : 66)) * 2.5;
-      flying.push(
+    for (const note of play.released) {
+      const a = t - note.t;
+      if (a < 0) break;
+      if (a > 1.7) continue;
+      const seed = note.t * 13.7;
+      floating.push(
         <Quaver
-          key={nt.t}
-          x={x}
-          y={y}
+          key={note.t}
+          x={
+            spec.pick -
+            60 +
+            hash(seed, 1) * 90 +
+            a * 26 +
+            Math.sin(a * 2.4 + seed) * 9
+          }
+          y={-84 - a * 78}
           pal={pal}
-          color={pal.fills[Math.abs(nt.midi) % pal.fills.length]}
-          scale={(0.75 + 0.45 * hash(seed, 4)) * Math.min(1, a / 0.1 + 0.2)}
-          r={Math.sin(a * 4 + seed) * 16}
-          opacity={1 - ramp(k, 0.75, 1)}
+          color={pal.fills[note.midi % pal.fills.length]}
+          scale={0.85 * smooth(a / 0.18)}
+          r={Math.sin(a * 2 + seed) * 10}
+          opacity={1 - ramp(a, 1.1, 1.7)}
           double={hash(seed, 5) > 0.6}
         />,
       );
@@ -322,13 +392,11 @@ export const Guitar: React.FC<{
     );
   }
 
-  const pulse = 1 + 0.025 * decay(age, 8);
   return (
     <g>
-      <g transform={`scale(${pulse})`}>
-        <path d={bass ? BASS_BODY : BODY} fill={body} {...ink(pal, 7)} />
-        {bass ? null : <path d={GUARD} fill="#FFF8E7" {...ink(pal, 4)} />}
-      </g>
+      <path d={bass ? BASS_BODY : BODY} fill={body} {...ink(pal, 7)} />
+      {bass ? null : <path d={GUARD} fill="#FFF8E7" {...ink(pal, 4)} />}
+      {palm}
       {/* Neck and head. */}
       <path
         d={`M${spec.nut - 4},${-spec.spreadNut - 6} C${spec.nut + 30},${-spec.spreadNut - 10} ${spec.nut + 40},-44 ${spec.nut + 70},-46 L${spec.nut + (bass ? 172 : 150)},-40 C${spec.nut + (bass ? 196 : 172)},-36 ${spec.nut + (bass ? 196 : 172)},-8 ${spec.nut + (bass ? 172 : 150)},2 C${spec.nut + 110},16 ${spec.nut + 60},${spec.spreadNut + 12} ${spec.nut - 4},${spec.spreadNut + 6}Z`}
@@ -383,30 +451,29 @@ export const Guitar: React.FC<{
           <line
             x1={x}
             y1={y}
-            x2={x + 8 * Math.cos(k + loud * 2)}
-            y2={y - 8 * Math.sin(k + loud * 2)}
+            x2={x + 8 * Math.cos(k)}
+            y2={y - 8 * Math.sin(k)}
             {...ink(pal, 3)}
           />
         </g>
       ))}
       {strings}
-      {fretHand}
+      {fingers}
       <g>
         <path
-          d={`M${pickX - 6},${pickY - 18} L${pickX + 6},${pickY - 18} L${pickX},${pickY - 34}Z`}
+          d={`M${pickX - 7},${pickY - 17} L${pickX + 7},${pickY - 17} L${pickX},${pickY + 1}Z`}
           fill={pal.fills[1]}
           {...ink(pal, 3)}
         />
         <Glove
           x={pickX}
-          y={pickY}
+          y={pickY - 31}
           pal={pal}
-          r={8 + strike * 14}
-          flip={-1}
+          r={180 + struck * 7}
           scale={1.25}
         />
       </g>
-      {flying}
+      {floating}
     </g>
   );
 };

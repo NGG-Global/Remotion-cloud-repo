@@ -43,23 +43,31 @@ REBUNDLE=1 node tools/stills.mjs RainDown out/qa 1 990,1986,7500 .cache/bundle
 
 ## From the track to the data
 
-Three files in `src/rain/data/` are computed; they are committed, so the tools
+Four files in `src/rain/data/` are computed; they are committed, so the tools
 only have to run again if the track or the lyric changes.
 
-1. **Stems.** `python3 -m demucs -n htdemucs -o <dir> public/audio/rain-down.mp3`
-   splits the track into drums, bass, vocals and "other" (guitar and keyboards).
+1. **Stems.** The track is split twice with demucs:
+   `python3 -m demucs -n htdemucs -o <dir> public/audio/rain-down.mp3` gives
+   drums, bass, vocals and "other"; `-n htdemucs_6s` also gives the guitar and
+   the piano on their own, which leaves pads and organ in its "other".
 2. **`song.json`**, from `tools/analyze-song.py <dir>/htdemucs/rain-down`:
-   loudness envelopes per stem, the drum hits (kick, snare, tom, hi-hat), the
-   tracked beat, a 61-key semitone map of the "other" stem, and one pitch line
-   each for the lead, the voice and the bass.
-3. **`lines.json`**, from `tools/align-lyrics.py`: a start and an end time for
+   loudness envelopes per stem, the drum hits (kick, snare, tom, hi-hat) and
+   the tracked beat.
+3. **`notes.json`**, from `tools/transcribe-band.py <dir>/htdemucs_6s/rain-down`:
+   what the guitar, the bass and the keyboards play, as notes with a start, an
+   end and a pitch. See "Instruments" below.
+4. **`lines.json`**, from `tools/align-lyrics.py`: a start and an end time for
    every word of `lyrics.txt`. The words are never transcribed; a forced
    aligner (torchaudio's `MMS_FA`) places the given text on the vocal stem,
    line by line, inside the windows in `anchors.json`.
-4. **`fonts.json`**, from `tools/font-metrics.py`: advance widths of the display
+5. **`fonts.json`**, from `tools/font-metrics.py`: advance widths of the display
    faces, so layouts are arithmetic and identical on every render worker.
 
 Python needs: `pip install librosa soundfile demucs torch torchaudio fonttools brotli`.
+The transcription uses Spotify's basic-pitch 0.4.0 on its ONNX model. Its
+package depends on TensorFlow, which had no build for Python 3.13 here, so it
+was installed without it:
+`pip install --no-deps basic-pitch && pip install onnxruntime resampy mir_eval pretty_midi`.
 
 ### How far the word timings can be trusted
 
@@ -86,6 +94,7 @@ Python needs: `pip install librosa soundfile demucs torch torchaudio fonttools b
 | `src/rain/type/Decor.tsx`       | Drawings tied to a word: drops, sparkles, hearts, a sign post ... |
 | `src/rain/band/*.tsx`           | Drums, guitar and bass, keyboard, choir, the characters           |
 | `src/rain/song.ts`, `lyrics.ts` | Read-only access to the data                                      |
+| `src/rain/notes.ts`             | The transcribed notes, and how a hand travels between them        |
 
 Rules the code keeps:
 
@@ -109,20 +118,43 @@ a downpour from the third chorus to the end, easing off in the last bars.
 
 ## Instruments, and what drives them
 
-| On screen     | Driven by                                                   |
-| ------------- | ----------------------------------------------------------- |
-| Drum kit      | Hits detected in the drum stem; toms cycle through a fill   |
-| Guitar        | Rough lead-pitch estimate from the "other" stem (see below) |
-| Bass          | Pitch tracked on the bass stem                              |
-| Keyboard      | Semitone energies of the "other" stem                       |
-| Choir, mouths | Loudness of the vocal stem                                  |
+| On screen     | Driven by                                                 |
+| ------------- | --------------------------------------------------------- |
+| Drum kit      | Hits detected in the drum stem; toms cycle through a fill |
+| Guitar        | Notes transcribed from the guitar stem (394 in the song)  |
+| Bass          | Notes transcribed from the bass stem (289)                |
+| Keyboard      | Notes transcribed from the piano and "other" stems (767)  |
+| Choir, mouths | Loudness of the vocal stem                                |
+
+`tools/transcribe-band.py` turns the raw transcription into a performance a
+player could give, and the film only draws that:
+
+- **Guitar and bass** are read as one line. A held note is often detected in
+  several pieces and these are joined; a weaker note an octave or a twelfth
+  from a stronger one is dropped as an overtone. Each note gets a string and a
+  fret by the cheapest route along the neck. The hand covers four frets and
+  moves only when a note is outside them. For the guitar, how far the pitch is
+  pushed above the fret is sampled thirty times a second, so bends and vibrato
+  show as the finger pushing the string.
+- **Keyboard** notes are shared between two hands. A hand stays where it is
+  while the notes are within four white keys of its middle. A note that no
+  free finger can reach is not played.
+- **On screen** a hand sets off shortly before a note and arrives on it, a
+  finger stays down for the length of the note, and only a string that was
+  picked moves. The solo shots were checked against the stems: two that
+  first showed a guitar while it was silent now show the keyboard.
 
 Known limits:
 
-- The lead guitar shares its stem with pads and piano. The fretting hand
-  follows the lowest strong note from A3 upwards, which is often a chord tone
-  and not the solo line. It looks like playing; it is not a transcription.
-- The keyboard lights up for guitar notes as well, for the same reason.
+- This is an automatic transcription of separated stems and was not checked by
+  ear or against a score. Note starts agree with the onsets of the stems (the
+  median difference on the guitar is 2 ms), but single pitches can be wrong,
+  most likely by an octave, and quiet notes can be missing.
+- The fingering is a plausible one, not the one the guitarist used: the same
+  note can be played in several places on a neck.
+- The guitar is drawn as a single line, so strummed chords show as one note.
+- The keyboard is everything in the piano and "other" stems. Pads, organ and
+  any strings or brass left there are all played by the two hands.
 - Kick and snare leak into each other's detection bands, so some hits are shown
   on both drums.
 - The crash cymbals are a guess: a very strong hi-hat hit with a kick under it.

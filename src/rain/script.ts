@@ -91,7 +91,7 @@ lyric("yeah", {
   box: CENTRE,
   wipe: "circle",
 });
-band(43.15, "guitar", { pal: "plum", wipe: "circle" });
+band(43.15, "keys", { pal: "plum", wipe: "circle" });
 lyric("All this time | I stayed | out of sight", {
   pal: "sky",
   faces: ["anton", "bagel", "bowlby"],
@@ -507,7 +507,7 @@ lyric("Just | let it | rain", {
 
 // ── The last bars ───────────────────────────────────────────────────────────
 band(309.6, "choir", { pal: "night", ground: "bars", wipe: "up", rain: 0.8 });
-band(313.4, "duo", { pal: "teal", ground: "grid", wipe: "slash", rain: 0.5 });
+band(313.4, "keys", { pal: "teal", ground: "grid", wipe: "slash", rain: 0.5 });
 band(316.9, "bow", { pal: "plum", wipe: "circle", rain: 0.25 });
 
 export const SHOTS = finish();
