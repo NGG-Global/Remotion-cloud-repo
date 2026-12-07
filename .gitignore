@@ -20,3 +20,6 @@ out
 
 # Alignment diagnostics written by tools/align-srt.mjs
 *.aligned.json
+
+# Commercial recording used by the RainDown lyric film: supply it locally
+public/audio/rain-down.mp3

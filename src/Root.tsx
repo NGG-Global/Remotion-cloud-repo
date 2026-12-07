@@ -45,6 +45,7 @@ import { RigSheet } from "./gacy/dev/RigSheet";
 import { SetTest } from "./gacy/dev/SetTest";
 import { TinyTempoAd, TINY_TEMPO_AD_DURATION } from "./tiny-tempo/TinyTempoAd";
 import { BlobStory } from "./visualizer/blob/BlobStory";
+import { RAIN_DURATION, RAIN_FORMAT, RainFilm } from "./rain/RainFilm";
 import { FILM_DURATION, FILM_FORMAT } from "./visualizer/Film";
 import { Visualizer } from "./visualizer/Visualizer";
 import { FORMAT, seconds } from "./theme";
@@ -194,6 +195,13 @@ export const RemotionRoot: React.FC = () => {
         component={BlobStory}
         durationInFrames={FILM_DURATION}
         {...FILM_FORMAT}
+      />
+
+      <Composition
+        id="RainDown"
+        component={RainFilm}
+        durationInFrames={RAIN_DURATION}
+        {...RAIN_FORMAT}
       />
 
       <Composition

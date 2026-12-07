@@ -442,6 +442,23 @@ How they are built, the act and scene lists and the render commands are in
 npx remotion render GbbBlob out/gbb21-blob-720p.mp4 --jpeg-quality=95 --crf=17
 ```
 
+## Lyric film
+
+`RainDown`: a lyric video for "I Wish It Would Rain Down" in kinetic type.
+Words arrive when they are sung and act out what they say; in the instrumental
+passages a band of weather characters plays the drums, guitar, bass and keys
+that are sounding. 1280×720 at 30 fps, drawn as SVG from an analysis of the
+track's stems and a forced alignment of the lyric.
+
+The audio file is a commercial recording and is not in the repository: put it
+at `public/audio/rain-down.mp3` before rendering. Pipeline, shot list, known
+limits and render commands are in
+[`docs/RAIN_FILM_NOTES.md`](docs/RAIN_FILM_NOTES.md).
+
+```bash
+npx remotion render RainDown out/rain-down-720p-video.mp4 --muted --crf=21
+```
+
 ## Star reveal
 
 Level-end star animation for TinyTempo, authored here so the motion can be
