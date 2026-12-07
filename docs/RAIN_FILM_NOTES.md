@@ -169,7 +169,7 @@ loaded with `@remotion/fonts`, as the repository's font policy requires.
 ## Render cost
 
 Measured in a 4-core cloud container without a GPU: 30 minutes for the film
-(about 5.5 frames per second). The delivery file is 98 MB at CRF 21. Its audio
+(about 5.5 frames per second). The delivery file is 93 MB at CRF 21. Its audio
 measures 0 samples of offset against the source track.
 
 ## Accessibility
