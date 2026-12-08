@@ -8,7 +8,12 @@ Currently holds episodes 1 to 6 of a Hebrew-narrated series on using Claude,
 plus the scene library, graphics and interface-callout machinery the episodes
 share.
 
-Remotion version: **4.0.522** · Output format: **1920x1080, 30 fps, H.264**
+Remotion version: **4.0.526** · Authored at **1920x1080, 30 fps** · Rendered
+to **1280x720 H.264** by default (1080p on request)
+
+Claude Code sessions in this repo load the official Remotion Agent Skills
+(`.agents/skills`) and the project rules in `CLAUDE.md`. Render speed and the
+measurements behind the render settings are in `docs/RENDER_PERFORMANCE.md`.
 
 ## Requirements
 
@@ -30,9 +35,16 @@ scrub the timeline, and edit props live in the right-hand panel.
 
 ## Rendering
 
+Every render is 720p unless you ask for more: `remotion.config.ts` scales the
+1080p authoring canvas by 2/3. For a 1080p file, add `--scale=1` or use
+`npm run render:1080p`.
+
 ```bash
-# Render a composition by its id
+# Render a composition by its id (1280x720)
 npx remotion render ClaudeIntro out/claude-explainer-ep1.mp4
+
+# The same at 1920x1080, only when a delivery needs it
+npm run render:1080p -- ClaudeIntro out/claude-explainer-ep1-1080p.mp4
 
 # A single frame, e.g. for a thumbnail
 npx remotion still ClaudeIntro out/thumbnail.png --frame=270
@@ -46,8 +58,9 @@ Rendered files land in `out/`, which is git-ignored.
 
 ### Higher-quality export
 
-The default `render` captures frames as JPEG (fast, small). For a
-delivery-quality file, render from PNG frames at a low CRF instead:
+The default `render` captures frames as JPEG at quality 92 (fast, and
+visually equal to PNG). For a delivery master, render from PNG frames at a low
+CRF instead:
 
 ```bash
 # High-quality H.264 (PNG frames, CRF 16) — best for sharing and upload
@@ -57,7 +70,7 @@ npm run render:hq -- ClaudeReach out/claude-explainer-ep6.mp4
 npm run render:master -- ClaudeReach out/claude-explainer-ep6.mov
 ```
 
-Both render the full 1920x1080, 30 fps timeline with audio.
+Both render the full timeline with audio at 720p; add `--scale=1` for 1080p.
 
 ### Download from GitHub (no local render)
 
@@ -65,8 +78,8 @@ The [`Render video`](.github/workflows/render-video.yml) GitHub Actions workflow
 renders on demand and publishes the file as a downloadable artifact:
 
 1. Open the repository's **Actions** tab and pick **Render video**.
-2. Click **Run workflow**, choose a composition and a quality (`high` or
-   `master`), and run it.
+2. Click **Run workflow**, choose a composition, a quality (`high` or
+   `master`) and a resolution (`720p`, the default, or `1080p`), and run it.
 3. When the run finishes, download the file from its **Artifacts** section.
 
 The **Run workflow** button only appears once this workflow exists on the
@@ -78,12 +91,14 @@ repository's default branch, so merge it there first.
 | -------------------------- | ----------------------------------------------------- |
 | `npm run dev`              | Open the Remotion Studio                              |
 | `npm run render`           | Render a composition (`npm run render -- <id> <out>`) |
+| `npm run render:1080p`     | The same at 1920x1080, when a delivery needs it       |
 | `npm run render:hq`        | High-quality H.264 render (PNG frames, CRF 16)        |
 | `npm run render:master`    | ProRes 422 HQ master (10-bit, for archival)           |
 | `npm run still`            | Render a single frame                                 |
 | `npm run compositions`     | List every registered composition with its length     |
 | `npm run bundle`           | Build a static Remotion bundle for a render service   |
 | `npm run lint`             | ESLint plus a TypeScript check                        |
+| `npm run profile`          | Find where a composition's render time goes           |
 | `npm run typecheck`        | TypeScript only                                       |
 | `npm run format`           | Format with Prettier                                  |
 | `npm run upgrade-remotion` | Upgrade every Remotion package together               |
@@ -109,8 +124,12 @@ public/
   fonts/            Self-hosted font files and their licences.
 tools/
   transcribe.mjs    Narration -> timed script, locally via whisper.cpp.
+  profile.mjs       Render-time profile of a composition.
+  stills.mjs        Batch stills for visual QA.
+.agents/skills/     Official Remotion Agent Skills (linked from .claude/skills).
+CLAUDE.md           Project rules for Claude Code sessions.
 out/                Render output (git-ignored).
-remotion.config.ts  CLI and Studio configuration.
+remotion.config.ts  CLI and Studio configuration (720p default, render settings).
 ```
 
 ### Adding a video
@@ -119,7 +138,8 @@ remotion.config.ts  CLI and Studio configuration.
 2. Register it in `src/Root.tsx` with a `<Composition>` entry — the `id` you give
    it is the name you pass to `remotion render`.
 3. Spread `{...FORMAT}` from `src/theme.ts` so it inherits the project's
-   dimensions and frame rate.
+   dimensions and frame rate. Author at 1920x1080 (1080x1920 for portrait):
+   the 720p default scales from that size.
 
 ## Conventions worth knowing
 
@@ -144,6 +164,11 @@ the render open until the face is ready. `@remotion/google-fonts` is
 deliberately not used: it fetches font files over the network mid-render, so an
 offline runner or one behind a proxy either fails or silently substitutes a
 different face and changes the output.
+
+Font modules load their faces at import time, so `package.json` carries no
+`sideEffects` declaration: with one, the bundler may drop `src/fonts.ts` from
+modules that only import its `fontFamily` name, and text silently renders in a
+fallback face. Remotion 4.0.549's bundler does exactly that.
 
 Rubik ships one file per script, registered under one family with the unicode
 range each covers. Without the Hebrew file, Hebrew text falls back to a system
@@ -436,8 +461,11 @@ scrubbed at 60 fps before it is sampled in Phaser. Same `f(t)` pose lives in
 | Composition          | Size       | What it shows                                      |
 | -------------------- | ---------- | -------------------------------------------------- |
 | `StarReveal`         | 1920×1080  | Three-star stamp (props: `earned` 0–3)             |
-| `StarRevealPortrait` | 720×1280   | The same beat in the game's portrait frame         |
+| `StarRevealPortrait` | 1080×1920  | The same beat in the game's portrait frame         |
 | `StarRevealGallery`  | 1920×1080  | 3, 2, 1 and 0 stars in one take                    |
+
+Like every video here they render at 720p by default: the portrait frame comes
+out at 720×1280, identical to the size it was originally authored at.
 
 ```bash
 npx remotion render StarReveal out/star-reveal.mp4

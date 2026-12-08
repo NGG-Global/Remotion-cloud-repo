@@ -16,16 +16,16 @@ Illustrated episode for the Hebrew narration of *מאחורי הסיוט: John W
 
 ## Render
 
-Full resolution:
+720p is the project default (`remotion.config.ts` scales the 1080p canvas by 2/3):
 
 ```bash
 npx remotion render GacyDocumentary out/gacy-documentary.mp4
 ```
 
-A 720p delivery file (720/1080 is exactly 2/3):
+1080p, only when a delivery needs it:
 
 ```bash
-npx remotion render GacyDocumentary out/gacy-documentary-720p.mp4 --scale=0.6666666666666666
+npm run render:1080p -- GacyDocumentary out/gacy-documentary-1080p.mp4
 ```
 
 A section, for review (frames are seconds × 30):
@@ -42,7 +42,7 @@ npx remotion still GacyDocumentary out/gacy-frame.png --frame=900
 
 Audio in H.264 files: the default MP4 output encodes the voice as AAC. Decoded with ffmpeg, the voice in these files runs about 43 ms (1.3 frames) behind the picture: the AAC encoder's 2048 priming samples are not skipped. Other players were not tested. The composition itself is sample-exact. For an exact master, use `npm run render:master -- GacyDocumentary out/gacy-master.mov` (ProRes with PCM audio). Measurements are in `docs/VIDEO_QA.md`.
 
-Render cost: in the 4-core cloud container used for this repair, the full 720p render above took 2 h 49 min and produced a 1.57 GB file. A 1080p frame took about 1.6 s as a still, so allow several hours for a full 1080p render on similar hardware. `docs/VIDEO_QA.md` has the measurements.
+Render cost: in the 4-core cloud container used for the repair, the full 720p render took 2 h 49 min (`docs/VIDEO_QA.md`). Almost all of that was the software GL backend (`swangle`) the project config forced at the time. With Chrome's default backend, a container of the same size is projected to render it in about 20 minutes; `docs/RENDER_PERFORMANCE.md` has the measurements.
 
 Framing check (no video render): with the input prop `framingDebug`, every character logs where its head lands on screen, and `tools/framing-report.mjs` lists the frames where a head is cut by the frame edge. People drawn inside a picture (a photo, a TV screen, a monitor, a poster) are not logged: they sit inside `<OffStage>`, because their position on screen depends on the picture that holds them.
 
