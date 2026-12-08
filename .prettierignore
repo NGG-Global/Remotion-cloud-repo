@@ -1,0 +1,5 @@
+# Remotion Agent Skills, installed by `npx remotion skills add` and updated by
+# `npx remotion upgrade`. Vendored as published: do not reformat.
+.agents
+.claude/skills
+skills-lock.json
