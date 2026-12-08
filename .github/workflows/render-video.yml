@@ -1,7 +1,8 @@
-# Render a composition at high quality and publish it as a downloadable
-# artifact. Trigger it from the repository's Actions tab (Run workflow), pick a
-# composition and a quality, and download the file from the finished run's
-# "Artifacts" section.
+# Render a composition and publish it as a downloadable artifact. Trigger it
+# from the repository's Actions tab (Run workflow), pick a composition, a
+# quality and a resolution, and download the file from the finished run's
+# "Artifacts" section. 720p is the default; choose 1080p only when a delivery
+# needs it, since it takes about twice as long.
 #
 # Note: GitHub only shows the "Run workflow" button once this file exists on the
 # repository's default branch, so merge it there first.
@@ -21,6 +22,9 @@ on:
           - ClaudeContext
           - ClaudeFiles
           - ClaudeReach
+          - JackTheRipper
+          - GacyDocumentary
+          - TinyTempoAd
           - TitleCard
           - Explainer
       quality:
@@ -30,11 +34,18 @@ on:
         options:
           - high
           - master
+      resolution:
+        description: "720p is the default; 1080p only when asked for"
+        type: choice
+        default: 720p
+        options:
+          - 720p
+          - 1080p
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
 
@@ -51,24 +62,30 @@ jobs:
       - name: Ensure a browser
         run: npx remotion browser ensure
 
-      - name: Render ${{ inputs.composition }} (${{ inputs.quality }})
+      # remotion.config.ts renders at 720p (scale 2/3); 1080p overrides it.
+      - name: Render ${{ inputs.composition }} (${{ inputs.quality }}, ${{ inputs.resolution }})
         id: render
         run: |
           set -euo pipefail
           comp="${{ inputs.composition }}"
+          res="${{ inputs.resolution }}"
+          scale=()
+          if [ "$res" = "1080p" ]; then
+            scale=(--scale=1)
+          fi
           if [ "${{ inputs.quality }}" = "master" ]; then
-            outfile="out/${comp}-master.mov"
-            npm run render:master -- "$comp" "$outfile"
+            outfile="out/${comp}-${res}-master.mov"
+            npm run render:master -- "$comp" "$outfile" "${scale[@]}"
           else
-            outfile="out/${comp}.mp4"
-            npm run render:hq -- "$comp" "$outfile"
+            outfile="out/${comp}-${res}.mp4"
+            npm run render:hq -- "$comp" "$outfile" "${scale[@]}"
           fi
           echo "outfile=$outfile" >> "$GITHUB_OUTPUT"
 
       - name: Upload the rendered video
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.composition }}-${{ inputs.quality }}
+          name: ${{ inputs.composition }}-${{ inputs.quality }}-${{ inputs.resolution }}
           path: ${{ steps.render.outputs.outfile }}
           if-no-files-found: error
           retention-days: 14

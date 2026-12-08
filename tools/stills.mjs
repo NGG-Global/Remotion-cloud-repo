@@ -18,8 +18,10 @@
  * with that flag every character logs where its head lands on screen (see
  * src/gacy/engine/framing.ts), and `tools/framing-report.mjs` reads the log.
  *
- * remotion.config.ts does not apply to the Node APIs, so its settings
- * (rspack, Tailwind, the SwiftShader GL backend) are repeated here.
+ * remotion.config.ts does not apply to the Node APIs, so its bundler
+ * settings (rspack, Tailwind) are repeated here. The GL backend is left to
+ * Chrome, as in remotion.config.ts; set GL=swangle only on a machine where a
+ * WebGL scene fails to start (it makes every frame several times slower).
  */
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
@@ -44,7 +46,7 @@ if (!serveUrl || !fs.existsSync(path.join(serveUrl, "index.html")) || process.en
   });
 }
 
-const chromiumOptions = { gl: "swangle" };
+const chromiumOptions = { gl: process.env.GL ?? null };
 const browser = await openBrowser("chrome", { chromiumOptions });
 const inputProps = process.env.INPUT_PROPS ? JSON.parse(process.env.INPUT_PROPS) : {};
 const composition = await selectComposition({ serveUrl, id: compId, puppeteerInstance: browser, inputProps });

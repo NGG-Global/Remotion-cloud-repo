@@ -195,8 +195,8 @@ export const RemotionRoot: React.FC = () => {
         component={StarReveal}
         durationInFrames={STAR_REVEAL_DURATION}
         fps={STAR_REVEAL_FPS}
-        width={720}
-        height={1280}
+        width={1080}
+        height={1920}
         schema={starRevealSchema}
         defaultProps={starRevealDefaultProps}
       />

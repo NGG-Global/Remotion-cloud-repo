@@ -43,11 +43,15 @@ export const StarReveal: React.FC<StarRevealProps> = ({ earned }) => {
   const { fps, width, height } = useVideoConfig();
   const summaryAge = frame / fps;
   const portrait = height > width;
-  const radius = portrait ? 48 : 78;
-  const gap = portrait ? 148 : 248;
+  // Sizes are in pixels of a 1920x1080 landscape or a 720-wide portrait
+  // frame; `u` scales them to the composition, which is authored at 1080p
+  // like every other video here and rendered at 720p by default.
+  const u = portrait ? width / 720 : width / 1920;
+  const radius = (portrait ? 48 : 78) * u;
+  const gap = (portrait ? 148 : 248) * u;
   const chorus = chorusGlow(summaryAge, earned);
-  const plaqueW = portrait ? 500 : 860;
-  const plaqueH = portrait ? 210 : 280;
+  const plaqueW = (portrait ? 500 : 860) * u;
+  const plaqueH = (portrait ? 210 : 280) * u;
   const restY = portrait ? height * 0.58 : height * 0.54;
   const box = radius * 5.4;
 
@@ -100,7 +104,7 @@ export const StarReveal: React.FC<StarRevealProps> = ({ earned }) => {
           top: portrait ? height * 0.16 : height * 0.14,
           textAlign: "center",
           fontFamily,
-          fontSize: portrait ? 56 : 72,
+          fontSize: (portrait ? 56 : 72) * u,
           fontWeight: 700,
           color: WORKSHOP.ink,
           letterSpacing: "-0.03em",
@@ -120,10 +124,10 @@ export const StarReveal: React.FC<StarRevealProps> = ({ earned }) => {
           top: restY - plaqueH / 2,
           width: plaqueW,
           height: plaqueH,
-          borderRadius: portrait ? 28 : 36,
+          borderRadius: (portrait ? 28 : 36) * u,
           background: WORKSHOP.puck,
-          boxShadow: `0 ${16 * plaqueIn}px 0 ${WORKSHOP.brassShade}44, 0 ${5 * plaqueIn}px 0 ${WORKSHOP.ink}33, 0 0 0 5px ${WORKSHOP.ink}cc`,
-          transform: `translateY(${(1 - plaqueIn) * 14}px)`,
+          boxShadow: `0 ${16 * u * plaqueIn}px 0 ${WORKSHOP.brassShade}44, 0 ${5 * u * plaqueIn}px 0 ${WORKSHOP.ink}33, 0 0 0 ${5 * u}px ${WORKSHOP.ink}cc`,
+          transform: `translateY(${(1 - plaqueIn) * 14 * u}px)`,
           opacity: plaqueIn,
         }}
       />
@@ -143,10 +147,10 @@ export const StarReveal: React.FC<StarRevealProps> = ({ earned }) => {
           position: "absolute",
           left: 0,
           right: 0,
-          top: restY + plaqueH / 2 + 20,
+          top: restY + plaqueH / 2 + 20 * u,
           textAlign: "center",
           fontFamily,
-          fontSize: portrait ? 28 : 34,
+          fontSize: (portrait ? 28 : 34) * u,
           fontWeight: 600,
           color: WORKSHOP.ink,
           opacity: interpolate(frame, [8, 24], [0, 0.78], {
