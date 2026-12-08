@@ -10,14 +10,21 @@ without a GPU, which includes GitHub's hosted runners.
 
 ## Summary
 
-| Composition               | Before (720p)                              | After (720p)                                      |
-| ------------------------- | ------------------------------------------ | ------------------------------------------------- |
-| `GacyDocumentary` (10:45) | 2 h 49 min, measured in `docs/VIDEO_QA.md` | about 20 min, projected (full render in progress) |
-| `JackTheRipper` (15:09)   | about 9.5 h, projected from sampled frames | about 1 h, projected (full render in progress)    |
-| `ClaudeSetup` (6:54)      | about 92 min, projected                    | about 10 min, projected                           |
+| Composition               | Before (720p)                              | After (720p)                       |
+| ------------------------- | ------------------------------------------ | ---------------------------------- |
+| `GacyDocumentary` (10:45) | 2 h 49 min, measured in `docs/VIDEO_QA.md` | 20 min 8 s, measured (full render) |
+| `JackTheRipper` (15:09)   | about 9.5 h, projected from sampled frames | about 1 h, projected               |
+| `ClaudeSetup` (6:54)      | about 92 min, projected                    | about 10 min, projected            |
 
 "Projected" is the sampled render time per frame (below) times the length of
-the film; it leaves out encoding, which runs alongside rendering.
+the film; it leaves out encoding, which runs alongside rendering. The Gacy
+render, run in full with `npx remotion render GacyDocumentary` and no flags,
+produced all 19,360 frames at 1280x720 with full-length audio and no errors.
+
+Its file is 2.26 GB (28 Mbit/s), against 1.57 GB before: JPEG 92 keeps the
+film grain that JPEG 80 was smearing, and grain is expensive to encode. For a
+smaller review copy, raise the CRF (for example `--crf=23`); this was not
+measured here.
 
 ## What changed, and why
 
@@ -84,13 +91,15 @@ Full-frame blend modes were the cost; filters on still images were not
 
 - **Grain:** the `overlay`-blended SVG noise was replaced by the same noise
   baked into `public/doc/grain.png` as white and black speckles with alpha,
-  composited normally (the approach the Gacy film already used). Measured
-  against frames with no grain, the grain's strength matches within 0.1 of
-  a level of 255. The overlay also lifted the picture by 1.3 levels in the
-  shadows and up to 3.3 in the mid-tones; that lift could not be kept
-  without a blend mode, so frames are now on average 1.6–2.6 levels darker
-  (under 1.3%). A faint white veil was tried to restore the lift and dropped:
-  at the alphas needed, 8-bit compositing rounded it unevenly.
+  composited normally (the approach the Gacy film already used). On four
+  frames across the film, the fine-detail deviation of the picture (the
+  part grain contributes to) stayed within 2% of the original. The overlay
+  also lifted the picture by 1.3 levels of 255 in the shadows and up to 3.3
+  in the mid-tones; that lift could not be kept without a blend mode, so
+  those frames came out 1.6–2.6 levels darker on average (under 1.3%,
+  measured before the flicker change below). A faint white veil was tried
+  to restore the lift and dropped: at the alphas needed, 8-bit compositing
+  rounded it unevenly.
 - **Flicker:** `multiply` with black became black at the same opacity, which
   is mathematically the same. `soft-light` with white became plain white at
   0.3 of the opacity, which matches in the shadows and lower mid-tones. The
