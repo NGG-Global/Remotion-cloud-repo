@@ -1,15 +1,25 @@
 import React, { useMemo } from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import { hash } from "../theme";
 
 /**
- * Fine monochrome grain baked once into a tile. The tile is re-positioned by
- * a hash of the frame number so the grain crawls the way film grain does,
- * without re-rasterising the noise every frame.
+ * Fine monochrome grain baked once into a tile (public/doc/grain.png). The
+ * tile is re-positioned by a hash of the frame number so the grain crawls the
+ * way film grain does, without re-rasterising the noise every frame.
+ *
+ * The tile is the same fractal noise the grain used to be drawn from (an SVG
+ * feTurbulence, seed 7), baked into white and black speckles with their own
+ * alpha and composited with normal blending. The earlier `overlay` blend
+ * forced the whole frame through an extra compositing pass and cost about a
+ * third of every frame's render time. The speckles are weighted so the grain
+ * keeps the overlay's strength in this film's dark and middle tones (within
+ * half a level of 255) without lifting the blacks.
  */
-const GRAIN = `url("data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" seed="7"/><feColorMatrix type="saturate" values="0"/></filter><rect width="256" height="256" filter="url(#n)"/></svg>`,
-)}")`;
+const GRAIN = staticFile("doc/grain.png");
+/** Strongest speckle in the tile, as a fraction of the old overlay grain's. */
+const GRAIN_GAIN = 0.2633;
+/** Plain white at this fraction of the flicker matches soft-light white at b ≈ 0.2. */
+const SOFT_LIGHT_MATCH = 0.3;
 
 type FilmProps = {
   /** Grain strength, 0-1. */
@@ -65,11 +75,16 @@ export const Film: React.FC<FilmProps> = ({
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {flicker > 0 ? (
+        // Normal blending only: a blend mode on a full-frame layer forces the
+        // whole picture through an extra compositing pass. Black at opacity a
+        // is exactly what `multiply` with black gave. White is scaled by
+        // SOFT_LIGHT_MATCH to stand in for the `soft-light` it replaces,
+        // which brightens about 0.3 as much as plain white does in this
+        // film's shadows and lower mid-tones.
         <AbsoluteFill
           style={{
             backgroundColor: flick > 0 ? "#ffffff" : "#000000",
-            opacity: Math.abs(flick),
-            mixBlendMode: flick > 0 ? "soft-light" : "multiply",
+            opacity: flick > 0 ? flick * SOFT_LIGHT_MATCH : -flick,
           }}
         />
       ) : null}
@@ -95,13 +110,20 @@ export const Film: React.FC<FilmProps> = ({
         />
       ))}
 
+      {/* Preload through <Img> so no frame is captured before the tile exists. */}
+      <Img
+        src={GRAIN}
+        style={{ position: "absolute", width: 1, height: 1, opacity: 0 }}
+      />
       <AbsoluteFill
         style={{
-          backgroundImage: GRAIN,
+          // The tile is loaded through the <Img> above, which holds the render
+          // until it has arrived, so this reference never paints early.
+          // eslint-disable-next-line @remotion/no-background-image
+          backgroundImage: `url(${GRAIN})`,
           backgroundRepeat: "repeat",
           backgroundPosition: `${jitterX}px ${jitterY}px`,
-          opacity: grain,
-          mixBlendMode: "overlay",
+          opacity: grain * GRAIN_GAIN,
         }}
       />
     </AbsoluteFill>

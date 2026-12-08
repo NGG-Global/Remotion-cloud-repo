@@ -78,18 +78,13 @@ export const Fog: React.FC<FogProps> = ({
             style={{
               position: "absolute",
               inset: -40,
+              // The tiles are white with the cloud in their alpha, so the
+              // layer is the tint, clipped by the tile as a mask. (Drawing the
+              // tile again as a multiplied background image produced the same
+              // solid tint and only added work.) The tile is also loaded
+              // through <Img> above, which holds the render until it has
+              // arrived, so the mask never paints before the file exists.
               backgroundColor: tint,
-              // The tile is also loaded through <Img> below, which holds the
-              // render until it has arrived, so this CSS reference never
-              // paints before the file is available.
-              // eslint-disable-next-line @remotion/no-background-image
-              backgroundImage: `url(${tile})`,
-              backgroundRepeat: "repeat",
-              backgroundPosition: `${x}px ${y}px`,
-              backgroundSize: `${tileW}px ${512 * scale}px`,
-              backgroundBlendMode: "multiply",
-              // Only the cloud's alpha is wanted: the tint fills it via the
-              // background colour and the image's alpha clips it.
               maskImage: `url(${tile})`,
               WebkitMaskImage: `url(${tile})`,
               maskRepeat: "repeat",
