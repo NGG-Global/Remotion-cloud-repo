@@ -13,7 +13,7 @@ import { JACK_KID, JACK_NOW, adult, kid } from "../cast";
 import { candle } from "../fx";
 import { Asylum, Campfire, Eyes, Pines, Poles, Range, Road, TallHouse } from "../kit/land";
 import { LightMap } from "../kit/lightmap";
-import { CafTable, KidBed, LaptopDesk, SideChair, Walls } from "../kit/rooms";
+import { Bottle, CafTable, Glass, KidBed, LaptopDesk, SideChair, Walls } from "../kit/rooms";
 import { L } from "../palette";
 import { FLOOR_SIT, Frame, NIGHT, TALE, floorY, useT } from "./common";
 
@@ -375,7 +375,7 @@ export const CampfireCircle: React.FC<{ readonly teller?: Look; readonly ring?: 
 };
 
 /** The narrator, now: a dark room, the laptop, his face in its light. */
-export const Laptop: React.FC<{ readonly frame?: "wide" | "medium" | "close"; readonly mood?: "plain" | "smirk" | "grave" }> = ({ frame = "medium", mood = "plain" }) => {
+export const Laptop: React.FC<{ readonly frame?: "wide" | "medium" | "close"; readonly mood?: "plain" | "smirk" | "grave"; readonly drink?: boolean }> = ({ frame = "medium", mood = "plain", drink = false }) => {
   const { t, dur } = useT();
   const at = { wide: { x: 150, y: -260, z: 1.5 }, medium: { x: 140, y: -250, z: 2.7 }, close: { x: 70, y: -285, z: 4.8 } }[frame];
   const cam = { x: at.x, y: at.y, zoom: keys(t, [[0, at.z], [dur, at.z * 1.07]], EASE.drift) };
@@ -415,6 +415,12 @@ export const Laptop: React.FC<{ readonly frame?: "wide" | "medium" | "close"; re
           <SideChair x={-10} light={l} facing={1} tone="#1a1a1e" />
           <Person x={0} look={JACK_NOW} facing={1} light={l} pose={jp} shadow={false} />
           <LaptopDesk x={360} light={l} t={t} />
+          {drink ? (
+            <g>
+              <Bottle x={660} y={-150} light={l} tone="#4a2a12" />
+              <Glass x={150} y={-150} light={l} fill={0.35} />
+            </g>
+          ) : null}
         </Plane>
       </Stage>
       <LightMap cam={cam} ambient="#38415a" lamps={[{ x: 330, y: -260, r: 1100, color: "#b8d0ff", k: 1 }, { x: -1200, y: -360, d: 2.5, r: 800, color: "#5a6a8a", k: 0.7 }]} />

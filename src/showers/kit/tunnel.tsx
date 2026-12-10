@@ -73,7 +73,13 @@ export const Tunnel: React.FC<{
   readonly dir?: 1 | -1;
   /** Drawn over everything, in the tunnel's own SVG (sparks, glints). */
   readonly overlay?: (P: (x: number, y: number, z: number) => { x: number; y: number }) => React.ReactNode;
-}> = ({ cam: camW, t, bulbs: bulbsW = BULBS, far = 60, low = [], door: doorW = null, figures: figuresW = [], power = 1, tint = "#d8e08a", flicker = 1, fallingPanel: panelW = null, dir = 1, overlay }) => {
+  /** A hand torch: light from (y, z) shining down the tunnel, falling off with distance. */
+  readonly torch?: { readonly z: number; readonly y: number; readonly k: number; readonly fall?: number } | null;
+  /** Timber frames (posts and a lintel) every this many metres. */
+  readonly timber?: number;
+  /** Start the geometry right at the near clip, so a low, narrow tunnel fills the frame edge to edge. */
+  readonly nearFill?: boolean;
+}> = ({ cam: camW, t, bulbs: bulbsW = BULBS, far = 60, low = [], door: doorW = null, figures: figuresW = [], power = 1, tint = "#d8e08a", flicker = 1, fallingPanel: panelW = null, dir = 1, overlay, torch = null, timber = 0, nearFill = false }) => {
   // Looking back is the same tunnel mirrored about the camera.
   const flip = dir < 0;
   const toL = (z: number) => (flip ? 2 * camW.z - z : z);
@@ -107,6 +113,13 @@ export const Tunnel: React.FC<{
       const dy = y - (r.h - 0.35);
       s += (bulbK[i] * 1.5) / (1 + (dz * dz + dy * dy * 0.5) * 2.6);
     });
+    if (torch && torch.k > 0) {
+      const dz = z - torch.z;
+      if (dz > -0.4) {
+        const dy = y - torch.y;
+        s += (torch.k * 1.4) / (1 + (dz * dz * (torch.fall ?? 0.09) + dy * dy * 0.12) * 1.0);
+      }
+    }
     return clamp(s, 0, 1.3);
   };
   const shade = (base: string, z: number, y: number, k = 1) => {
@@ -118,6 +131,9 @@ export const Tunnel: React.FC<{
   const step = 0.6;
   const zs: number[] = [];
   const zEnd = door ? Math.min(far, door.z) : far;
+  if (nearFill && Math.ceil(z0 / step) * step - z0 > 0.02) {
+    zs.push(z0);
+  }
   for (let z = Math.ceil(z0 / step) * step; z <= zEnd + 0.001; z += step) {
     zs.push(z);
   }
@@ -177,6 +193,27 @@ export const Tunnel: React.FC<{
         ) : null}
       </g>,
     );
+  }
+  if (timber > 0) {
+    const frames: React.ReactNode[] = [];
+    for (let zf = Math.ceil(z0 / timber) * timber; zf < zEnd; zf += timber) {
+      const R = rib(zf, low);
+      const T = 0.12;
+      const k = Math.max(1, (0.1 * F) / Math.max(0.3, zf - cam.z));
+      const postL = [P(R.cx - R.hw, 0, zf), P(R.cx - R.hw + T, 0, zf), P(R.cx - R.hw * 0.92 + T, R.h, zf), P(R.cx - R.hw * 0.92, R.h, zf)];
+      const postR = [P(R.cx + R.hw, 0, zf), P(R.cx + R.hw - T, 0, zf), P(R.cx + R.hw * 0.92 - T, R.h, zf), P(R.cx + R.hw * 0.92, R.h, zf)];
+      const lintel = [P(R.cx - R.hw * 0.92, R.h, zf), P(R.cx + R.hw * 0.92, R.h, zf), P(R.cx + R.hw * 0.92, R.h - T, zf), P(R.cx - R.hw * 0.92, R.h - T, zf)];
+      const poly = (pts: { x: number; y: number }[]) => pts.map((p, j) => `${j ? "L" : "M"}${f(p.x)} ${f(p.y)}`).join(" ") + " Z";
+      const wood = shade("#5a3e24", zf, 1);
+      frames.push(
+        <g key={`tf${zf.toFixed(2)}`} stroke={shade("#2a1c10", zf, 1)} strokeWidth={k * 0.15}>
+          <path d={poly(postL)} fill={wood} />
+          <path d={poly(postR)} fill={wood} />
+          <path d={poly(lintel)} fill={shade("#4e3420", zf, 2)} />
+        </g>,
+      );
+    }
+    quads.push(...frames.reverse());
   }
   // the far end: darkness, or the door
   const endR = rib(zEnd, low);

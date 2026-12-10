@@ -388,7 +388,7 @@ export const Supper: React.FC = () => {
  * Lost: fields seen from straight above, dirt roads between them, and the
  * van's little path turning, turning, turning.
  */
-export const FieldMaze: React.FC<{ readonly night?: boolean }> = ({ night = false }) => {
+export const FieldMaze: React.FC<{ readonly night?: boolean; readonly car?: string }> = ({ night = false, car }) => {
   const { t, dur } = useT();
   const N = 9;
   const cell = 340;
@@ -444,8 +444,8 @@ export const FieldMaze: React.FC<{ readonly night?: boolean }> = ({ night = fals
           <path d={route.slice(0, k + 1).map(([x, y], i) => `${i ? "L" : "M"}${x * cell} ${y * cell}`).join(" ") + ` L${vx} ${vy}`} stroke={night ? "#ffd890" : "#c8402a"} strokeWidth={6} fill="none" opacity={0.7} strokeDasharray="14 10" />
           <g transform={`translate(${vx} ${vy}) rotate(${ang})`}>
             {night ? <path d="M20 0 L260 -110 L260 110 Z" fill="url(#maze-beam)" /> : null}
-            <rect x={-30} y={-15} width={60} height={30} rx={6} fill="#e8dcc0" />
-            <rect x={-30} y={-15} width={60} height={9} fill="#3a8a8a" />
+            <rect x={-30} y={-15} width={60} height={30} rx={6} fill={car ?? "#e8dcc0"} />
+            <rect x={-30} y={-15} width={60} height={9} fill={car ? darken(car, 0.3) : "#3a8a8a"} />
           </g>
         </g>
       </svg>
