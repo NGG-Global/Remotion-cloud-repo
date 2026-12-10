@@ -632,9 +632,19 @@ export const DarkFace: React.FC<{ readonly mood: FaceMood; readonly look?: Look;
   if (lightFrom === "slits") {
     lamps.push({ x: hd.x, y: hd.y, r: 160, color: "#fff4d8", k: 0.35 });
   }
+  // what is behind him, just there: concrete, the tunnel's boards, or the night
+  const wallC = lightFrom === "slits" ? "#4a3a28" : lightFrom === "moon" ? "#3a4256" : "#4e4c46";
+  const spill = lightFrom === "moon" ? "#a8b4d0" : lightFrom === "slits" ? "#fff4d8" : TORCH;
+  lamps.push({ x: hd.x - 90, y: hd.y - 30, d: 0.6, r: 440, color: spill, k: lightFrom === "none" ? 0.24 : 0.36 });
   return (
     <Frame grade={{ vignette: 1.35, grain: 0.6, temp: 0.05 }}>
       <Stage cam={cam} t={t} bg="#000">
+        <Plane d={0.6}>
+          <rect x={hd.x - 3000} y={hd.y - 3000} width={6000} height={6000} fill={lit(wallC, l)} />
+          {lightFrom === "slits"
+            ? Array.from({ length: 14 }, (_, i) => <rect key={i} x={hd.x - 700 + i * 110} y={hd.y - 3000} width={6} height={6000} fill={lit("#2e2418", l)} />)
+            : null}
+        </Plane>
         <Plane d={0}>
           <g transform={lying ? `rotate(-80 ${hd.x} ${hd.y})` : undefined}>
             <Person x={0} look={look} facing={1} light={l} pose={p} />

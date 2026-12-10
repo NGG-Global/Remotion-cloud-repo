@@ -241,7 +241,7 @@ export const Crawl: React.FC<{ readonly beat: CrawlBeat; readonly z0?: number }>
     : undefined;
   return (
     <Frame grade={UNDER}>
-      <Tunnel cam={cam} t={t} bulbs={[]} power={0} far={exitVisible ? EXIT_Z : 40} low={CRAWL_LOW} tint="#e8dcc0" flicker={0} torch={torch} timber={1.8} fallingPanel={panel} dir={beat === "back" ? -1 : 1} overlay={overlay} nearFill />
+      <Tunnel cam={cam} t={t} bulbs={[]} power={0} far={exitVisible ? EXIT_Z : beat === "back" ? z + 30 : 40} low={CRAWL_LOW} tint="#e8dcc0" flicker={0} torch={torch} timber={1.8} fallingPanel={panel} dir={beat === "back" ? -1 : 1} overlay={overlay} nearFill />
     </Frame>
   );
 };
@@ -592,12 +592,12 @@ export const ChildClose: React.FC<{ readonly beat: CloseBeat }> = ({ beat }) => 
     const sw = Math.sin(t * 1.7) * 30;
     return (
       <Frame grade={UNDER}>
-        <AbsoluteFill style={{ backgroundColor: "#0e0c0a" }} />
+        <AbsoluteFill style={{ backgroundColor: "#1a1510" }} />
         <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
           {Array.from({ length: 70 }, (_, i) => {
             const x = -100 + i * 31 + hash(i) * 20;
             const k = hash(i * 3);
-            return <path key={i} d={`M${x} -40 C${x + sw * k + 20} 300 ${x - sw * 0.6} 700 ${x + sw * (1 - k)} 1140`} stroke={mix("#050404", "#2a241c", k * 0.6)} strokeWidth={18 + k * 26} fill="none" />;
+            return <path key={i} d={`M${x} -40 C${x + sw * k + 20} 300 ${x - sw * 0.6} 700 ${x + sw * (1 - k)} 1140`} stroke={mix("#080605", "#40362a", k * 0.7)} strokeWidth={18 + k * 26} fill="none" />;
           })}
           <circle cx={1010 + sw * 0.4} cy={470} r={6} fill="#fff4d8" opacity={clamp((t - 0.4) * 3) * (0.7 + 0.3 * Math.sin(t * 9))} />
           <circle cx={1010 + sw * 0.4} cy={470} r={26} fill="#fff4d8" opacity={0.2 * clamp((t - 0.4) * 3)} />
@@ -617,9 +617,15 @@ export const ChildClose: React.FC<{ readonly beat: CloseBeat }> = ({ beat }) => 
   const p = idle(pose({ lean: 14, neck: -10, hipDrop: 8, nearUpper: 6, farUpper: 4, nearFore: 4, farFore: 6 }), t, 7, 0.3);
   const hd = headAt(0, 0, p, KID, 1);
   const lamps: Lamp[] = [{ x: 30, y: beat === "eye" ? -150 : -60, r: beat === "eye" ? 260 : 380, color: TORCH, k: 0.95 }];
+  // the tunnel behind the child, at the edge of the beam
+  lamps.push({ x: 70, y: c.y, d: 0.5, r: 520, color: TORCH, k: 0.34 });
   return (
     <Frame grade={UNDER}>
       <Stage cam={cam} t={t} bg="#000">
+        <Plane d={0.5}>
+          <rect x={-3000} y={-3000} width={6000} height={6000} fill={lit("#4a3e30", l)} />
+          {Array.from({ length: 12 }, (_, i) => <rect key={i} x={-660 + i * 120} y={-3000} width={6} height={6000} fill={lit("#2a2016", l)} />)}
+        </Plane>
         <Plane d={0}>
           <Person x={0} look={KID} facing={1} view="front" light={l} pose={p} shadow={false} />
           {/* the gown: dark brown stains, a few deep red spatters */}

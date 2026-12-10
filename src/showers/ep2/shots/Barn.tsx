@@ -8,7 +8,7 @@ import { Glow, Pool } from "../../../gacy/kit/light";
 import { Sky } from "../../../gacy/kit/sky";
 import { Bush, GroundStrip } from "../../../gacy/kit/street";
 import { Person, type Look } from "../../../gacy/rig/Person";
-import { CROUCH, PRONE, SIT, idle, pose, talk, walk, walkBetween, type Pose } from "../../../gacy/rig/pose";
+import { CROUCH, KNEEL, PRONE, SIT, idle, pose, talk, walk, walkBetween, type Pose } from "../../../gacy/rig/pose";
 import { ClawTrees, Pines } from "../../kit/land";
 import { LightMap, type Lamp } from "../../kit/lightmap";
 
@@ -604,7 +604,8 @@ export const Outside: React.FC<{ readonly beat: OutBeat }> = ({ beat }) => {
       p = pose({ ...PRONE, neck: -30, lids: 0, mouth: 0.4 });
       y = keys(t, [[0, -60], [0.6, 0]], EASE.in);
     } else if (beat === "shut") {
-      p = pose({ ...PRONE, nearUpper: lerp(150, 100, ramp(t, 0.4, 1.8)), nearFore: -10, lids: 0, brow: 1, neck: -30 });
+      // up on his knees, eyes shut, feeling for the cellar door and pushing it down
+      p = pose({ ...KNEEL, lean: 20, nearUpper: lerp(150, 95, ramp(t, 0.6, 2.2)), nearFore: -10, farUpper: lerp(140, 90, ramp(t, 0.6, 2.2)), farFore: -6, lids: 0, brow: 1, neck: -6, mouth: 0.3 });
     } else if (beat === "lying") {
       p = pose({ ...SIT, nearThigh: 84, nearKnee: 14, farThigh: 70, farKnee: 50, lean: 30, neck: 30, nearUpper: 60, nearFore: 120, farUpper: 50, farFore: 120, lids: 0.6, brow: 1 });
     } else if (beat === "shout") {
@@ -617,7 +618,7 @@ export const Outside: React.FC<{ readonly beat: OutBeat }> = ({ beat }) => {
     } else if (beat === "wake") {
       p = pose({ ...SIT, nearThigh: 84, nearKnee: 14, farThigh: 70, farKnee: 40, lean: -60, neck: -10, lids: lerp(0, 0.5, ramp(t, 0.8, 1.8)), nearUpper: 10, farUpper: 10 });
     }
-    people.push(<Person key="j" x={jx} y={y} look={JACK_DIRTY} facing={beat === "behind" ? 1 : -1} light={l} pose={p} />);
+    people.push(<Person key="j" x={beat === "shut" ? HATCH_X - 150 : jx} y={y} look={JACK_DIRTY} facing={beat === "behind" || beat === "shut" ? 1 : -1} light={l} pose={p} />);
   }
   if (beat === "wake") {
     people.push(<Person key="s" x={-300} look={STEVE} facing={1} light={l} pose={talk(idle(pose({ ...CROUCH, lean: 40, neck: 20, nearUpper: 80, nearFore: 20, brow: 1 }), t, 5, 0.6), t, 5, 1.2)} />);
@@ -630,6 +631,10 @@ export const Outside: React.FC<{ readonly beat: OutBeat }> = ({ beat }) => {
     { x: 800, y: -2000, d: 20, r: 4000, color: "#a8b8d8", k: 0.5 },
     { x: 300, y: -200, r: 1700, color: "#a8b8d8", k: 0.65 },
   ];
+  if (beat === "fallout" || beat === "shut" || beat === "lying") {
+    // the car's light spilling round the corner of the shed: enough to find him on the ground
+    lamps.push({ x: beat === "shut" ? HATCH_X : -60, y: -80, r: 620, color: "#c8d0e8", k: 0.55 });
+  }
   if (beat === "steve") {
     lamps.push({ x: steveX, y: -300 + Math.abs(Math.sin(t * 7)) * 120, d: 8, r: 700, color: TORCH, k: 1 });
   }
