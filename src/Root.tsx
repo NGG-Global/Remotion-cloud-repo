@@ -43,6 +43,7 @@ import { JACK_THE_RIPPER_DURATION, JackTheRipper } from "./doc/JackTheRipper";
 import { GACY_DURATION, GacyDocumentary } from "./gacy/GacyDocumentary";
 import { RigSheet } from "./gacy/dev/RigSheet";
 import { SetTest } from "./gacy/dev/SetTest";
+import { SHOWERS_DURATION, SHOWERS_FPS, ShowersFilm } from "./showers/ShowersFilm";
 import { TinyTempoAd, TINY_TEMPO_AD_DURATION } from "./tiny-tempo/TinyTempoAd";
 import { FORMAT, seconds } from "./theme";
 
@@ -109,6 +110,16 @@ export const RemotionRoot: React.FC = () => {
         component={GacyDocumentary}
         durationInFrames={GACY_DURATION}
         {...FORMAT}
+      />
+
+      <Composition
+        id="ShowersFilm"
+        component={ShowersFilm}
+        durationInFrames={SHOWERS_DURATION}
+        fps={SHOWERS_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ muted: false }}
       />
 
       <Composition

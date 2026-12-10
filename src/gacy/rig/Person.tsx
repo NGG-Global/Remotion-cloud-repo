@@ -32,7 +32,9 @@ export type HairStyle =
   | "afro"
   | "ponytail"
   | "cap"
-  | "none";
+  | "none"
+  /** Very long, unkempt hair hanging over the face and past the chest. */
+  | "veil";
 
 export type Look = {
   readonly build?: Build;
@@ -58,6 +60,8 @@ export type Look = {
   readonly belt?: string;
   readonly glasses?: boolean;
   readonly mustache?: boolean;
+  /** Beard colour, drawn over the jaw under the mouth. Undefined = clean-shaven. */
+  readonly beard?: string;
   readonly jowls?: number;
   readonly cap?: string;
   readonly clown?: boolean;
@@ -300,6 +304,38 @@ const Hair: React.FC<{
 }> = ({ style, color, part, view }) => {
   if (style === "none" || style === "cap") {
     return null;
+  }
+  if (style === "veil") {
+    // Hair to the waist, falling over the face from every side.
+    if (part === "behind") {
+      return <path d="M-29 -12 C-36 30 -34 78 -27 112 L27 112 C34 78 36 30 29 -12 Z" fill={color} />;
+    }
+    if (part === "cap") {
+      return <path d="M-26 6 C-30 -36 30 -36 26 6 C20 -8 -20 -8 -26 6 Z" fill={color} />;
+    }
+    if (view === "back") {
+      return null;
+    }
+    const o = view === "front" ? 0 : 6;
+    const strand = darken(color, 0.22);
+    return (
+      <g>
+        <path
+          d={`M${-27 + o} -20 C${-18 + o} -32 ${20 + o} -32 ${28 + o} -20 C${32 + o} 12 ${31 + o} 56 ${29 + o} 104 C${12 + o} 112 ${-10 + o} 112 ${-28 + o} 104 C${-31 + o} 56 ${-31 + o} 12 ${-27 + o} -20 Z`}
+          fill={color}
+        />
+        {[-16, -6, 4, 14, 22].map((sx, i) => (
+          <path
+            key={sx}
+            d={`M${sx + o} ${-14 + (i % 2) * 6} C${sx + o + 3} 30 ${sx + o - 2} 70 ${sx + o + 1} ${98 + (i % 3) * 5}`}
+            stroke={strand}
+            strokeWidth={1.6}
+            fill="none"
+            opacity={0.7}
+          />
+        ))}
+      </g>
+    );
   }
   const sh = darken(color, 0.28);
   if (view === "back") {
@@ -820,6 +856,16 @@ export const Person: React.FC<PersonProps> = ({
       ) : null}
       {view === "front" && !sil ? (
         <ellipse cx={-earX} cy={3} rx={4} ry={7} fill={paint(darken(skin, 0.08))} />
+      ) : null}
+      {look.beard && !sil && view !== "back" ? (
+        <path
+          d={
+            view === "front"
+              ? "M-23 0 C-23 22 -11 34 0 34 C11 34 23 22 23 0 C18 10 10 12 0 11 C-10 12 -18 10 -23 0 Z"
+              : `M-15 4 C-16 20 -6 ${33 + jowl * 3} 6 ${33 + jowl * 3} C16 ${32 + jowl * 3} 25 24 26 8 C22 13 17 12 13 11 C8 15 0 13 -6 9 C-9 8 -12 6 -15 4 Z`
+          }
+          fill={paint(look.beard)}
+        />
       ) : null}
       {!sil ? <Face p={pose} look={look} view={view} skin={skin} paint={paint} /> : null}
       <Hair style={look.hair ?? "short"} color={paint(lighten(hairC, 0.03))} part="fringe" view={view} />
