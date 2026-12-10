@@ -134,7 +134,8 @@ const ShowerHead: React.FC<{ readonly x: number; readonly light: Light; readonly
 };
 
 /** The cellar, seen side-on. */
-export const Cellar: React.FC<{ readonly beat: CellarBeat; readonly look?: Look }> = ({ beat, look }) => {
+/** `span`: where a limp starts and ends, so successive limp shots carry on along the wall. */
+export const Cellar: React.FC<{ readonly beat: CellarBeat; readonly look?: Look; readonly span?: readonly [number, number] }> = ({ beat, look, span = [300, 700] }) => {
   const { t, dur } = useT();
   const c = CAMS[beat];
   const hitAt = 2.0;
@@ -147,7 +148,7 @@ export const Cellar: React.FC<{ readonly beat: CellarBeat; readonly look?: Look 
   } else if (beat === "row") {
     camX = keys(t, [[0, PIPES[1]], [dur, PIPES[4]]], EASE.inOut);
   } else if (beat === "limp") {
-    camX = keys(t, [[0, 440], [dur, 640]], EASE.linear);
+    camX = keys(t, [[0, span[0] + 140], [dur, span[1] + 40]], EASE.linear);
   }
   const cam = { x: camX + shake, y: c.y + shake * 0.4, zoom: keys(t, [[0, c.z[0]], [dur, c.z[1]]], EASE.drift) };
   const l: Light = { key: TORCH, ambient: "#020203", amb: 0.28, desat: 0.3 };
@@ -213,6 +214,7 @@ export const Cellar: React.FC<{ readonly beat: CellarBeat; readonly look?: Look 
       const p = idle(sit({ lean: 24, neck: 14, brow: 1, mouth: 0.25, lids: 0.6, nearUpper: 40, nearFore: 50, farUpper: 46, farFore: 40, nearKnee: 40, nearThigh: 70 }), t, 3, 0.6);
       J(SEAT_X, p, -1, -1, sy);
       floorTorch(-200, 200, 0);
+      lamps.push({ x: SEAT_X - 40, y: -140, r: 460, color: MOON, k: 0.5 });
       break;
     }
     case "find": {
@@ -295,7 +297,7 @@ export const Cellar: React.FC<{ readonly beat: CellarBeat; readonly look?: Look 
       break;
     }
     case "limp": {
-      const x = keys(t, [[0, 300], [dur, 700]], EASE.linear);
+      const x = keys(t, [[0, span[0]], [dur, span[1]]], EASE.linear);
       const ph = (t * 0.9) % 1;
       const hop = Math.abs(Math.sin(ph * Math.PI)) * 10;
       J(x, idle(pose({ lean: 6, neck: 4, nearThigh: 20 + Math.sin(ph * Math.PI * 2) * 16, nearKnee: 40, farThigh: -6 + Math.sin(ph * Math.PI * 2) * 6, farKnee: 6, farUpper: -40, farFore: 10, nearUpper: 10, nearFore: 20, mouth: 0.1 + Math.max(0, Math.sin(t * 5)) * 0.15 }), t, 3, 0.3), 1, -1, -hop);
@@ -519,7 +521,7 @@ export const HoleView: React.FC<{ readonly beat: HoleBeat }> = ({ beat }) => {
             })
           : null}
       </svg>
-      {beat === "fall" ? <AbsoluteFill style={{ backgroundColor: "#000", opacity: ramp(t, dur * 0.7, dur) }} /> : null}
+      {beat === "fall" ? <AbsoluteFill style={{ backgroundColor: "#000", opacity: ramp(t, dur * 0.75, dur - 0.3) }} /> : null}
     </Frame>
   );
 };
