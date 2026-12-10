@@ -12,6 +12,8 @@
 | Length | 29:00 (video 1,739.583 s, 41,750 frames; audio 1,739.546 s, the length of the original narration) |
 | On-screen text | None: no titles, captions, lower thirds, credits, logos or calls to action |
 
+A compact copy, `out/showers-720p-send.mp4`, was sent in the session because the file-delivery limit is about 400 MiB. It is 342 MiB, made with two-pass H.264 at 1.55 Mb/s plus AAC 96 kb/s, and has the same length and sync. The higher-bitrate file above remains the one to upload to YouTube. The Google Drive connector accepts only about 7 MB, so only this report was uploaded to the Drive folder "The Showers - סרטון".
+
 ## Source and provenance
 
 - **Narration:** the MP3 supplied in this session (`showers_.mp3`): mono, 44.1 kHz, 128 kb/s, 1,739.546 s. Its SHA-256 is `6717517772a6a2547af5f3b78eae61b30597863e21a5d3a5cf2942087f2b8ba2`. The repository copy at `public/audio/showers-narration.mp3` is byte-identical. The narration was not cut, shortened, re-timed or processed. It was only re-encoded to AAC for the final file.
