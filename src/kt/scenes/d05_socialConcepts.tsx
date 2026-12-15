@@ -142,7 +142,7 @@ export const D05SocialConcepts: React.FC = () => {
         {PPL.map((p, i) => (
           <g key={i}>
             <line x1={p.x} y1={400} x2={p.x + (GOAL.x - p.x) * clamp(goal)} y2={400 + (GOAL.y + 40 - 400) * clamp(goal)} stroke={MOD.social} strokeWidth={3} strokeDasharray="8 7" opacity={0.7} />
-            <Person x={p.x} y={590} s={0.8} body={p.body} skin={p.skin} hair={p.hair} hairStyle={p.hs} face={i === 0 ? -1 : i === 2 ? 1 : 0} expr={contrib > 0.5 ? "happy" : "neutral"} blink={blinkAt(now, i * 3)} armL={i === 0 ? 30 + 60 * contrib : 8} armR={i === 2 ? 30 + 60 * contrib : i === 1 ? 8 + 150 * contrib : 8} elbowR={i === 1 ? 10 : 10} />
+            <Person x={p.x} y={590} s={0.8} body={p.body} skin={p.skin} hair={p.hair} hairStyle={p.hs} face={i === 0 ? -1 : i === 2 ? 1 : 0} expr={contrib > 0.5 ? "happy" : "neutral"} blink={blinkAt(now, i * 3)} armL={i === 0 ? 30 + 60 * contrib : 8} armR={i === 2 ? 30 + 60 * contrib : i === 1 ? 8 + 110 * contrib : 8} elbowR={i === 1 ? 10 - 30 * contrib : 10} />
           </g>
         ))}
         <polygon points={star(GOAL.x, GOAL.y, 46 * Math.max(0.001, Math.min(1.1, goal)))} fill={MOD.social} opacity={clamp(goal) * (0.35 + 0.65 * contrib)} />
