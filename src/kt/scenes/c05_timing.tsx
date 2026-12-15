@@ -107,8 +107,8 @@ export const C05Timing: React.FC = () => {
             <Arrow x1={X[2] - NW / 2 - 6} x2={X[3] + NW / 2 + 6} y={YB} p={ramp(now, 1151.5, 1152.0)} />
             <Node x={X[3]} y={YB} p={b3} stroke={MOD.motor} glow={same * pulse} />
             {/* mini brains in the motor nodes */}
-            {a1 > 0 && <Brain x={X[1]} y={YA - 8} s={0.13 * clamp(a1)} acts={[{ r: "motorHand", color: MOD.motor, a: 1, scale: 1.4 }]} />}
-            {b3 > 0 && <Brain x={X[3]} y={YB - 8} s={0.13 * clamp(b3)} acts={[{ r: "motorHand", color: MOD.motor, a: 1, scale: 1.4 }]} />}
+            {a1 > 0 && <Brain x={X[1]} y={YA - 14} s={0.12 * clamp(a1)} acts={[{ r: "motorHand", color: MOD.motor, a: 1, scale: 1.4 }]} />}
+            {b3 > 0 && <Brain x={X[3]} y={YB - 14} s={0.12 * clamp(b3)} acts={[{ r: "motorHand", color: MOD.motor, a: 1, scale: 1.4 }]} />}
             {/* same region: link the two motor nodes */}
             {same > 0 && (
               <path
@@ -129,7 +129,7 @@ export const C05Timing: React.FC = () => {
                 <line x1={X[3]} y1={556} x2={X[3]} y2={574} stroke={MOD.motor} strokeWidth={4} />
               </g>
             )}
-            {when > 0 && <Clock x={640} y={630} s={0.62 * clamp(when)} t={now * 0.25} />}
+            {when > 0 && <Clock x={548} y={630} s={0.62 * clamp(when)} t={now * 0.25} />}
           </g>
         </>
       }
@@ -144,7 +144,6 @@ export const C05Timing: React.FC = () => {
       <T x={400} y={555} size={22} color={MOD.motor} opacity={obs * obsMotor}>
         האזור המוטורי מופעל
       </T>
-      <g />
       <div style={{ opacity: 1 - lanesOut }}>
         {/* lane labels */}
         <T x={1200} y={YA - 85} size={21} weight={600} anchor="right" opacity={aLbl}>
@@ -157,7 +156,7 @@ export const C05Timing: React.FC = () => {
         <T x={X[0]} y={YA} size={34} weight={700} color={MOD.language} opacity={clamp(a0)}>
           מאבק
         </T>
-        <T x={X[1]} y={YA + 34} size={17} weight={600} color={MOD.motor} opacity={clamp(a1)}>
+        <T x={X[1]} y={YA + 36} size={17} weight={600} color={MOD.motor} opacity={clamp(a1)}>
           פעילות מוטורית
         </T>
         <T x={X[2]} y={YA} size={22} weight={600} opacity={clamp(a2)}>
@@ -172,10 +171,10 @@ export const C05Timing: React.FC = () => {
         <T x={X[2]} y={YB} size={20} weight={600} color={MOD.motor} opacity={clamp(b2)} maxW={180} lineHeight={1.2}>
           דמיון של תנועה
         </T>
-        <T x={X[3]} y={YB + 34} size={17} weight={600} color={MOD.motor} opacity={clamp(b3)}>
+        <T x={X[3]} y={YB + 36} size={17} weight={600} color={MOD.motor} opacity={clamp(b3)}>
           פעילות מוטורית
         </T>
-        <Pill x={(X[1] + X[3]) / 2 + 40} y={YA + 96} text="בשני המקרים: פעילות באותו אזור" color={MOD.motor} opacity={same} size={18} />
+        <Pill x={520} y={YA + 96} text="בשני המקרים: פעילות באותו אזור" color={MOD.motor} opacity={same} size={18} />
         <T x={640} y={YB + 82} size={21} color={C.muted} opacity={diff * (1 - timeArrow)}>
           אבל אלה שני מנגנונים שונים מאוד
         </T>
@@ -188,10 +187,10 @@ export const C05Timing: React.FC = () => {
         <T x={X[3]} y={592} size={17} color={MOD.motor} opacity={timeArrow}>
           מאוחר
         </T>
-        <T x={540} y={630} size={34} weight={700} scale={Math.max(0.001, whenQ)} opacity={clamp(whenQ)}>
+        <T x={642} y={630} size={34} weight={700} scale={Math.max(0.001, whenQ)} opacity={clamp(whenQ)}>
           מתי?
         </T>
-        <T x={850} y={630} size={20} color={C.muted} opacity={when}>
+        <T x={860} y={630} size={20} color={C.muted} opacity={when}>
           כדי להבחין ביניהם, בודקים
         </T>
       </div>

@@ -183,3 +183,44 @@ export const RawTrace: React.FC<{ x: number; y: number; w: number; p: number; no
   }
   return <path d={pts.join(" ")} stroke={color} strokeWidth={2.5} fill="none" opacity={0.9} />;
 };
+
+/**
+ * Two illustrative ERP curves (motor vs visual concepts) on the ErpAxis
+ * frame: identical until `onset`, an early difference window and an optional
+ * later one after 300 ms. Shape is decorative; only the times are the paper's.
+ */
+export const DiffWaves: React.FC<{
+  x0: number;
+  x1: number;
+  y: number;
+  maxMs?: number;
+  /** drawn up to this many ms */
+  upTo: number;
+  onset?: number;
+  late?: number;
+  cA: string;
+  cB: string;
+}> = ({ x0, x1, y, maxMs = 600, upTo, onset = 178, late = 0, cA, cB }) => {
+  if (upTo <= 0) return null;
+  const X = (ms: number) => x0 + (ms / maxMs) * (x1 - x0);
+  const bump = (ms: number, a: number, b: number) => (ms <= a || ms >= b ? 0 : Math.sin(((ms - a) / (b - a)) * Math.PI));
+  const base = (ms: number) =>
+    Math.sin(ms / 38 + 1) * 7 + Math.sin(ms / 13 + 2) * 3 - 34 * Math.exp(-(((ms - 110) / 35) ** 2)) + 46 * Math.exp(-(((ms - 220) / 70) ** 2));
+  const d = (ms: number) => 26 * bump(ms, onset, 340) + 32 * late * bump(ms, 300, 590);
+  const a: string[] = [];
+  const b: string[] = [];
+  const n = 150;
+  for (let k = 0; k <= n; k++) {
+    const ms = (k / n) * maxMs;
+    if (ms > upTo) break;
+    const yb = y - 120 - base(ms);
+    a.push(`${k === 0 ? "M" : "L"} ${X(ms).toFixed(1)} ${(yb - d(ms)).toFixed(1)}`);
+    b.push(`${k === 0 ? "M" : "L"} ${X(ms).toFixed(1)} ${(yb + d(ms) * 0.8).toFixed(1)}`);
+  }
+  return (
+    <g>
+      <path d={b.join(" ")} stroke={cB} strokeWidth={4} fill="none" strokeLinejoin="round" />
+      <path d={a.join(" ")} stroke={cA} strokeWidth={4} fill="none" strokeLinejoin="round" />
+    </g>
+  );
+};

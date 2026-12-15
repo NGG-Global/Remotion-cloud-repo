@@ -1,6 +1,7 @@
 import React from "react";
 import { clamp } from "../engine/time";
 import { C } from "../theme";
+import { Person, blinkAt } from "./Person";
 
 /**
  * Props for part D: the false-belief room (a chest of drawers and a
@@ -173,3 +174,45 @@ export const EegHead: React.FC<{ x: number; y: number; s?: number; now?: number;
     <path d="M -76 10 C -110 40 -120 90 -130 130" stroke="#6D76A3" strokeWidth={6} fill="none" />
   </g>
 );
+
+/** Wrapped present, used as "something the child expected". */
+export const Gift: React.FC<{ x?: number; y?: number; s?: number; c?: string; o?: number }> = ({ x = 0, y = 0, s = 1, c = "#7FA7FF", o = 1 }) =>
+  o <= 0.001 ? null : (
+    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+      <rect x={-34} y={-18} width={68} height={50} rx={5} fill={c} />
+      <rect x={-40} y={-32} width={80} height={18} rx={4} fill={c} />
+      <rect x={-6} y={-32} width={12} height={64} fill="#F6F2EA" />
+      <path d="M 0 -32 C -24 -58 -38 -34 0 -32 C 38 -34 24 -58 0 -32 Z" fill="none" stroke="#F6F2EA" strokeWidth={6} />
+    </g>
+  );
+
+/**
+ * Two people lifting a table together. `lift` 0..1 raises the table and the
+ * arms follow it; `reach` 0..1 brings the arms from rest to the table edge.
+ */
+export const TableLift: React.FC<{
+  x: number;
+  y: number;
+  s?: number;
+  lift?: number;
+  reach?: number;
+  now: number;
+  a?: { body: string; skin: string; hair: string };
+  b?: { body: string; skin: string; hair: string };
+  exprA?: "neutral" | "happy" | "think" | "focus";
+  exprB?: "neutral" | "happy" | "think" | "focus";
+}> = ({ x, y, s = 1, lift = 0, reach = 1, now, a, b, exprA = "focus", exprB = "focus" }) => {
+  const L = clamp(lift);
+  const R = clamp(reach);
+  const arm = 8 + R * (45 + L * 55 - 8);
+  const el = R * 20;
+  const A = a ?? { body: "#4E7BD8", skin: C.skin[1], hair: "#2A1C14" };
+  const B = b ?? { body: "#D65A5A", skin: C.skin[3], hair: "#1E1830" };
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <Table x={0} y={0} s={0.8} lift={L} />
+      <Person x={-164} y={0} s={0.8} body={A.body} skin={A.skin} hair={A.hair} hairStyle="short" face={1} expr={exprA} armR={arm} elbowR={el} blink={blinkAt(now, 2)} />
+      <Person x={164} y={0} s={0.8} body={B.body} skin={B.skin} hair={B.hair} hairStyle="long" face={-1} expr={exprB} armL={arm} elbowL={el} blink={blinkAt(now, 7)} />
+    </g>
+  );
+};

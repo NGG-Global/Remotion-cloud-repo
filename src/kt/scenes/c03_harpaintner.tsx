@@ -2,7 +2,7 @@ import React from "react";
 import { Backdrop, popT } from "../art/Backdrop";
 import { Brain } from "../art/Brain";
 import { BrainLayer, Blob, OverlapCore, READ, ReadBlob, SqueezeHand } from "../art/c_art";
-import { Doc, Monitor, Photo, Scanner } from "../art/icons";
+import { Doc, Eye, Hand, Monitor, Photo, Scanner } from "../art/icons";
 import { LexScreen, LexText, type Trial } from "../art/Tasks";
 import { Stage, useClock } from "../engine/scene";
 import { EASE, bob, clamp, lerp, pop, ramp, win } from "../engine/time";
@@ -48,6 +48,9 @@ export const C03Harpaintner: React.FC = () => {
 
   const card = ramp(now, 980.2, 981.0, EASE.out);
   const intro = win(now, 980.2, 1001.4, 0.5, 0.5);
+  const eyeIn = pop(now, 984.9, 0.6);
+  const handIn = pop(now, 985.9, 0.6);
+  const iconsOut = ramp(now, 988.8, 989.5);
 
   // P1–P2: the two sets and where they came from
   const groupsIn = ramp(now, 989.6, 990.4, EASE.out);
@@ -116,6 +119,21 @@ export const C03Harpaintner: React.FC = () => {
       svg={
         <>
           <Backdrop now={now} glowX={AX} />
+          {/* perception / action */}
+          {eyeIn > 0 && iconsOut < 1 && (
+            <g opacity={1 - iconsOut}>
+              <g transform={popT(600, 340, eyeIn)}>
+                <circle r={92} fill={C.bgLift} stroke={MOD.sensory} strokeWidth={3} />
+                <Eye s={1.2} c={MOD.sensory} />
+              </g>
+              {handIn > 0 && (
+                <g transform={popT(280, 340, handIn)}>
+                  <circle r={92} fill={C.bgLift} stroke={MOD.motor} strokeWidth={3} />
+                  <Hand s={1.2} c={MOD.motor} />
+                </g>
+              )}
+            </g>
+          )}
           {/* P1: the two sets of 32 */}
           {groupsIn > 0 && groupsOut < 1 && (
             <g opacity={groupsIn * (1 - groupsOut)}>
@@ -199,14 +217,20 @@ export const C03Harpaintner: React.FC = () => {
       <StudyCard
         x={1266}
         y={18}
-        w={372}
+        w={380}
         title="מושגים מופשטים מוטוריים וחזותיים"
         cite="Harpaintner, Sim, Trumpp, Ulrich & Kiefer (2020) · fMRI"
         rows={rows}
         active={active}
         opacity={card}
-        size={14.5}
+        size={15}
       />
+      <T x={600} y={470} size={24} weight={600} color={MOD.sensory} opacity={clamp(eyeIn) * (1 - iconsOut)}>
+        תפיסה
+      </T>
+      <T x={280} y={470} size={24} weight={600} color={MOD.motor} opacity={clamp(handIn) * (1 - iconsOut)}>
+        פעולה
+      </T>
       <T x={AX} y={60} size={28} weight={600} opacity={intro} maxW={760}>
         מושגים מופשטים שמשמעותם קשורה לתפיסה או לפעולה
       </T>

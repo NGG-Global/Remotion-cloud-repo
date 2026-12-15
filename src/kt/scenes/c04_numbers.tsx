@@ -176,10 +176,14 @@ export const C04Numbers: React.FC = () => {
                 <g transform={popT(320, 340, ex2)}>
                   <circle r={88} fill={C.bgLift} stroke={C.line} strokeWidth={3} />
                   <g transform={`rotate(${-8 - (1 - tap) * 22} 0 30)`}>
-                    <rect x={-34} y={-46} width={30} height={76} rx={14} fill={C.skin[3]} />
+                    <rect x={-36} y={-46} width={32} height={72} rx={14} fill={C.skin[3]} />
+                    <rect x={-46} y={-6} width={14} height={30} rx={7} fill={C.skin[3]} transform="rotate(-25 -39 9)" />
+                    <rect x={-40} y={24} width={40} height={30} rx={8} fill="#3B47A0" />
                   </g>
                   <g transform={`rotate(${8 + (1 - tap) * 22} 0 30)`}>
-                    <rect x={4} y={-46} width={30} height={76} rx={14} fill={C.skin[3]} />
+                    <rect x={4} y={-46} width={32} height={72} rx={14} fill={C.skin[3]} />
+                    <rect x={32} y={-6} width={14} height={30} rx={7} fill={C.skin[3]} transform="rotate(25 39 9)" />
+                    <rect x={0} y={24} width={40} height={30} rx={8} fill="#E0565B" />
                   </g>
                   {[-1, 1].map((sd) => (
                     <line key={sd} x1={sd * 44} y1={-40} x2={sd * 62} y2={-56} stroke={MOD.motor} strokeWidth={4} strokeLinecap="round" opacity={tap} />

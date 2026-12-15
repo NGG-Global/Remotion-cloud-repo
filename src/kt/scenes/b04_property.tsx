@@ -215,9 +215,12 @@ export const B04Property: React.FC = () => {
           {/* person typing */}
           {demo > 0.001 && (
             <g opacity={demo * (1 - collapse)}>
-              <Person x={1030} y={640} s={1.1} body="#7A5BD8" skin={C.skin[4]} hairStyle="pony" face={-1} expr="focus" blink={blinkAt(now, 11)} armL={70} elbowL={-30} armR={70 + Math.sin(now * 14) * 6} elbowR={-30} />
-              <rect x={880} y={470} width={120} height={10} rx={4} fill="#9AA0BF" />
-              <path d="M 890 470 L 900 400 L 990 400 L 1000 470 Z" fill="#2B3366" />
+              <rect x={876} y={522} width={170} height={10} rx={4} fill="#4A5288" />
+              <rect x={950} y={532} width={10} height={108} fill="#4A5288" />
+              <rect x={902} y={514} width={112} height={8} rx={3} fill="#9AA0BF" />
+              <line x1={906} y1={516} x2={882} y2={440} stroke="#2B3366" strokeWidth={9} strokeLinecap="round" />
+              <line x1={914} y1={512} x2={891} y2={442} stroke={MOD.sensory} strokeWidth={2} opacity={0.5} />
+              <Person x={1040} y={640} s={1.1} body="#7A5BD8" skin={C.skin[4]} hairStyle="pony" face={-1} expr="focus" blink={blinkAt(now, 11)} armL={62 + Math.sin(now * 13) * 5} elbowL={22} armR={-40} elbowR={-60 + Math.sin(now * 11 + 1) * 5} />
             </g>
           )}
 
