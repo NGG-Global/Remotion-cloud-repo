@@ -93,8 +93,8 @@ export const E05Dmn: React.FC = () => {
   const cand = [ramp(now, 2276.8, 2277.4), ramp(now, 2277.3, 2277.9), ramp(now, 2277.8, 2278.4)];
   const neq = pop(now, 2278.9, 0.6);
 
-  const L4 = { x: 420, y: 330, s: 0.48 };
-  const M4 = { x: 880, y: 330, s: 0.48 };
+  const L4 = { x: 410, y: 330, s: 0.44 };
+  const M4 = { x: 880, y: 330, s: 0.44 };
   const pTpj = mirrorAt("tpj", L4.x, L4.y, L4.s);
   const pMpfc = regionAt("mpfc", M4.x, M4.y, M4.s);
   const pPrec = regionAt("precuneus", M4.x, M4.y, M4.s);
@@ -149,13 +149,14 @@ export const E05Dmn: React.FC = () => {
           )}
           {b2 > 0.001 && rest > 0.001 && (
             <g opacity={b2 * rest}>
+              <rect x={140} y={650} width={84} height={12} rx={6} fill="#3A4170" />
               <Person x={180} y={650} s={0.72} body="#5B6CD8" sitting face={0} expr="think" blink={blinkAt(now, 5)} />
               {[0, 1, 2].map((i) => (
-                <circle key={i} cx={210 + i * 26} cy={460 - i * 26} r={6 + i * 4} fill="#F6F2EA" opacity={0.85} />
+                <circle key={i} cx={204 + i * 26} cy={515 - i * 32} r={6 + i * 4} fill="#F6F2EA" opacity={0.85} />
               ))}
-              <ellipse cx={330} cy={360} rx={80} ry={46} fill="#F6F2EA" opacity={0.92} />
+              <ellipse cx={300} cy={400} rx={80} ry={46} fill="#F6F2EA" opacity={0.92} />
               {[0, 1, 2].map((i) => (
-                <circle key={i} cx={300 + i * 30} cy={360} r={8} fill={[MOD.mental, MOD.social, MOD.emotion][i]} opacity={0.4 + 0.6 * Math.abs(Math.sin(now * 1.6 + i))} />
+                <circle key={i} cx={270 + i * 30} cy={400} r={8} fill={[MOD.mental, MOD.social, MOD.emotion][i]} opacity={0.4 + 0.6 * Math.abs(Math.sin(now * 1.6 + i))} />
               ))}
             </g>
           )}
@@ -181,6 +182,13 @@ export const E05Dmn: React.FC = () => {
                   { r: "precuneus", color: MOD.mental, a: prec * pulse(2) },
                 ]}
               />
+              {[
+                { p: pTpj, a: tpj, x2: pTpj.x },
+                { p: pMpfc, a: mpfc, x2: pMpfc.x },
+                { p: pPrec, a: prec, x2: pPrec.x + 20 },
+              ].map((l, i) => (
+                <line key={`l${i}`} x1={l.p.x} y1={l.p.y + 24} x2={l.x2} y2={512} stroke={MOD.mental} strokeWidth={2} strokeDasharray="4 5" opacity={0.8 * l.a} />
+              ))}
               {[pTpj, pMpfc, pPrec].map((p, i) => (
                 <QMark key={i} x={p.x} y={p.y - 70} s={0.5 * clamp(qs[i])} o={clamp(qs[i]) * more} />
               ))}
@@ -219,7 +227,7 @@ export const E05Dmn: React.FC = () => {
 
       {/* Beat 2 */}
       <Term x={640} y={78} he="רשת ברירת המחדל" en="Default Mode Network (DMN)" size={36} opacity={b2 * ramp(now, 2210.4, 2211.2) * (1 - up)} />
-      <T x={vx + sep * vs + 40 * vs} y={vy} size={22 * (1 - 0.25 * up)} weight={700} color={MOD.mental} opacity={b2 * mentC * (1 - overlap * 0.999) + b2 * overlap * 0}>
+      <T x={vx + sep * vs + 40 * vs} y={vy} size={22 * (1 - 0.25 * up)} weight={700} color={MOD.mental} opacity={b2 * mentC * (1 - overlap)}>
         רשת המנטליזציה
       </T>
       <T x={vx + sep * vs + 70 * vs} y={vy} size={20 * (1 - 0.25 * up)} weight={700} color={MOD.mental} opacity={b2 * overlap}>
@@ -231,7 +239,7 @@ export const E05Dmn: React.FC = () => {
       <T x={vx} y={vy + 190 * vs} size={19} color="#fff" opacity={b2 * overlap * (1 - up)}>
         אזורים משותפים
       </T>
-      <T x={330} y={430} size={18} maxW={260} opacity={b2 * rest * ramp(now, 2225.6, 2226.3)}>
+      <T x={300} y={318} size={18} maxW={260} opacity={b2 * rest * ramp(now, 2225.6, 2226.3)}>
         פעילות כשלא נדרשת מטלה חיצונית
       </T>
 
@@ -248,22 +256,19 @@ export const E05Dmn: React.FC = () => {
       {["בניית מודלים מנטליים של סיטואציות", "אינטגרציה של מידע", "הבנת משמעות"].map((t, i) => (
         <Pill key={i} x={350} y={462 + i * 52} text={t} color={MOD.amodal} size={18} opacity={b2 * chips[i]} />
       ))}
-      <T x={640} y={640} size={20} color={C.muted} opacity={b2 * readB}>
-        ייתכן – או – ייתכן
-      </T>
 
       {/* Beat 4 */}
       <T x={640} y={70} size={26} weight={700} opacity={b4}>
         מצד שני: אזורים שמגויסים באופן סלקטיבי יותר
       </T>
-      <Pill x={pTpj.x} y={pTpj.y + 120} text="TPJ ימני" color={MOD.mental} size={19} opacity={b4 * tpj} />
-      <Pill x={pMpfc.x - 10} y={pMpfc.y + 150} text="קורטקס קדם-מצחי מדיאלי" color={MOD.mental} size={17} opacity={b4 * mpfc} />
-      <Pill x={pPrec.x + 30} y={pPrec.y - 60} text="פרקוניאוס ימני" color={MOD.mental} size={17} opacity={b4 * prec * (1 - more)} />
-      <T x={L4.x} y={L4.y + 170} size={15} color={C.muted} opacity={b4 * tpj}>
+      <Pill x={pTpj.x} y={530} text="TPJ ימני" color={MOD.mental} size={18} opacity={b4 * tpj} />
+      <Pill x={pMpfc.x} y={530} text="קורטקס קדם-מצחי מדיאלי" color={MOD.mental} size={17} opacity={b4 * mpfc} />
+      <Pill x={pPrec.x + 20} y={530} text="פרקוניאוס ימני" color={MOD.mental} size={17} opacity={b4 * prec} />
+      <T x={L4.x} y={150} size={15} color={C.muted} opacity={b4}>
         המיספרה ימנית – מבט צידי
       </T>
-      <T x={M4.x} y={M4.y + 170} size={15} color={C.muted} opacity={b4 * mpfc}>
-        מבט מדיאלי
+      <T x={M4.x} y={150} size={15} color={C.muted} opacity={b4}>
+        המיספרה ימנית – מבט מדיאלי
       </T>
       <Term x={640} y={590} he="במטלות של תאוריית התודעה" en="Theory of Mind tasks" size={26} opacity={b4 * sel * (1 - more)} />
       <T x={640} y={590} size={22} weight={600} maxW={760} opacity={b4 * more}>
@@ -273,7 +278,7 @@ export const E05Dmn: React.FC = () => {
       <Note kind="schematic" opacity={b4} />
 
       {/* Beat 5 */}
-      <Term x={640} y={80} he="הלקח המתודולוגי" en="Activity ≠ process" size={36} opacity={b5 * clamp(lesson)} scale={Math.max(0.001, lesson)} />
+      <Term x={640} y={80} he="הלקח המתודולוגי" en="The methodological lesson" size={36} opacity={b5 * clamp(lesson)} scale={Math.max(0.001, lesson)} />
       <T x={930} y={530} size={19} color={MOD.mental} opacity={b5 * lit}>
         ראינו פעילות באזור
       </T>
