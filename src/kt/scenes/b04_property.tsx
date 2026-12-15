@@ -95,6 +95,7 @@ export const B04Property: React.FC = () => {
   const ptl = pop(now, 605.6, 0.6);
   const ptlOut = ramp(now, 609.4, 610.2);
   const grid = win(now, 601.4, 605.4, 0.3, 0.5);
+  const preBrain = win(now, 584.2, 589.5, 0.6, 0.5) * (1 - 0.55 * ramp(now, 587.6, 588.4));
   const qm = pop(now, 589.9, 0.5) * (1 - ramp(now, 596.6, 597.2));
 
   // Demo.
@@ -167,6 +168,21 @@ export const B04Property: React.FC = () => {
       svg={
         <>
           <Backdrop now={now} glowX={420} />
+          {preBrain > 0 && (
+            <Brain
+              x={640}
+              y={340}
+              s={0.42 - 0.06 * ramp(now, 587.6, 588.6)}
+              opacity={preBrain}
+              acts={[
+                { r: "visual", color: MOD.sensory, a: 0.5 + 0.3 * Math.sin(now * 3) },
+                { r: "motorHand", color: MOD.motor, a: 0.5 + 0.3 * Math.sin(now * 3 + 2) },
+                { r: "tpj", color: MOD.mental, a: 0.5 + 0.3 * Math.sin(now * 3 + 4) },
+                { r: "atl", color: MOD.amodal, a: 0.5 + 0.3 * Math.sin(now * 3 + 1) },
+                { r: "ifg", color: MOD.language, a: 0.5 + 0.3 * Math.sin(now * 3 + 3) },
+              ]}
+            />
+          )}
           {qm > 0 && <QMark x={640} y={225 + bob(now, 2, 5)} s={1.5 * clamp(qm)} />}
           {/* 296 abstract concepts */}
           {grid > 0 && (
@@ -265,6 +281,12 @@ export const B04Property: React.FC = () => {
         </>
       }
     >
+      <T x={640} y={520} size={22} color={C.muted} opacity={win(now, 584.4, 587.6, 0.4, 0.4)}>
+        הפעילות המוחית בעיבוד מושגים
+      </T>
+      <T x={640} y={520} size={24} weight={600} opacity={win(now, 587.7, 589.6, 0.4, 0.3)}>
+        קודם – שאלה פשוטה יותר
+      </T>
       {/* question */}
       <T x={640} y={330} size={40} weight={700} opacity={q * (1 - cardA * 0.0)} dy={-40 * ramp(now, 593.7, 594.5)}>
         מאיזה סוג של ידע מורכבת המשמעות?

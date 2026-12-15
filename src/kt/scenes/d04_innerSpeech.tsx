@@ -216,7 +216,7 @@ export const D04InnerSpeech: React.FC = () => {
       <T x={N_WORD.x} y={N_WORD.y + 52} size={19} weight={600} color={MOD.language} opacity={lWord * story}>
         המילה
       </T>
-      <T x={N_FEEL.x - 10} y={N_FEEL.y + 46} size={19} weight={600} color={MOD.emotion} opacity={lFeel * story}>
+      <T x={N_FEEL.x - 50} y={N_FEEL.y + 46} size={19} weight={600} color={MOD.emotion} opacity={lFeel * story}>
         החוויה הפנימית
       </T>
       <T x={N_SIT.x} y={N_SIT.y + 110} size={19} weight={600} color={C.text} opacity={lSit * story}>

@@ -103,7 +103,7 @@ export const ErpLabels: React.FC<{
         m.p > 0.001 && m.label ? (
           <div
             key={i}
-            dir="rtl"
+            dir={/[\u0590-\u05FF]/.test(m.label) ? "rtl" : "ltr"}
             style={{
               position: "absolute",
               left: X(m.ms),

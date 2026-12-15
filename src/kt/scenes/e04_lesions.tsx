@@ -194,7 +194,7 @@ export const E04Lesions: React.FC = () => {
         פגיעה ברמות שונות ← דפוסי ליקוי שונים
       </T>
       {LEVELS.map((L, i) => (
-        <T key={i} x={165} y={MY + L.y * MS} size={15} color={L.color} anchor="right" opacity={mA * levelsOn}>
+        <T key={i} x={MX + 155} y={MY + L.y * MS} size={15} color={L.color} anchor="right" opacity={mA * levelsOn}>
           {L.he}
         </T>
       ))}

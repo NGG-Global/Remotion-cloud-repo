@@ -257,7 +257,7 @@ export const C03Harpaintner: React.FC = () => {
       {/* go/no-go */}
       <LexText x={590} y={380} s={0.95} now={now} trials={TRIALS} dur={1.6} opacity={task} />
       <T x={590} y={235} size={21} color={C.muted} opacity={task}>
-        לוחצים רק על רצף שאינו מילה
+        Go/No-Go: תגובה רק בחלק מהניסיונות
       </T>
       <Pill x={590} y={628} text="במילים הקריטיות – אין תנועה של היד" color={MOD.motor} opacity={noPress * task} size={19} />
       <T x={200} y={600} size={22} color={C.muted} opacity={task}>

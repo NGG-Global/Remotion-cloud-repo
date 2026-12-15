@@ -37,7 +37,7 @@ export const B05Model: React.FC = () => {
 
   // Intro: kinds of representation → organised in a hierarchy.
   const title = pop(now, 711.6, 0.7);
-  const titleOut = ramp(now, 784.2, 785.0);
+  const titleOut = ramp(now, 745.6, 746.3);
   const sortP = ramp(now, 719.6, 723.6, EASE.inOut);
   const dotsOut = ramp(now, 724.6, 726.0);
   const axis = ramp(now, 721.4, 724.4);
@@ -229,7 +229,9 @@ export const B05Model: React.FC = () => {
           {/* ATL inset */}
           {atl > 0 && (
             <g opacity={atl}>
-              <Brain x={AX} y={AY} s={AS} acts={[{ r: "atl", color: MOD.amodal, a: 0.85 + 0.15 * Math.sin(now * 3.5), scale: 1.5, ring: true }]} />
+              <Brain x={AX} y={AY} s={AS} />
+              <ellipse cx={atlPos.x} cy={atlPos.y} rx={30} ry={17} transform={`rotate(10 ${atlPos.x} ${atlPos.y})`} fill="#DCE0EE" opacity={0.5 + 0.2 * Math.sin(now * 3.5)} />
+              <ellipse cx={atlPos.x} cy={atlPos.y} rx={30} ry={17} transform={`rotate(10 ${atlPos.x} ${atlPos.y})`} fill="none" stroke="#FFFFFF" strokeWidth={2.5} />
               <line
                 x1={atlPos.x}
                 y1={atlPos.y}
@@ -246,10 +248,10 @@ export const B05Model: React.FC = () => {
     >
       <Term x={640} y={58} he="מודל היררכי של ייצוגים" en="A hierarchical model of representations" size={36} scale={Math.max(0.001, title)} opacity={clamp(title) * (1 - titleOut)} />
       <T x={640} y={640} size={22} color={C.muted} opacity={win(now, 711.6, 715.2, 0.4, 0.4)}>
-        לא רק סוגים שונים של ייצוגים...
+        לא רק סוגים שונים של ייצוגים
       </T>
       <T x={640} y={640} size={22} color={C.text} opacity={win(now, 715.3, 724.6, 0.4, 0.4)}>
-        ...אלא גם איך הם מאורגנים במוח
+        אלא גם – איך הם מאורגנים במוח
       </T>
       <T x={34} y={74} size={15} weight={700} color={C.muted} opacity={axis}>
         הפשטה
@@ -269,7 +271,7 @@ export const B05Model: React.FC = () => {
       {lbl("amodal", "מוקד אמודלי", clamp(show.amodal ?? 0), C.text)}
       {lbl("language", "שפה", clamp(show.language ?? 0))}
 
-      <T x={640} y={300} size={19} color={C.text} opacity={anat}>
+      <T x={640} y={290} size={19} color={C.text} opacity={anat} style={{ background: "rgba(18,23,51,0.88)", padding: "3px 12px", borderRadius: 10 }}>
         קשר פונקציונלי ואנטומי למערכות ההתנסות
       </T>
 
