@@ -3,7 +3,7 @@ import { Backdrop, popT } from "../art/Backdrop";
 import { Clock, Cross, Ear, Eye, Hand, Piano, QMark, Touch } from "../art/icons";
 import { EDGES, LEVELS, Model, NODES, NodeKey, modelLabelPos } from "../art/Model";
 import { Stage, useClock } from "../engine/scene";
-import { EASE, clamp, pop, ramp, win } from "../engine/time";
+import { EASE, clamp, lerp, pop, ramp, win } from "../engine/time";
 import { C, FONT, MOD } from "../theme";
 import { Note, Pill, T, Term } from "../ui/Text";
 
@@ -32,6 +32,7 @@ export const E07Finale: React.FC = () => {
 
   // ── B2: the old answer (2363.2–2374.8)
   const old = win(now, 2363.4, 2375.6, 0.5, 0.6);
+  const mv = ramp(now, 2363.4, 2364.8, EASE.inOut);
   const oldLabel = ramp(now, 2363.4, 2364.2);
   const code = ramp(now, 2369.4, 2370.2, EASE.out);
   const ghost = ramp(now, 2371.6, 2372.6);
@@ -185,6 +186,12 @@ export const E07Finale: React.FC = () => {
                 dimOthers={dimOthers}
               />
               {/* the old view: a wall between the abstract code and experience */}
+              {!inNew && (
+                <g opacity={old * (1 - newPic)}>
+                  <path d="M 262 150 C 420 140, 520 118, 630 118" fill="none" stroke={MOD.amodal} strokeWidth={3} strokeDasharray="8 7" opacity={code} />
+                  <path d="M 230 184 C 280 230, 330 232, 384 232" fill="none" stroke={MOD.language} strokeWidth={3} strokeDasharray="8 7" opacity={lang} />
+                </g>
+              )}
               {!inNew && ghost > 0.001 && (
                 <g opacity={ghost * old}>
                   <line x1={60} y1={282} x2={1220} y2={282} stroke={C.warn} strokeWidth={3} strokeDasharray="12 9" />
@@ -242,7 +249,7 @@ export const E07Finale: React.FC = () => {
     >
       {/* B1 */}
       <Term x={330} y={110} he="פסנתר" en="Piano" size={40} opacity={b1 * clamp(piano)} />
-      <Term x={940} y={330} he="פשרה" en="Compromise" size={52} opacity={b1 * clamp(word)} scale={Math.max(0.001, word)} />
+      <Term x={lerp(940, 190, mv)} y={lerp(330, 150, mv)} he="פשרה" en="Compromise" size={52} opacity={clamp(word) * Math.max(b1, old * (1 - newPic))} scale={Math.max(0.001, word) * lerp(1, 0.7, mv)} />
       <T x={640} y={620} size={28} weight={700} maxW={1000} opacity={b1 * question}>
         איך אנחנו מבינים דברים שאי אפשר לראות, לשמוע או לגעת בהם?
       </T>

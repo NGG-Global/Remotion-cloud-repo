@@ -5,9 +5,9 @@ import "../fonts";
 import { ClockProvider } from "./engine/scene";
 import { clamp } from "./engine/time";
 import { C, FPS } from "./theme";
-import { SCENES, TOTAL_SECONDS } from "./timeline";
+import { END_HOLD, SCENES, TOTAL_SECONDS } from "./timeline";
 
-export const KT_DURATION = Math.ceil(TOTAL_SECONDS * FPS);
+export const KT_DURATION = Math.ceil((TOTAL_SECONDS + END_HOLD) * FPS);
 
 /** Cross-dissolve length between scenes, seconds. */
 const XF = 0.5;
@@ -27,7 +27,7 @@ export const KieferTrumpp: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: C.bg }}>
       <Audio src={staticFile("audio/kt-narration.mp3")} />
       {SCENES.map((sc, i) => {
-        const end = i + 1 < SCENES.length ? SCENES[i + 1].at : TOTAL_SECONDS;
+        const end = i + 1 < SCENES.length ? SCENES[i + 1].at : TOTAL_SECONDS + END_HOLD;
         const xIn = i === 0 ? 0 : (sc.xf ?? XF);
         const nextXf = i + 1 < SCENES.length ? (SCENES[i + 1].xf ?? XF) : 0;
         if (now < sc.at - xIn / 2 || now >= end + nextXf / 2) return null;

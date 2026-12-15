@@ -17,6 +17,9 @@ export type SceneDef = {
 /** Length of the narration MP3. */
 export const TOTAL_SECONDS = 2468.55;
 
+/** Silent hold on the closing card after the narration ends, seconds. */
+export const END_HOLD = 5;
+
 /**
  * The whole film, in narration order. Each part lives in its own file so
  * chapters can be built independently.
