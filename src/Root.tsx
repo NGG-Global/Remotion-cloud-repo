@@ -45,6 +45,8 @@ import { RigSheet } from "./gacy/dev/RigSheet";
 import { SetTest } from "./gacy/dev/SetTest";
 import { TinyTempoAd, TINY_TEMPO_AD_DURATION } from "./tiny-tempo/TinyTempoAd";
 import { FORMAT, seconds } from "./theme";
+import { KieferTrumpp, KT_DURATION } from "./kt/KieferTrumpp";
+import { FPS as KT_FPS, H as KT_H, W as KT_W } from "./kt/theme";
 
 /**
  * The list of renderable videos in this project.
@@ -55,6 +57,15 @@ import { FORMAT, seconds } from "./theme";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="KieferTrumpp"
+        component={KieferTrumpp}
+        durationInFrames={KT_DURATION}
+        fps={KT_FPS}
+        width={KT_W}
+        height={KT_H}
+      />
+
       <Composition
         id="ClaudeIntro"
         component={ClaudeIntro}
