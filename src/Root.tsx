@@ -29,6 +29,10 @@ import {
   RegionCheck,
   regionCheckSchema,
 } from "./dev/RegionCheck";
+import {
+  MediaToolsDemo,
+  MEDIA_TOOLS_DEMO_DURATION,
+} from "./dev/MediaToolsDemo";
 import { UIKitDemo } from "./dev/UIKitDemo";
 import {
   StarReveal,
@@ -162,6 +166,13 @@ export const RemotionRoot: React.FC = () => {
         id="UIKitDemo"
         component={UIKitDemo}
         durationInFrames={240}
+        {...FORMAT}
+      />
+
+      <Composition
+        id="MediaToolsDemo"
+        component={MediaToolsDemo}
+        durationInFrames={MEDIA_TOOLS_DEMO_DURATION}
         {...FORMAT}
       />
 

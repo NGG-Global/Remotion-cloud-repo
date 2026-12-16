@@ -1,0 +1,9 @@
+{
+  "extends": "@motion-canvas/2d/tsconfig.project.json",
+  "compilerOptions": {
+    // Without this TypeScript also loads @types packages from the parent
+    // repo's node_modules (@types/web conflicts with the DOM library).
+    "types": []
+  },
+  "include": ["src"]
+}

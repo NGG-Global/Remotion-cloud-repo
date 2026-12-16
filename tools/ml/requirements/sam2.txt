@@ -1,0 +1,12 @@
+# SAM 2 (Segment Anything Model 2) through Hugging Face transformers, which
+# carries Meta's implementation and loads Meta's official checkpoints from
+# huggingface.co/facebook (Apache-2.0).
+#
+# The `sam2` package on PyPI is NOT published by Meta. Do not install it.
+#
+# torch and torchvision are installed first by tools/ml/setup.mjs from the
+# index that matches the machine.
+transformers==5.27.1
+pillow>=11
+opencv-python-headless>=4.10
+numpy>=2

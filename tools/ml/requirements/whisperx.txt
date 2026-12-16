@@ -1,0 +1,7 @@
+# WhisperX: Whisper transcription (faster-whisper backend) plus wav2vec2
+# forced alignment, which is what gives per-word start and end times.
+# Licence: BSD-2-Clause. https://github.com/m-bain/whisperX
+#
+# torch, torchaudio and torchvision are installed first by tools/ml/setup.mjs
+# from the index that matches the machine; whisperx 3.8.6 requires torch 2.8.
+whisperx==3.8.6

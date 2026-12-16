@@ -20,3 +20,12 @@ out
 
 # Alignment diagnostics written by tools/align-srt.mjs
 *.aligned.json
+
+# Motion Canvas: frames rendered from its editor (npm run mc:render writes to a temp folder)
+motion-canvas/output
+
+# Mask sequences kept by `npm run track -- --keep-masks`; the .matte.webm is the deliverable
+*.masks/
+
+# Python bytecode from the tools under tools/ml
+__pycache__/

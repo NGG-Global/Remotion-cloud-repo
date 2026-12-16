@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "source": "public/archive/dorset-street-1902.jpg",
+  "width": 1276,
+  "height": 879,
+  "model": "facebook/sam2.1-hiera-large",
+  "score": 0.957,
+  "prompts": {
+    "point": [
+      [
+        335.0,
+        600.0
+      ],
+      [
+        335.0,
+        430.0
+      ]
+    ],
+    "neg": [],
+    "box": null
+  },
+  "bbox": [
+    263,
+    393,
+    413,
+    834
+  ],
+  "coverage": 0.0404,
+  "plateGrowPx": 8
+}

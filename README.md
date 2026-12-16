@@ -8,7 +8,7 @@ Currently holds episodes 1 to 6 of a Hebrew-narrated series on using Claude,
 plus the scene library, graphics and interface-callout machinery the episodes
 share.
 
-Remotion version: **4.0.522** · Output format: **1920x1080, 30 fps, H.264**
+Remotion version: **4.0.526** · Output format: **1920x1080, 30 fps, H.264**
 
 ## Requirements
 
@@ -87,6 +87,14 @@ repository's default branch, so merge it there first.
 | `npm run typecheck`        | TypeScript only                                       |
 | `npm run format`           | Format with Prettier                                  |
 | `npm run upgrade-remotion` | Upgrade every Remotion package together               |
+| `npm run ml:setup`         | Install the WhisperX and SAM 2 environments (once)    |
+| `npm run words`            | Word-level timing for a narration track (WhisperX)    |
+| `npm run cutout`           | Cut the subject out of a still, for parallax (SAM 2)  |
+| `npm run track`            | Track a subject through footage into a matte (SAM 2)  |
+| `npm run mc:dev`           | Open the Motion Canvas editor                         |
+| `npm run mc:render`        | Render a Motion Canvas project to a transparent clip  |
+
+The last six are covered in [docs/ML_TOOLS.md](docs/ML_TOOLS.md).
 
 ## Project layout
 
@@ -101,14 +109,22 @@ src/
   graphics/         Line icons and the bespoke scene illustrations.
   scenes/           The scene types the video is assembled from.
   ui/               The screenshot registry and the machinery for filming it.
+  media/            Components that play the media tools' output (captions,
+                    parallax, mattes, transparent clips).
   compositions/     One file per video.
   dev/              Development-only compositions. Not delivered.
 public/
   audio/            Narration tracks, one per episode.
   img/              Interface screenshots.
   fonts/            Self-hosted font files and their licences.
+  motion-canvas/    Clips rendered from the Motion Canvas projects.
 tools/
   transcribe.mjs    Narration -> timed script, locally via whisper.cpp.
+  words.mjs         Narration -> word-level timing, locally via WhisperX.
+  cutout.mjs        Still -> subject and clean plate, via SAM 2.
+  track.mjs         Footage -> transparent matte of a subject, via SAM 2.
+  ml/               Python side of the above and its environment setup.
+motion-canvas/      Separate package for Motion Canvas animations.
 out/                Render output (git-ignored).
 remotion.config.ts  CLI and Studio configuration.
 ```
@@ -443,6 +459,23 @@ scrubbed at 60 fps before it is sampled in Phaser. Same `f(t)` pose lives in
 npx remotion render StarReveal out/star-reveal.mp4
 npx remotion still StarReveal out/star-reveal.png --frame=90
 ```
+
+## Media tools
+
+Word-level timing (WhisperX), subject cutouts and tracking (SAM 2) and Motion
+Canvas animations are prepared ahead of the render and saved into `public/`,
+so renders stay deterministic and render machines need no Python or GPU.
+Everything runs locally; no audio, image or footage leaves the machine.
+
+| Tool                | Remotion component   | Use it for                                          |
+| ------------------- | -------------------- | --------------------------------------------------- |
+| `npm run words`     | `<WordCaptions>`     | Word-by-word captions; cuts and hits timed to words |
+| `npm run cutout`    | `<ParallaxStill>`    | 2.5D depth moves on archive photographs             |
+| `npm run track`     | `<SubjectInFront>`   | Type or graphics behind a person in the footage     |
+| `npm run mc:render` | `<TransparentVideo>` | Diagram and timeline sequences built in an editor   |
+
+`MediaToolsDemo` shows all four. Setup, options, measured cost, licences and
+limits are in [docs/ML_TOOLS.md](docs/ML_TOOLS.md).
 
 ## Cloud rendering
 
