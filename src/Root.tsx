@@ -43,6 +43,11 @@ import {
   starRevealDefaultProps,
   starRevealSchema,
 } from "./compositions/StarReveal";
+import {
+  DocGraphic,
+  docGraphicDefaults,
+  calculateGraphicMetadata,
+} from "./doc-graphics/Graphic";
 import { JACK_THE_RIPPER_DURATION, JackTheRipper } from "./doc/JackTheRipper";
 import { GACY_DURATION, GacyDocumentary } from "./gacy/GacyDocumentary";
 import { RigSheet } from "./gacy/dev/RigSheet";
@@ -210,6 +215,19 @@ export const RemotionRoot: React.FC = () => {
         height={1280}
         schema={starRevealSchema}
         defaultProps={starRevealDefaultProps}
+      />
+
+      {/* One explanatory documentary shot (tools/doc/render-graphics.mjs);
+          a production timeline renders each graphic shot with its own props. */}
+      <Composition
+        id="DocGraphic"
+        component={DocGraphic}
+        durationInFrames={192}
+        fps={24}
+        width={1280}
+        height={720}
+        defaultProps={docGraphicDefaults}
+        calculateMetadata={calculateGraphicMetadata}
       />
 
       <Composition

@@ -29,3 +29,8 @@ motion-canvas/output
 
 # Python bytecode from the tools under tools/ml
 __pycache__/
+
+# Productions: narration, scripts, transcripts, footage and renders stay local (this repository is public)
+productions/
+# Per-production graphic inputs, served to Remotion from public/productions/<slug>/ (local only)
+public/productions/
