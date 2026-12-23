@@ -3,8 +3,8 @@
 **File:** `renders/beria-720p.mp4` (master, 912 MiB, not in git)
 **SHA-256:** `5866b0600fb5dc8ac7654aeb49cdb0638166ab656981f4de204d9af361afc750`
 
-**Delivered copy:** `renders/beria-720p-delivery.mp4` (449 MiB, about 2.8 Mb/s picture), a smaller encode of the same edit made because the transfer limit is 500 MiB. Same checks passed.
-**SHA-256:** `126e77090d321354fde51541aff4fdf0f577a758e00ca81552f978e053217266`
+**Delivered copy:** `renders/beria-720p-delivery.mp4` (369.5 MiB, about 2.3 Mb/s picture), a smaller encode of the same edit made because the transfer limit is 400 MiB. Same checks passed.
+**SHA-256:** `de71d6fd3175e8831af1d0f244b4c38cbcb6919ed84925b3770f39b8916dc089`
 
 | | |
 |---|---|
@@ -41,6 +41,7 @@ The PD-Russia-1996 photographs (Beria portraits, 1935 group, 1931 family) rest o
 - Medical scenes under the Doctors' Plot passage come from "Man with a Movie Camera" (1929).
 - Maps are schematic: camp points and deportation routes are approximate and the borders are modern.
 - The animated encyclopedia pages are illustrations, not facsimiles.
+- Some reels survive online only as low-bitrate files; compression blocks are visible, for example in the crowd shot at 2:28 (`lenin`).
 - Two shots reuse part of an earlier shot (potsdam at 19:02, mayday50 at 20:48).
 - Lettering in the picture belongs to the original documents and footage. No titles or captions were added.
 
