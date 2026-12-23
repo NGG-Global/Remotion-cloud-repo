@@ -1,7 +1,10 @@
 # Lavrentiy Beria (Pnei Haroa): production report
 
-**File:** `renders/beria-720p.mp4` (956 MB, not in git)
+**File:** `renders/beria-720p.mp4` (master, 912 MiB, not in git)
 **SHA-256:** `5866b0600fb5dc8ac7654aeb49cdb0638166ab656981f4de204d9af361afc750`
+
+**Delivered copy:** `renders/beria-720p-delivery.mp4` (449 MiB, about 2.8 Mb/s picture), a smaller encode of the same edit made because the transfer limit is 500 MiB. Same checks passed.
+**SHA-256:** `126e77090d321354fde51541aff4fdf0f577a758e00ca81552f978e053217266`
 
 | | |
 |---|---|
