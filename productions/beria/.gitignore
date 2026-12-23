@@ -1,0 +1,10 @@
+source-audio/
+transcripts/
+assets/film/
+assets/proxy/
+assets/stills/
+cache/
+scenes/
+renders/*.mp4
+*.log
+__pycache__/

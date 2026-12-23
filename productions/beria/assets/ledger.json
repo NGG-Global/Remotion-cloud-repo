@@ -1,0 +1,1770 @@
+[
+ {
+  "kind": "animation",
+  "id": "BeringPage",
+  "title": "Original animation BeringPage",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/BeringPage.mp4",
+  "bytes": 8211730,
+  "sha256": "f836481360a685696b45dc3ef8349eb9f0f01a7667e369b530d0e2df9241981f",
+  "used_at_seconds": [
+   [
+    17.08,
+    24.58
+   ],
+   [
+    1230.42,
+    1237.71
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Boundary",
+  "title": "Original animation Boundary",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Boundary.mp4",
+  "bytes": 1117193,
+  "sha256": "94f1833fdf1b81b8aa6a4a1a7f6e92ce736e52b16291df05694fe3af760c74b4",
+  "used_at_seconds": [
+   [
+    276.08,
+    287.71
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "CloseBook",
+  "title": "Original animation CloseBook",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/CloseBook.mp4",
+  "bytes": 3716876,
+  "sha256": "528108cf38b19dd27fd0eb11f7f607b2e72e4fbc2044189dbdc4f937bcaf4ee8",
+  "used_at_seconds": [
+   [
+    1252.29,
+    1258.42
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Count",
+  "title": "Original animation Count",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Count.mp4",
+  "bytes": 14314315,
+  "sha256": "edcb0bd9a0fcfde0eaf7e952fd83371d66ef00f186449bc8eb9b9541d869ce81",
+  "used_at_seconds": [
+   [
+    440.58,
+    449.0
+   ],
+   [
+    1180.0,
+    1184.0
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "CutPage",
+  "title": "Original animation CutPage",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/CutPage.mp4",
+  "bytes": 8788353,
+  "sha256": "7b727e6ca2d694d9d767f1c0fdd660997844c7ec0868abad78903bd11182d177",
+  "used_at_seconds": [
+   [
+    8.92,
+    17.08
+   ],
+   [
+    1222.42,
+    1230.42
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Door",
+  "title": "Original animation Door",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Door.mp4",
+  "bytes": 299254,
+  "sha256": "27c2fa419e9374fc963dc17e3695c4991dfe7bdfbd0508ff4f56ee6e0885dd6b",
+  "used_at_seconds": [
+   [
+    66.71,
+    73.71
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "DoorShut",
+  "title": "Original animation DoorShut",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/DoorShut.mp4",
+  "bytes": 326974,
+  "sha256": "bf3bbebb410af82e1ab15388ca589c6a290af61e7e140cb485566dc6daf99dc1",
+  "used_at_seconds": [
+   [
+    1099.5,
+    1107.5
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Doors",
+  "title": "Original animation Doors",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Doors.mp4",
+  "bytes": 1472322,
+  "sha256": "2912ad176182cfa7b0081124230ee5cb128aba773c90e399ac3d9372b9a4d518",
+  "used_at_seconds": [
+   [
+    654.08,
+    668.58
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Drawers",
+  "title": "Original animation Drawers",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Drawers.mp4",
+  "bytes": 4029154,
+  "sha256": "7c3b0f51b5305daee32782ffb1588255f8c9f78b56e59bdb321dc48b3bbd2349",
+  "used_at_seconds": [
+   [
+    88.29,
+    91.0
+   ],
+   [
+    185.71,
+    194.29
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Family",
+  "title": "Original animation Family",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Family.mp4",
+  "bytes": 1237754,
+  "sha256": "776e8cc34192e2508353213887f6a69d40bb53c2b0aee8bafbbc71ebfb3206a2",
+  "used_at_seconds": [
+   [
+    474.58,
+    486.79
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Ledger",
+  "title": "Original animation Ledger",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Ledger.mp4",
+  "bytes": 14435906,
+  "sha256": "945ab6fe6792928f7e9ed2ade73ae9a0fc5fc0158978ef4b98d58d52a3a830e6",
+  "used_at_seconds": [
+   [
+    370.21,
+    391.71
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Machine",
+  "title": "Original animation Machine",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Machine.mp4",
+  "bytes": 5136548,
+  "sha256": "e4301fd87cdab13aa226ae2d594c61b9afbf1a70fe0094f64eb36cc23fedb8d3",
+  "used_at_seconds": [
+   [
+    824.5,
+    836.5
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "MapAmnesty",
+  "title": "Original animation MapAmnesty",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/MapAmnesty.mp4",
+  "bytes": 4071292,
+  "sha256": "f1bb4fa3156bbe3ac2358e323702c6139314402d51d6f5e917385487100ea711",
+  "used_at_seconds": [
+   [
+    938.29,
+    948.08
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "MapBirth",
+  "title": "Original animation MapBirth",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/MapBirth.mp4",
+  "bytes": 3036592,
+  "sha256": "e9b31daa3abf85b39d209f388646587e39cf82f90ec70a94b6111bdd7feae0a8",
+  "used_at_seconds": [
+   [
+    112.42,
+    122.08
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "MapCamps",
+  "title": "Original animation MapCamps",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/MapCamps.mp4",
+  "bytes": 3421497,
+  "sha256": "4909887e515b11cd5019eeae2adb58ccf46f661e168fd6e24345ff55f9ed2ac7",
+  "used_at_seconds": [
+   [
+    336.58,
+    342.0
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "MapDeport",
+  "title": "Original animation MapDeport",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/MapDeport.mp4",
+  "bytes": 3951249,
+  "sha256": "31f84f50423add4345af44bb6146f0763c0b1312076c0d56be3c5af029abe312",
+  "used_at_seconds": [
+   [
+    533.42,
+    545.42
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Network",
+  "title": "Original animation Network",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Network.mp4",
+  "bytes": 6849296,
+  "sha256": "f2672e3d523b69ad0c08299d50eb07d650587277a321630174ab09bb808b26d1",
+  "used_at_seconds": [
+   [
+    167.29,
+    180.42
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "OldPage",
+  "title": "Original animation OldPage",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/OldPage.mp4",
+  "bytes": 6413188,
+  "sha256": "eb9cb7ff363328188c5b2986913f22bbf6faf7a59ec0b22c7027efa75709effc",
+  "used_at_seconds": [
+   [
+    24.58,
+    32.79
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Shelf",
+  "title": "Original animation Shelf",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Shelf.mp4",
+  "bytes": 2783684,
+  "sha256": "6682a9a3ec8882335b5c81f3f84fe2f85b053e1d067fa459c370112a0d4bbdce",
+  "used_at_seconds": [
+   [
+    0.0,
+    8.92
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Signature",
+  "title": "Original animation Signature",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Signature.mp4",
+  "bytes": 8703429,
+  "sha256": "945ce5aef18ae4d66f508b9711fde9040ef58044de31a235f5dd6e23b475e63c",
+  "used_at_seconds": [
+   [
+    1186.0,
+    1192.0
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Table",
+  "title": "Original animation Table",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Table.mp4",
+  "bytes": 1894897,
+  "sha256": "b89cfa9754640bda498e85bbb471c21086a2e3cc2836ff455fe816984b0a316c",
+  "used_at_seconds": [
+   [
+    844.0,
+    859.42
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Tree",
+  "title": "Original animation Tree",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Tree.mp4",
+  "bytes": 279704,
+  "sha256": "1668dd7be94f10abce5d972ea3e5887ca696e06ffd01388b9652730517f9453b",
+  "used_at_seconds": [
+   [
+    248.21,
+    254.5
+   ]
+  ]
+ },
+ {
+  "kind": "animation",
+  "id": "Windows",
+  "title": "Original animation Windows",
+  "source": "src/beria/ (this repository)",
+  "rights": "Original work made for this film",
+  "retrieved": null,
+  "file": "scenes/anim/Windows.mp4",
+  "bytes": 1507515,
+  "sha256": "a1198f031176e2c2a06f5b112254adfd24f321e27cd1505d16023ebca97eaf45",
+  "used_at_seconds": [
+   [
+    44.08,
+    51.29
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "atomic",
+  "title": "Atomic Explosion, the story of five atomic bombs",
+  "source": "https://archive.org/details/AtomicExplosionTheStoryOfFiveAtomicBombs",
+  "rights": "Public Domain Mark on archive.org; US Government film",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/atomic.mp4",
+  "bytes": 266110344,
+  "sha256": "8a6f5e0ddfb9c7cbed7bd4bae492e8f3a6d3bbc2e6d7bedfd4e1becbd32e57df",
+  "used_at_seconds": [
+   [
+    733.79,
+    741.5
+   ],
+   [
+    741.5,
+    747.58
+   ],
+   [
+    747.58,
+    751.21
+   ],
+   [
+    757.71,
+    761.0
+   ],
+   [
+    763.79,
+    769.21
+   ],
+   [
+    769.21,
+    773.58
+   ],
+   [
+    773.58,
+    777.58
+   ],
+   [
+    777.58,
+    785.79
+   ],
+   [
+    801.5,
+    806.0
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "crimea1",
+  "title": "The President's Trip to the Crimea and the Middle East, part 1, 1945",
+  "source": "https://archive.org/details/NPC-11129",
+  "rights": "Public domain (US Government, Navy)",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/crimea1.mp4",
+  "bytes": 107993432,
+  "sha256": "066f1b20240764f5dbad3526fe5c6069d3650a9d7807db4ca1b59161050f478c",
+  "used_at_seconds": [
+   [
+    530.5,
+    533.42
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "funeral",
+  "title": "Funeral of Joseph Stalin, March 1953",
+  "source": "https://archive.org/details/soviet-anthem-funeral-of-joseph-stalin-1953-high-quality",
+  "rights": "CC0 asserted by the archive.org uploader; NOT independently confirmed",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/funeral.mp4",
+  "bytes": 12166616,
+  "sha256": "d9ffece0ff9a61e237b1f75e8a8549126568eb22431907e606cd13e1a946b06d",
+  "used_at_seconds": [
+   [
+    91.0,
+    93.29
+   ],
+   [
+    96.08,
+    100.08
+   ],
+   [
+    578.79,
+    583.92
+   ],
+   [
+    840.42,
+    844.0
+   ],
+   [
+    859.42,
+    862.58
+   ],
+   [
+    871.29,
+    875.29
+   ],
+   [
+    881.58,
+    886.21
+   ],
+   [
+    903.71,
+    907.29
+   ],
+   [
+    920.0,
+    923.79
+   ],
+   [
+    1070.79,
+    1073.21
+   ],
+   [
+    1126.79,
+    1130.58
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "katyn",
+  "title": "Film on the Katyn massacre, US National Archives (NARA ARC 1936842)",
+  "source": "https://archive.org/details/gov.archives.arc.1936842",
+  "rights": "CC0 tag on archive.org; US National Archives copy. Original production rights NOT independently confirmed",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/katyn.mp4",
+  "bytes": 62754245,
+  "sha256": "1888864c94863375b33e709846b85db50dbb31a14721c372510c7f6a680e8285",
+  "used_at_seconds": [
+   [
+    404.92,
+    408.21
+   ],
+   [
+    416.71,
+    419.21
+   ],
+   [
+    421.08,
+    424.5
+   ],
+   [
+    424.5,
+    428.5
+   ],
+   [
+    455.0,
+    460.42
+   ],
+   [
+    460.42,
+    465.79
+   ],
+   [
+    469.58,
+    474.58
+   ],
+   [
+    486.79,
+    492.0
+   ],
+   [
+    492.0,
+    498.21
+   ],
+   [
+    1032.29,
+    1035.42
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "lenin",
+  "title": "Lenin funeral film, 1924 (NARA)",
+  "source": "https://archive.org/details/KinotecaLeninFuneral",
+  "rights": "Public Domain Mark on archive.org",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/lenin.mp4",
+  "bytes": 138935778,
+  "sha256": "839721bf2f2616a9035375724e642946d30a8114d863fd907a5c3ffaab42617c",
+  "used_at_seconds": [
+   [
+    148.5,
+    151.92
+   ],
+   [
+    217.5,
+    221.29
+   ],
+   [
+    1217.58,
+    1222.42
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "mayday50",
+  "title": "May Day celebration, Moscow, 1950 (NARA ARC 44172)",
+  "source": "https://archive.org/details/gov.archives.arc.44172",
+  "rights": "CC0 tag on archive.org; US National Archives copy",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/mayday50.mpeg",
+  "bytes": 539733842,
+  "sha256": "e627fe400f4751e3d17c77ba213d7f8e6338bdb27cc7686d947ed1592f2e20b4",
+  "used_at_seconds": [
+   [
+    60.96,
+    66.71
+   ],
+   [
+    100.08,
+    104.71
+   ],
+   [
+    205.42,
+    210.08
+   ],
+   [
+    210.08,
+    214.0
+   ],
+   [
+    214.0,
+    217.5
+   ],
+   [
+    221.29,
+    223.79
+   ],
+   [
+    223.79,
+    227.29
+   ],
+   [
+    227.29,
+    229.92
+   ],
+   [
+    254.5,
+    258.0
+   ],
+   [
+    258.0,
+    263.08
+   ],
+   [
+    290.42,
+    293.79
+   ],
+   [
+    465.79,
+    469.58
+   ],
+   [
+    518.0,
+    521.42
+   ],
+   [
+    700.0,
+    702.42
+   ],
+   [
+    702.42,
+    705.21
+   ],
+   [
+    705.21,
+    708.71
+   ],
+   [
+    729.42,
+    733.79
+   ],
+   [
+    785.79,
+    789.21
+   ],
+   [
+    810.71,
+    818.79
+   ],
+   [
+    907.29,
+    911.5
+   ],
+   [
+    966.5,
+    971.0
+   ],
+   [
+    1014.79,
+    1018.79
+   ],
+   [
+    1035.42,
+    1039.92
+   ],
+   [
+    1059.92,
+    1065.58
+   ],
+   [
+    1065.58,
+    1067.29
+   ],
+   [
+    1077.0,
+    1081.0
+   ],
+   [
+    1117.58,
+    1120.58
+   ],
+   [
+    1130.58,
+    1133.58
+   ],
+   [
+    1146.21,
+    1154.0
+   ],
+   [
+    1154.0,
+    1158.42
+   ],
+   [
+    1196.42,
+    1201.29
+   ],
+   [
+    1209.42,
+    1213.29
+   ],
+   [
+    1213.29,
+    1217.58
+   ],
+   [
+    1248.0,
+    1252.29
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "moviecamera",
+  "title": "Man with a Movie Camera, D. Vertov, 1929",
+  "source": "https://archive.org/details/ChelovekskinoapparatomManWithAMovieCamera",
+  "rights": "Public domain statement on archive.org",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/moviecamera.mpeg",
+  "bytes": 2000887808,
+  "sha256": "9e576abc840cee7d66f3ec40ba1bb9dcf150ad1f3be3394b97d35411776d955d",
+  "used_at_seconds": [
+   [
+    93.29,
+    96.08
+   ],
+   [
+    160.58,
+    163.0
+   ],
+   [
+    163.0,
+    167.29
+   ],
+   [
+    180.42,
+    185.71
+   ],
+   [
+    265.42,
+    268.58
+   ],
+   [
+    287.71,
+    290.42
+   ],
+   [
+    293.79,
+    296.92
+   ],
+   [
+    303.29,
+    308.42
+   ],
+   [
+    320.71,
+    324.58
+   ],
+   [
+    362.79,
+    364.71
+   ],
+   [
+    367.29,
+    370.21
+   ],
+   [
+    396.0,
+    400.5
+   ],
+   [
+    400.5,
+    404.92
+   ],
+   [
+    521.42,
+    524.42
+   ],
+   [
+    524.42,
+    528.21
+   ],
+   [
+    571.0,
+    574.58
+   ],
+   [
+    587.58,
+    594.0
+   ],
+   [
+    594.0,
+    596.58
+   ],
+   [
+    596.58,
+    603.0
+   ],
+   [
+    607.08,
+    611.42
+   ],
+   [
+    611.42,
+    615.58
+   ],
+   [
+    615.58,
+    618.79
+   ],
+   [
+    618.79,
+    625.58
+   ],
+   [
+    625.58,
+    630.5
+   ],
+   [
+    636.0,
+    641.0
+   ],
+   [
+    641.0,
+    646.71
+   ],
+   [
+    711.79,
+    716.92
+   ],
+   [
+    716.92,
+    721.29
+   ],
+   [
+    721.29,
+    723.42
+   ],
+   [
+    723.42,
+    726.5
+   ],
+   [
+    726.5,
+    729.42
+   ],
+   [
+    794.0,
+    798.0
+   ],
+   [
+    818.79,
+    822.29
+   ],
+   [
+    822.29,
+    824.5
+   ],
+   [
+    911.5,
+    915.58
+   ],
+   [
+    923.79,
+    928.5
+   ],
+   [
+    951.92,
+    956.92
+   ],
+   [
+    956.92,
+    961.0
+   ],
+   [
+    961.0,
+    966.5
+   ],
+   [
+    971.0,
+    975.42
+   ],
+   [
+    975.42,
+    979.92
+   ],
+   [
+    998.71,
+    1002.0
+   ],
+   [
+    1002.0,
+    1005.0
+   ],
+   [
+    1018.79,
+    1024.92
+   ],
+   [
+    1039.92,
+    1042.58
+   ],
+   [
+    1050.0,
+    1055.08
+   ],
+   [
+    1055.08,
+    1059.92
+   ],
+   [
+    1192.0,
+    1196.42
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "nazistrike",
+  "title": "Why We Fight: The Nazis Strike, 1943",
+  "source": "https://archive.org/details/TheNazisStrike",
+  "rights": "Public domain (US Government)",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/nazistrike.mpeg",
+  "bytes": 1966508036,
+  "sha256": "23026a8482408f811bd5859d3acd1d3544252fbdf1cd61940bc07a539b425091",
+  "used_at_seconds": [
+   [
+    408.21,
+    411.42
+   ],
+   [
+    411.42,
+    415.0
+   ],
+   [
+    415.0,
+    416.71
+   ],
+   [
+    419.21,
+    421.08
+   ],
+   [
+    453.21,
+    455.0
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "potsdam",
+  "title": "Potsdam Conference, 1945 (US Navy)",
+  "source": "https://archive.org/details/NPC-10902",
+  "rights": "Public domain (US Government, Navy)",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/potsdam.mov",
+  "bytes": 594076565,
+  "sha256": "fb425c0e2808051e5c7b2bb86dbff93f3ff5fd8e1b98ed16405fdbb28682b38a",
+  "used_at_seconds": [
+   [
+    507.0,
+    514.21
+   ],
+   [
+    751.21,
+    754.42
+   ],
+   [
+    1142.0,
+    1146.21
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "romanovs",
+  "title": "The Fall of the Romanov Dynasty, E. Shub, 1927",
+  "source": "https://archive.org/details/FallOfRomanovs",
+  "rights": "Public Domain Mark on archive.org",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/romanovs.mp4",
+  "bytes": 542862122,
+  "sha256": "3ff954f69b63ac8f279f927a710e9706889c70123f3648ea17b5ecda13cab9c0",
+  "used_at_seconds": [
+   [
+    128.42,
+    132.92
+   ],
+   [
+    132.92,
+    134.92
+   ],
+   [
+    134.92,
+    136.42
+   ],
+   [
+    136.42,
+    139.42
+   ],
+   [
+    139.42,
+    142.79
+   ],
+   [
+    142.79,
+    148.5
+   ],
+   [
+    342.0,
+    344.21
+   ],
+   [
+    344.21,
+    346.71
+   ],
+   [
+    349.21,
+    352.58
+   ],
+   [
+    558.42,
+    560.79
+   ],
+   [
+    1042.58,
+    1046.58
+   ],
+   [
+    1120.58,
+    1126.79
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "russia1",
+  "title": "Why We Fight: The Battle of Russia, part 1, 1943",
+  "source": "https://archive.org/details/BattleOfRussiaI",
+  "rights": "Public domain (US Government)",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/russia1.mpeg",
+  "bytes": 1947930628,
+  "sha256": "cadefd294e95e60526d26def54e93d28de09549c738d53ee7ec92af61f590521",
+  "used_at_seconds": [
+   [
+    194.29,
+    198.29
+   ],
+   [
+    202.0,
+    205.42
+   ],
+   [
+    233.71,
+    237.58
+   ],
+   [
+    239.79,
+    244.0
+   ],
+   [
+    263.08,
+    265.42
+   ],
+   [
+    329.0,
+    333.0
+   ],
+   [
+    352.58,
+    355.5
+   ],
+   [
+    528.21,
+    530.5
+   ],
+   [
+    668.58,
+    673.08
+   ],
+   [
+    798.0,
+    801.5
+   ],
+   [
+    1005.0,
+    1008.08
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "russia2",
+  "title": "Why We Fight: The Battle of Russia, part 2, 1943",
+  "source": "https://archive.org/details/BattleOfRussiaII",
+  "rights": "Public domain (US Government)",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/russia2.mpeg",
+  "bytes": 2615277572,
+  "sha256": "8ec3dd91e751b66f392abcffeff574709deddc934ee70d37a46ddfb7c56ec1a6",
+  "used_at_seconds": [
+   [
+    85.08,
+    88.29
+   ],
+   [
+    355.5,
+    358.5
+   ],
+   [
+    449.0,
+    453.21
+   ],
+   [
+    514.21,
+    518.0
+   ],
+   [
+    551.29,
+    554.58
+   ],
+   [
+    554.58,
+    558.42
+   ],
+   [
+    1024.92,
+    1032.29
+   ],
+   [
+    1176.21,
+    1180.0
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "sixth",
+  "title": "A Sixth Part of the World, D. Vertov, 1926",
+  "source": "https://archive.org/details/DzigaVertovASixthPartOfTheWorld1926",
+  "rights": "Public Domain Mark on archive.org",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/sixth.mp4",
+  "bytes": 462660664,
+  "sha256": "50ddec83e00ed796a924bcafa8ab883efa64b5dcd3a46340359c41b66a16825a",
+  "used_at_seconds": [
+   [
+    57.58,
+    60.96
+   ],
+   [
+    122.08,
+    128.42
+   ],
+   [
+    151.92,
+    155.71
+   ],
+   [
+    308.42,
+    313.08
+   ],
+   [
+    333.0,
+    336.58
+   ],
+   [
+    346.71,
+    349.21
+   ],
+   [
+    358.5,
+    362.79
+   ],
+   [
+    391.71,
+    396.0
+   ],
+   [
+    560.79,
+    564.42
+   ],
+   [
+    646.71,
+    654.08
+   ],
+   [
+    789.21,
+    794.0
+   ],
+   [
+    979.92,
+    983.42
+   ],
+   [
+    1008.08,
+    1010.71
+   ],
+   [
+    1107.5,
+    1112.58
+   ],
+   [
+    1237.71,
+    1243.42
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "tito",
+  "title": "Universal Newsreel, 7 June 1956, Red Carpet for Tito",
+  "source": "https://archive.org/details/1956-06-07_Red_Carpet_for_Tito",
+  "rights": "Public domain (Universal Newsreel)",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/tito.mpeg",
+  "bytes": 25493508,
+  "sha256": "1c4f230712785d7b74a396d735bc05185b2491e50a6964b7a0d64a465adc819d",
+  "used_at_seconds": [
+   [
+    630.5,
+    636.0
+   ]
+  ]
+ },
+ {
+  "kind": "footage",
+  "id": "yalta",
+  "title": "Universal Newsreel, 15 Feb 1945, Big Three Confer",
+  "source": "https://archive.org/details/1945-02-15_Big_Three_Confer",
+  "rights": "Public domain (Universal Newsreel)",
+  "retrieved": "2026-12-23",
+  "file": "assets/film/yalta.mpeg",
+  "bytes": 197988356,
+  "sha256": "e792dba5f634bd8a906b098a8c978a1e8dfd5790242010aeff8c37fe17ba3a71",
+  "used_at_seconds": [
+   [
+    36.79,
+    40.92
+   ],
+   [
+    237.58,
+    239.79
+   ],
+   [
+    983.42,
+    987.58
+   ],
+   [
+    1184.0,
+    1186.0
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "beria1",
+  "title": "Lavrenti-Beria.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lavrenti-Beria.jpg",
+  "rights": "PD-Russia-1996 (Commons); photographer unknown, 1939",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/beria1.jpg",
+  "bytes": 49340,
+  "sha256": "242614b42683f63d56268502ce3b3261780e30fb715778d8aef09b39c3342846",
+  "used_at_seconds": [
+   [
+    865.29,
+    871.29
+   ],
+   [
+    990.92,
+    998.71
+   ],
+   [
+    1046.58,
+    1050.0
+   ],
+   [
+    1164.42,
+    1167.0
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "beria2",
+  "title": "Lavrentiy Beria leader of NKVD.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lavrentiy_Beria_leader_of_NKVD.jpg",
+  "rights": "PD-Russia-1996 (Commons); photographer unknown, 1939",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/beria2.jpg",
+  "bytes": 164491,
+  "sha256": "4962e006549e26f502566cb48ec214ea100f4a62ae4f7b09c16e6d3f3eef3a68",
+  "used_at_seconds": [
+   [
+    40.92,
+    44.08
+   ],
+   [
+    244.0,
+    248.21
+   ],
+   [
+    603.0,
+    607.08
+   ],
+   [
+    754.42,
+    757.71
+   ],
+   [
+    806.0,
+    810.71
+   ],
+   [
+    928.5,
+    932.58
+   ],
+   [
+    987.58,
+    990.92
+   ],
+   [
+    1073.21,
+    1077.0
+   ],
+   [
+    1172.42,
+    1176.21
+   ],
+   [
+    1201.29,
+    1206.5
+   ],
+   [
+    1258.42,
+    1263.21
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "beria5",
+  "title": "Lavrenty Beria.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lavrenty_Beria.jpg",
+  "rights": "PD-Russia-1996 (Commons); crop of the Library of Congress family photo",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/beria5.jpg",
+  "bytes": 139178,
+  "sha256": "a0946785eab420c351c60c64dbb37ac70645ac05fbdbfe62579bb52547e1b9f6",
+  "used_at_seconds": [
+   [
+    104.71,
+    112.42
+   ],
+   [
+    313.08,
+    320.71
+   ],
+   [
+    583.92,
+    587.58
+   ],
+   [
+    761.0,
+    763.79
+   ],
+   [
+    896.58,
+    899.71
+   ],
+   [
+    1133.58,
+    1138.42
+   ],
+   [
+    1158.42,
+    1161.21
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "bier",
+  "title": "Dead Stalin bier.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Dead_Stalin_bier.jpg",
+  "rights": "Public Domain Mark on Commons; page cites TopFoto as source and carries no US tag. CONFIRM before publication",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/bier.jpg",
+  "bytes": 269567,
+  "sha256": "52f143aa372c0019e3ac3d7ec85b84445520b63de6e359d8e6698d84bb1aae7d",
+  "used_at_seconds": [
+   [
+    73.71,
+    79.42
+   ],
+   [
+    891.5,
+    896.58
+   ],
+   [
+    1010.71,
+    1014.79
+   ],
+   [
+    1095.42,
+    1099.5
+   ],
+   [
+    1167.0,
+    1169.79
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "casket",
+  "title": "Stalin's casket on howitzer carriage draught by horses.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Stalin%27s_casket_on_howitzer_carriage_draught_by_horses.jpg",
+  "rights": "Public domain (US Government); Maj. Martin Manhoff, 9 Mar 1953",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/casket.jpg",
+  "bytes": 213026,
+  "sha256": "714b83b1d65cc79f310ce772f2cb6dcc63b2ae514b8f82c348598e1dc7b2af46",
+  "used_at_seconds": [
+   [
+    836.5,
+    840.42
+   ],
+   [
+    886.21,
+    891.5
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "family",
+  "title": "Lavrenti Beria Stalins family.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lavrenti_Beria_Stalins_family.jpg",
+  "rights": "PD-Russia-1996 (Commons); Library of Congress exhibit; photographer unknown, 1931",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/family.jpg",
+  "bytes": 504595,
+  "sha256": "f24181399823e52c1a50776e33f1015d4e428af3f7d54c2bcc3162fdd760b439",
+  "used_at_seconds": [
+   [
+    229.92,
+    233.71
+   ],
+   [
+    679.92,
+    687.21
+   ],
+   [
+    687.21,
+    691.5
+   ],
+   [
+    691.5,
+    700.0
+   ],
+   [
+    1169.79,
+    1172.42
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "gazdiev",
+  "title": "Семья Газдиевых у тела умершей дочери (Казахстан).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B5%D0%BC%D1%8C%D1%8F_%D0%93%D0%B0%D0%B7%D0%B4%D0%B8%D0%B5%D0%B2%D1%8B%D1%85_%D1%83_%D1%82%D0%B5%D0%BB%D0%B0_%D1%83%D0%BC%D0%B5%D1%80%D1%88%D0%B5%D0%B9_%D0%B4%D0%BE%D1%87%D0%B5%D1%80%D0%B8_%28%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%29.jpg",
+  "rights": "Public Domain Mark on Commons; photographer unknown, 1944; no US tag. CONFIRM before publication",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/gazdiev.jpg",
+  "bytes": 304210,
+  "sha256": "2376f9c904df611185116e63f028b59d32baabfc795ba54bfdc8af353910df32",
+  "used_at_seconds": [
+   [
+    545.42,
+    551.29
+   ],
+   [
+    564.42,
+    567.5
+   ],
+   [
+    1091.92,
+    1095.42
+   ],
+   [
+    1243.42,
+    1248.0
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "katmemo1",
+  "title": "Katyn - decision of massacre p1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Katyn_-_decision_of_massacre_p1.jpg",
+  "rights": "PD-RU-exempt (official document), RGASPI, 5 Mar 1940",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/katmemo1.jpg",
+  "bytes": 306272,
+  "sha256": "9258165d41469166890e80ffeabbbb3e6d857c9cb1fdd3ac61d96d568cbe6f1b",
+  "used_at_seconds": [
+   [
+    428.5,
+    433.0
+   ],
+   [
+    437.21,
+    440.58
+   ],
+   [
+    498.21,
+    503.21
+   ],
+   [
+    1206.5,
+    1209.42
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "katmemo4",
+  "title": "Katyn - decision of massacre p4.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Katyn_-_decision_of_massacre_p4.jpg",
+  "rights": "PD-RU-exempt (official document), RGASPI, 5 Mar 1940",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/katmemo4.jpg",
+  "bytes": 148925,
+  "sha256": "0c3731099dd1e25850d8df0adf2098596f8433519bc7e4695767515c79dd6400",
+  "used_at_seconds": [
+   [
+    272.42,
+    276.08
+   ],
+   [
+    433.0,
+    437.21
+   ],
+   [
+    503.21,
+    507.0
+   ],
+   [
+    574.58,
+    578.79
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "letter346",
+  "title": "Execute 346 Berias letter to Politburo.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Execute_346_Berias_letter_to_Politburo.jpg",
+  "rights": "PD-RU-exempt (official document), Jan 1940",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/letter346.jpg",
+  "bytes": 54206,
+  "sha256": "14cdf789f1eb1fb4ade7e12dac171f8cc3648e64d6124fbb919deaaac88608c1",
+  "used_at_seconds": [
+   [
+    324.58,
+    329.0
+   ],
+   [
+    1085.71,
+    1091.92
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "lub83",
+  "title": "KGB-Lubyanka-1983.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:KGB-Lubyanka-1983.jpg",
+  "rights": "Released to the public domain by the author (Commons user Not home), 1983",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/lub83.jpg",
+  "bytes": 165279,
+  "sha256": "2fa284868a1d8cf207e9282b666f37494cfc62983acc5145282d9e6b7a6f7dc5",
+  "used_at_seconds": [
+   [
+    51.29,
+    54.71
+   ],
+   [
+    155.71,
+    160.58
+   ],
+   [
+    296.92,
+    303.29
+   ],
+   [
+    673.08,
+    679.92
+   ],
+   [
+    899.71,
+    903.71
+   ],
+   [
+    1081.0,
+    1085.71
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "orders",
+  "title": "Вручение орденов ЦИК СССР.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%80%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BE%D1%80%D0%B4%D0%B5%D0%BD%D0%BE%D0%B2_%D0%A6%D0%98%D0%9A_%D0%A1%D0%A1%D0%A1%D0%A0.jpg",
+  "rights": "PD-Russia-1996 (Commons); photographer unknown, 8 Aug 1935",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/orders.jpg",
+  "bytes": 188158,
+  "sha256": "41fe7727118f10a6df0ac0b9ad9b901358b0c66ad2944bbdfa1e921fad935d27",
+  "used_at_seconds": [
+   [
+    32.79,
+    36.79
+   ],
+   [
+    79.42,
+    85.08
+   ],
+   [
+    198.29,
+    202.0
+   ],
+   [
+    364.71,
+    367.29
+   ],
+   [
+    567.5,
+    571.0
+   ],
+   [
+    708.71,
+    711.79
+   ],
+   [
+    862.58,
+    865.29
+   ],
+   [
+    915.58,
+    920.0
+   ],
+   [
+    948.08,
+    951.92
+   ],
+   [
+    1067.29,
+    1070.79
+   ],
+   [
+    1112.58,
+    1117.58
+   ],
+   [
+    1161.21,
+    1164.42
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "procession",
+  "title": "Stalin's funeral procession entering Manezhnaya Square from Okhotny Ryad.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Stalin%27s_funeral_procession_entering_Manezhnaya_Square_from_Okhotny_Ryad.jpg",
+  "rights": "Public domain (US Government); Maj. Martin Manhoff, 9 Mar 1953",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/procession.jpg",
+  "bytes": 474731,
+  "sha256": "24f805719cbe4c1d387b94eaaf75f3e5b2fb375e96387c7be1a6de40df3ff6b3",
+  "used_at_seconds": [
+   [
+    875.29,
+    881.58
+   ],
+   [
+    932.58,
+    938.29
+   ],
+   [
+    1138.42,
+    1142.0
+   ]
+  ]
+ },
+ {
+  "kind": "still",
+  "id": "purge41",
+  "title": "Red Army purge 1941.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Red_Army_purge_1941.jpg",
+  "rights": "PD-RU-exempt (official document), 29 Jan 1942",
+  "retrieved": "2026-12-23",
+  "file": "assets/stills/purge41.jpg",
+  "bytes": 65354,
+  "sha256": "314a272afa8059ae416c27793fb5c91bf421aa4dcf0533ba19597d6f180c6433",
+  "used_at_seconds": [
+   [
+    54.71,
+    57.58
+   ],
+   [
+    268.58,
+    272.42
+   ]
+  ]
+ }
+]

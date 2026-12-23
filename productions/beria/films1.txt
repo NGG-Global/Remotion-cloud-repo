@@ -1,0 +1,15 @@
+mayday50.mpeg|gov.archives.arc.44172|gov.archives.arc.44172.mpeg
+katyn.mp4|gov.archives.arc.1936842|gov.archives.arc.1936842.mp4
+funeral.mp4|soviet-anthem-funeral-of-joseph-stalin-1953-high-quality|Soviet Anthem _ Funeral of Joseph Stalin [1953] _ High Quality.mp4
+yalta.mpeg|1945-02-15_Big_Three_Confer|1945-02-15_Big_Three_Confer.mpeg
+crimea1.mp4|NPC-11129|428-npc-11129_Presidents_Trip_to_the_Crimea_and_the_Middle_East_Part_One_ca_01-1945.mp4
+crimea2.mp4|NPC-11129|428-npc-11130_Presidents_Trip_to_the_Crimea_and_the_Middle_East_Part_Two_ca_01-1945.mp4
+potsdam.mov|NPC-10902|NPC-10902.mov
+lenin.mp4|KinotecaLeninFuneral|cbs-cbswwi-622 Kinoteca - Lenin Funeral.mp4
+tsar.mpg|CEP_00_031|CEP_00_031.mpg
+tito.mpeg|1956-06-07_Red_Carpet_for_Tito|1956-06-07_Red_Carpet_for_Tito.mpeg
+atomic.mp4|AtomicExplosionTheStoryOfFiveAtomicBombs|Atomic Explosion, The story of five atomic bombs (reels 1-6).mp4
+nazistrike.mpeg|TheNazisStrike|TheNazisStrike.mpeg
+russia1.mpeg|BattleOfRussiaI|BattleOfRussiaI.mpeg
+russia2.mpeg|BattleOfRussiaII|BattleOfRussiaII.mpeg
+moviecamera.mpeg|ChelovekskinoapparatomManWithAMovieCamera|Chelovek_s_kino-apparatom.MPEG

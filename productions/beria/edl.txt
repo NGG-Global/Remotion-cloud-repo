@@ -1,0 +1,283 @@
+# 1 PROLOGUE: the vanished pages
+0 | a:Shelf | blk=0.8
+8.9 | a:CutPage
+17.08 | a:BeringPage
+24.6 | a:OldPage
+32.8 | s:orders | p=.5,.45,1.12>.5,.45,1.02
+36.8 | f:yalta@100.2 
+40.9 | s:beria2 | fit=1 p=.5,.44,1.0>.5,.42,1.15
+44.1 | a:Windows
+51.3 | s:lub83 | p=.72,.32,1.75>.70,.34,1.5
+54.7 | s:purge41 | col=1 p=.5,.2,1.0>.5,.33,1.05
+57.6 | f:sixth@1806 | sp=.8
+60.95 | f:mayday50@331
+66.7 | a:Door
+73.7 | s:bier | p=.12,.42,1.12>.45,.45,1.0
+79.4 | s:orders | p=.5,.45,1.15>.715,.47,2.2
+85.1 | f:russia2@1459.5
+88.3 | a:Drawers@3
+91.0 | f:funeral@24
+93.3 | f:moviecamera@1333.2
+96.1 | f:funeral@2
+100.1 | f:mayday50@346
+104.7 | s:beria5 | fit=1 p=.5,.45,1.0>.5,.42,1.32
+# 2 ORIGINS
+112.4 | a:MapBirth
+122.1 | f:sixth@1927.8 | sp=.85
+128.4 | f:romanovs@1229.4 | sp=.85
+132.9 | f:romanovs@2914.9
+134.9 | f:romanovs@1346.2
+136.4 | f:romanovs@4075
+139.4 | f:romanovs@3801.5
+142.8 | f:romanovs@5070
+148.5 | f:lenin@374.8
+151.9 | f:sixth@1487.6
+155.7 | s:lub83 | p=.56,.25,2.3>.78,.27,2.3 lin=1
+160.6 | f:moviecamera@819
+163.0 | f:moviecamera@2504
+167.3 | a:Network
+180.4 | f:moviecamera@1113.2
+185.7 | a:Drawers
+194.3 | f:russia1@652.1
+198.3 | s:orders | p=.715,.46,2.2>.64,.48,1.45
+202.0 | f:russia1@644.1
+205.4 | f:mayday50@263.6
+210.1 | f:mayday50@32.9
+214.0 | f:mayday50@301.5
+217.5 | f:lenin@137
+221.3 | f:mayday50@307.6
+223.8 | f:mayday50@92.5
+227.3 | f:mayday50@188.9
+229.9 | s:family | p=.62,.35,1.5>.5,.45,1.15
+233.7 | f:russia1@722.4
+237.6 | f:yalta@138
+239.8 | f:russia1@534.6
+244.0 | s:beria2 | p=.5,.42,1.0>.5,.38,1.12
+248.2 | a:Tree
+# 3 TERROR
+254.5 | f:mayday50@145
+258.0 | f:mayday50@128
+263.1 | f:russia1@97.6
+265.4 | f:moviecamera@1033.6
+268.6 | s:purge41 | col=1 p=.5,.5,1.1>.5,.72,1.1 lin=1
+272.4 | s:katmemo4 | col=1 p=.55,.2,1.15>.6,.4,1.3
+276.1 | a:Boundary
+287.7 | f:moviecamera@1347.5
+290.4 | f:mayday50@114
+293.8 | f:moviecamera@1423.95
+296.9 | s:yezhov1 // s:lub83 | p=.62,.35,1.9>.67,.28,2.5
+303.3 | s:yezhovcanal // f:moviecamera@704.6 | p=.5,.45,1.02>.5,.45,1.1
+308.4 | f:sixth@2651.5
+313.1 | s:beria5 | p=.5,.4,1.15>.5,.42,1.0
+320.7 | f:moviecamera@1554.1
+324.6 | s:letter346 | col=1 p=.5,.16,1.0>.5,.42,1.05
+329.0 | f:russia1@727.6
+333.0 | f:sixth@2668
+# 4 GULAG
+336.6 | a:MapCamps@0.9
+342.0 | f:romanovs@1107.6
+344.2 | f:romanovs@933.6
+346.7 | f:sixth@807
+349.2 | f:romanovs@1215
+352.6 | f:russia1@463.8
+355.5 | f:russia2@1450.5 // f:russia2@1459
+358.5 | f:sixth@2188.2
+362.8 | f:moviecamera@1535.4
+364.7 | s:orders | p=.715,.46,2.3>.715,.47,2.0
+367.3 | f:moviecamera@1356.7
+370.2 | a:Ledger
+391.7 | f:sixth@1898
+396.0 | f:moviecamera@1542.2
+400.5 | f:moviecamera@938.9
+# 5 KATYN
+404.9 | f:katyn@187
+408.2 | f:nazistrike@1630.3
+411.4 | f:nazistrike@2266.4
+415.0 | f:nazistrike@2259.95
+416.7 | f:katyn@128.4 // f:nazistrike@2172.9
+419.2 | f:nazistrike@2144.7
+421.1 | f:katyn@406.2
+424.5 | f:katyn@413.7
+428.5 | s:katmemo1 | col=1 p=.5,.14,1.0>.45,.34,1.15
+433.0 | s:katmemo4 | col=1 p=.55,.2,1.1>.72,.43,1.9
+437.2 | s:katmemo1 | col=1 p=.33,.36,1.7>.3,.44,1.95
+440.6 | a:Count
+449.0 | f:russia2@124.7
+453.2 | f:nazistrike@2203.2
+455.0 | f:katyn@455.6
+460.4 | f:katyn@484
+465.8 | f:mayday50@320
+469.6 | f:katyn@182
+474.6 | a:Family
+486.8 | f:katyn@192.6
+492.0 | f:katyn@135
+498.2 | s:katmemo1 | col=1 p=.5,.42,1.4>.5,.75,1.4 lin=1
+503.2 | s:katmemo4 | col=1 p=.7,.42,2.3>.6,.4,1.5
+# 6 DEPORTATIONS
+507.0 | f:potsdam@87.7
+514.2 | f:russia2@1356.5
+518.0 | f:mayday50@278.6
+521.4 | f:moviecamera@1616.8
+524.4 | f:moviecamera@1092.9
+528.2 | f:russia1@658.2
+530.5 | f:crimea1@437
+533.4 | a:MapDeport
+545.4 | s:gazdiev | p=.5,.45,1.05>.5,.4,1.2
+551.3 | f:russia2@1467.4
+554.6 | f:russia2@448
+558.4 | f:romanovs@3784.2
+560.8 | f:sixth@1059.3
+564.4 | s:gazdiev | p=.3,.42,1.7>.7,.42,1.7 lin=1
+567.5 | s:orders | p=.35,.42,1.35>.55,.42,1.3
+571.0 | f:moviecamera@1486.9
+574.6 | s:katmemo4 | col=1 p=.78,.44,3.0>.68,.42,2.0
+578.8 | f:funeral@30.4
+583.9 | s:beria5 | fit=1 p=.5,.45,1.0>.5,.42,1.15
+587.6 | f:moviecamera@77.3
+594.0 | f:moviecamera@140
+596.6 | f:moviecamera@1337.4
+603.0 | s:beria2 | fit=1 p=.5,.4,1.35>.5,.38,1.6
+607.1 | f:moviecamera@831.95
+611.4 | f:moviecamera@393.3
+615.6 | f:moviecamera@464.8
+618.8 | f:moviecamera@244.5
+625.6 | f:moviecamera@1525.95
+630.5 | f:tito@36.5
+636.0 | f:moviecamera@2203.6
+641.0 | f:moviecamera@1960.5
+646.7 | f:sixth@1534.3
+654.1 | a:Doors
+668.6 | f:russia1@85.8
+673.1 | s:lub83 | p=.7,.2,2.6>.7,.36,1.8
+679.9 | s:family | p=.62,.5,1.75>.56,.5,1.35
+687.2 | s:family | p=.13,.1,2.3>.2,.16,1.8
+691.5 | s:family | p=.45,.3,1.25>.5,.42,1.02
+700.0 | f:mayday50@66.1 // f:mayday50@249.8
+702.4 | f:mayday50@106
+705.2 | f:mayday50@52.8
+708.7 | s:orders | p=.5,.4,1.35>.5,.45,1.1
+711.8 | f:moviecamera@403.95
+716.9 | f:moviecamera@825.8
+721.3 | f:moviecamera@1599.0 // f:moviecamera@1567
+723.4 | f:moviecamera@1586.5
+726.5 | f:moviecamera@1609.3
+729.4 | f:mayday50@341
+# 7 THE BOMB
+733.8 | f:atomic@1697.3
+741.5 | f:atomic@196
+747.6 | f:atomic@230.9
+751.2 | f:potsdam@320.8
+754.4 | s:beria2 | p=.5,.42,1.25>.5,.42,1.03
+757.7 | f:atomic@1590.2
+761.0 | s:beria5 | p=.5,.4,1.1>.5,.38,1.25
+763.8 | f:atomic@1495.2
+769.2 | f:atomic@752
+773.6 | f:atomic@1606 // f:atomic@1620
+777.6 | f:atomic@1737.4
+785.8 | f:mayday50@311.9
+789.2 | f:sixth@252.5
+794.0 | f:moviecamera@2356.4
+798.0 | f:russia1@470.5
+801.5 | f:atomic@1688 // f:atomic@960
+806.0 | s:beria2 | p=.4,.36,1.25>.5,.38,1.05
+810.7 | f:mayday50@44.4
+818.8 | f:moviecamera@933.7
+822.3 | f:moviecamera@442.5
+824.5 | a:Machine
+# 8 STALIN'S DEATH
+836.5 | s:casket | p=.5,.5,1.25>.5,.5,1.04
+840.4 | f:funeral@36
+844.0 | a:Table
+859.4 | f:funeral@8
+862.6 | s:orders | p=.19,.48,2.2>.2,.5,1.9
+865.3 | s:beria1 | fit=1 p=.5,.46,1.12>.5,.5,1.0
+871.3 | f:funeral@49
+875.3 | s:procession | p=.35,.5,1.35>.6,.5,1.35 lin=1
+881.6 | f:funeral@58.5
+886.2 | s:casket | p=.4,.45,1.9>.6,.5,1.6
+891.5 | s:bier | p=.9,.4,1.3>.84,.42,1.1
+896.6 | s:beria5 | p=.5,.4,1.0>.5,.38,1.12
+899.7 | s:lub83 | p=.66,.22,2.5>.68,.3,1.8
+903.7 | f:funeral@12
+907.3 | f:mayday50@56.6
+911.5 | f:moviecamera@725.4
+915.6 | s:orders | p=.66,.42,1.45>.35,.42,1.45 lin=1
+920.0 | f:funeral@44.35
+923.8 | f:moviecamera@1493.3
+928.5 | s:beria2 | fit=1 p=.5,.45,1.0>.5,.4,1.3
+932.6 | s:procession | p=.5,.65,1.3>.5,.45,1.05
+938.3 | a:MapAmnesty
+948.1 | s:orders | p=.7,.47,1.7>.715,.46,2.3
+951.9 | f:moviecamera@361.7
+956.9 | f:moviecamera@1859.3
+961.0 | f:moviecamera@1877.9
+966.5 | f:mayday50@354.1
+971.0 | f:moviecamera@996.9
+975.4 | f:moviecamera@2712.3
+979.9 | f:sixth@1622.3
+983.4 | f:yalta@119.4
+987.6 | s:beria2 | p=.5,.36,1.35>.5,.38,1.05
+990.9 | s:beria1 | fit=1 p=.5,.45,1.2>.5,.5,1.0
+998.7 | f:moviecamera@846
+1002.0 | f:moviecamera@409.2
+1005.0 | f:russia1@460
+1008.1 | f:sixth@2166 // f:sixth@2555.2
+1010.7 | s:bier | p=.18,.35,1.7>.14,.4,1.2
+1014.8 | f:mayday50@242.4
+1018.8 | f:moviecamera@1127.9
+1024.9 | f:russia2@1674
+1032.3 | f:katyn@223 // f:katyn@593
+1035.4 | f:mayday50@466.2
+1039.9 | f:moviecamera@1564.1
+1042.6 | f:romanovs@3826.4 // f:moviecamera@1300
+1046.6 | s:beria1 | fit=1 p=.5,.5,1.0>.5,.48,1.08
+1050.0 | f:moviecamera@1674.95
+1055.1 | f:moviecamera@500.2
+1059.9 | f:mayday50@15.5
+1065.6 | f:mayday50@21
+# 9 FALL
+1067.3 | s:orders | p=.25,.5,1.7>.18,.48,2.2
+1070.8 | f:funeral@68
+1073.2 | s:beria2 | p=.5,.42,1.0>.5,.36,1.3
+1077.0 | f:mayday50@438.7
+1081.0 | s:lub83 | p=.67,.2,2.8>.67,.33,2.0
+1085.7 | s:letter346 | col=1 p=.55,.84,1.4>.5,.72,1.1
+1091.9 | s:gazdiev | p=.6,.4,2.0>.5,.45,1.5
+1095.4 | s:bier | p=.84,.4,1.15>.9,.38,1.4
+1099.5 | a:DoorShut
+1107.5 | f:sixth@831.2
+1112.6 | s:orders | p=.3,.45,1.35>.62,.45,1.35 lin=1
+1117.6 | f:mayday50@286.5
+1120.6 | f:romanovs@4433 // f:russia2@361
+1126.8 | f:funeral@17
+1130.6 | f:mayday50@281.8
+1133.6 | s:beria5 | p=.5,.45,1.0>.5,.4,1.25
+1138.4 | s:procession | p=.6,.45,1.7>.4,.45,1.4
+1142.0 | f:potsdam@95
+1146.2 | f:mayday50@324.0
+1154.0 | f:mayday50@216.6
+1158.4 | s:beria5 | fit=1 p=.5,.5,1.0>.5,.49,1.05
+1161.2 | s:orders | p=.7,.48,1.7>.715,.47,2.1
+1164.4 | s:beria1 | fit=1 p=.5,.5,1.0>.5,.49,1.05
+1167.0 | s:bier | p=.2,.45,1.0>.26,.45,1.0
+1169.8 | s:family | p=.5,.5,1.1>.5,.5,1.03
+1172.4 | s:beria2 | fit=1 p=.5,.5,1.0>.5,.38,1.35
+1176.2 | f:russia2@361
+1180.0 | a:Count@3.6
+1184.0 | f:yalta@87.2
+1186.0 | a:Signature
+1192.0 | f:moviecamera@1737.3
+1196.4 | f:mayday50@207.9
+1201.3 | s:beria2 | p=.4,.4,1.25>.5,.42,1.02
+1206.5 | s:katmemo1 | col=1 p=.28,.33,2.2>.35,.4,1.6
+1209.4 | f:mayday50@270.2
+1213.3 | f:mayday50@315.5
+1217.6 | f:lenin@219.1
+# 10 EPILOGUE
+1222.4 | a:CutPage
+1230.4 | a:BeringPage
+1237.7 | f:sixth@2680
+1243.4 | s:gazdiev | p=.5,.35,1.6>.5,.45,1.05
+1248.0 | f:mayday50@191.6
+1252.3 | a:CloseBook
+1258.4 | s:beria2 | fit=1 p=.5,.45,1.0>.5,.42,1.1 out=2.6
