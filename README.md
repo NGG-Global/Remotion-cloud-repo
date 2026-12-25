@@ -86,6 +86,7 @@ repository's default branch, so merge it there first.
 | `npm run lint`             | ESLint plus a TypeScript check                        |
 | `npm run typecheck`        | TypeScript only                                       |
 | `npm run format`           | Format with Prettier                                  |
+| `npm run liveportrait`     | Animate a still portrait from a driving video         |
 | `npm run upgrade-remotion` | Upgrade every Remotion package together               |
 
 ## Project layout
@@ -109,6 +110,7 @@ public/
   fonts/            Self-hosted font files and their licences.
 tools/
   transcribe.mjs    Narration -> timed script, locally via whisper.cpp.
+  liveportrait.mjs  Still portrait + driving video -> talking clip, locally.
 out/                Render output (git-ignored).
 remotion.config.ts  CLI and Studio configuration.
 ```
@@ -443,6 +445,52 @@ scrubbed at 60 fps before it is sampled in Phaser. Same `f(t)` pose lives in
 npx remotion render StarReveal out/star-reveal.mp4
 npx remotion still StarReveal out/star-reveal.png --frame=90
 ```
+
+## Animated portraits
+
+`tools/liveportrait.mjs` runs
+[LivePortrait](https://github.com/KwaiVGI/LivePortrait) locally: it takes the
+head movement, expression and lip movement from a driving video and plays them
+on the face in a still picture.
+
+```bash
+npm run liveportrait -- setup   # optional: download everything up front
+npm run liveportrait -- portrait.png performance.mp4 public/video/host.mp4
+```
+
+Play the clip like any other asset. It carries the driving video's sound, so
+mute it when the composition already has the narration:
+
+```tsx
+import { Video } from "@remotion/media";
+
+<Video src={staticFile("video/host.mp4")} muted />;
+```
+
+- **It does not listen to audio.** The lips copy the driving video, so to match
+  a narration, film someone speaking along to it. Start on a neutral, front-on
+  face, keep the shoulders still, and keep the head in the middle of the frame.
+- **Use a GPU for real work.** On a 4-core cloud machine without one, 45 frames
+  took about five minutes, which puts a minute of video at over three hours. An
+  NVIDIA GPU or Apple Silicon is used automatically; neither has been tested
+  here yet.
+- **Keep clips short.** LivePortrait holds every finished frame in memory, about
+  6 MB each at 1920x1080. Render long passages in parts.
+- **Get permission for the face.** Use a generated or drawn character, or a
+  person who has agreed to it. Do not animate the archive photographs in
+  `public/archive`: they show real people, and moving footage of them would
+  pass for a record of something that never happened.
+
+It needs `git`, `uv`, `curl`, `ffmpeg` and `ffprobe` on the PATH. The code, about
+640 MB of models and the Python environment are downloaded on first use; the
+versions are pinned and the models checked against their hashes. The code and
+models live in `.cache/liveportrait`, which is git-ignored.
+
+LivePortrait is MIT-licensed, but the face detector it ships with (InsightFace)
+is for non-commercial research only. `tools/liveportrait_runner.py` uses
+OpenCV's MIT-licensed YuNet instead, and the InsightFace models are never
+downloaded. Do not run LivePortrait's own `inference.py` or `app.py` for client
+work, since those expect InsightFace.
 
 ## Cloud rendering
 
