@@ -28,10 +28,9 @@
  *   pickle, and a malicious one can run code.
  */
 
-import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { fail, fetchCode, fetchWeights, run } from "./model-cache.mjs";
 
 // Pinned so that a clip rendered next year comes from the same code and models.
 const REPO = "https://github.com/KwaiVGI/LivePortrait.git";
@@ -85,56 +84,11 @@ const CACHE = path.resolve(".cache/liveportrait");
 const CODE = path.join(CACHE, "repo");
 const RUNNER = path.join(import.meta.dirname, "liveportrait_runner.py");
 
-const fail = (message) => {
-  console.error(message);
-  process.exit(1);
-};
-
-const run = (command, args, options = {}) =>
-  execFileSync(command, args, { stdio: "inherit", ...options });
-
 const runLivePortrait = (args) =>
   run("uv", ["run", "--locked", "--script", RUNNER, ...args], {
     cwd: CODE,
     env: { ...process.env, PYTORCH_ENABLE_MPS_FALLBACK: "1" },
   });
-
-const sha256 = async (file) => {
-  const hash = createHash("sha256");
-  for await (const chunk of fs.createReadStream(file)) hash.update(chunk);
-  return hash.digest("hex");
-};
-
-const installCode = () => {
-  // A detached checkout leaves the bare commit id in .git/HEAD.
-  const head = path.join(CODE, ".git/HEAD");
-  if (fs.existsSync(head) && fs.readFileSync(head, "utf8").trim() === COMMIT) {
-    return;
-  }
-  console.log("Fetching LivePortrait...");
-  fs.mkdirSync(CODE, { recursive: true });
-  run("git", ["init", "-q"], { cwd: CODE });
-  run("git", ["fetch", "-q", "--depth", "1", REPO, COMMIT], { cwd: CODE });
-  run("git", ["checkout", "-q", "--detach", COMMIT], { cwd: CODE });
-};
-
-const installWeights = async () => {
-  for (const { file, url, sha256: expected } of WEIGHTS) {
-    const target = path.join(CODE, "pretrained_weights", file);
-    if (fs.existsSync(target)) continue;
-
-    console.log(`Downloading ${path.basename(file)}...`);
-    const part = `${target}.part`;
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    run("curl", ["-fL#", "--retry", "3", "-o", part, url]);
-    // Most of these are pickles too, so check before LivePortrait opens them.
-    if ((await sha256(part)) !== expected) {
-      fs.rmSync(part);
-      fail(`${path.basename(file)} does not match its checksum. Try again.`);
-    }
-    fs.renameSync(part, target);
-  }
-};
 
 const argv = process.argv.slice(2);
 const split = argv.indexOf("--");
@@ -160,8 +114,8 @@ if (!setupOnly) {
   }
 }
 
-installCode();
-await installWeights();
+fetchCode({ repo: REPO, commit: COMMIT, folder: CODE });
+await fetchWeights(WEIGHTS, path.join(CODE, "pretrained_weights"));
 
 if (setupOnly) {
   // Installs the Python environment as a side effect.
